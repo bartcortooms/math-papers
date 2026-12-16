@@ -1,0 +1,653 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Almost linear heat smoothing on the Hamming cube for exponents at least two}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Almost linear heat smoothing on the\\[2pt]Hamming cube for exponents at least two\par}
+\vspace{7pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
+\par\medskip
+\noindent
+Let $f$ be a function on the discrete cube whose Fourier expansion has no
+terms of degree less than $d$. For every $2\le p<\infty$ we prove that the
+heat semigroup contracts $f$ in $L^p$ at rate
+$\frac{p-1}{256p^2}\,d/L(d)^2$, where $L(d)=1+\lfloor\log_2d\rfloor$, with
+no multiplicative constant in front and for all times. This is the heat
+smoothing conjecture of Mendel and Naor for $p\ge2$ up to the factor
+$L(d)^2$. The proof tests the smoothed function against a power of a
+polynomial of low degree. A random restriction bounds the pairing at every
+noise rate, and an elementary inequality for signed measures under repeated
+binomial thinning converts these bounds into decay. A second proof replaces
+the thinning step by the maximum principle in a thin sector. In the other
+direction we show that no estimate of this form can have rate larger than
+$(\frac2p+o(1))\,d$. The main theorem, including the case of values in a Hilbert
+space, is verified in Lean.
+
+\sectiontitle{1\quad Statement}
+Use the uniform probability measure on $\{-1,1\}^n$. For $S\subseteq[n]$
+write $\chi_S(x)=\prod_{i\in S}x_i$ and $\widehat f(S)=\E f\chi_S$. The
+number operator $D$ and the noise operators $T_z$, $z\in\mathbb C$, are
+given by
+\[
+ D\chi_S=|S|\chi_S,\qquad T_z\chi_S=z^{|S|}\chi_S,\qquad e^{-tD}=T_{e^{-t}} .
+\]
+A function $f$ is a \emph{$d$-tail} if $\widehat f(S)=0$ whenever $|S|<d$.
+Write $L(d)=1+\lfloor\log_2d\rfloor$.
+
+\begin{thm}\label{main}
+For every $2\le p<\infty$, every $1\le d\le n$ and every $d$-tail $f$ with
+values in a real or complex Hilbert space,
+\begin{equation}\label{pair}
+ \re\,\E\ip{\|f\|^{p-2}f}{Df}\ \ge\ \lambda_{p,d}\,\|f\|_p^p,
+ \qquad
+ \lambda_{p,d}=\frac{p-1}{256\,p^2}\,\frac{d}{L(d)^2} .
+\end{equation}
+The vector in the first slot is zero where $f$ vanishes. Consequently
+\begin{equation}\label{heat}
+ \|e^{-tD}f\|_p\le e^{-\lambda_{p,d}t}\|f\|_p\quad(t\ge0),
+ \qquad
+ \|Df\|_p\ge\lambda_{p,d}\|f\|_p .
+\end{equation}
+\end{thm}
+
+\paragraph{Earlier work.}
+Mendel and Naor \cite[Remark 5.5]{mn} asked, for scalar functions, whether
+$\|e^{-tD}f\|_p\le e^{-c_pdt}\|f\|_p$ for $d$-tails, and whether
+$\|Df\|_p\ge c_pd\|f\|_p$. For $p\ge2$ they record, following Meyer, the
+rate $c_p\,d\min\{t,t^2\}$, which gives $\|Df\|_p\ge c_p\sqrt d\,\|f\|_p$
+\cite[Lemma 5.4]{mn}. Heilman, Mossel and Oleszkiewicz \cite{hmo} proved
+the conjecture for $d=1$ and all $1<p<\infty$, and at every level for
+functions with values in $\{-1,0,1\}$.
+Eskenazis and Ivanisvili \cite[Theorem 11]{ei} proved an explicit
+estimate with constant one in front, and Ivanisvili and Nazarov
+\cite[Corollary 1.1]{in} state the bound
+$\|e^{-tD}f\|_p\le c_1e^{-c_2d\min\{t,t^{1/(2-\alpha_p)}\}}\|f\|_p$ and
+deduce $\|Df\|_p\ge c_3d^{\,2-\alpha_p}\|f\|_p$, where
+$\alpha_p=1+\frac2\pi\arctan\frac{|p-2|}{2\sqrt{p-1}}\in[1,2)$. Domelevo
+et al.\ \cite[Proposition 1.8]{ddfkosw} proved a version with different
+norms on the two sides. For $1<p<2$ the note \cite{hi}, whose proofs were
+produced by AI, gives counterexamples. The manuscript \cite{ivh} of 10 December 2026 states that
+for $p>2$ the conjecture and its weak form remain open, and proves them
+on levels $d\ge\theta n$ for certain exponents. In all of these the
+exponent of $d$ in a bound valid at every level and for small times is
+at most $\max\{2-\alpha_p,\tfrac12\}<1$ when $p>2$. Theorem~\ref{main}
+gives $d/L(d)^2$.
+
+The dependence $(p-1)/p^2\asymp1/p$ on $p$ cannot be improved for a bound
+with constant one in front. For $d=1$ this is the content of \cite[Remark 3.4]{hmo}, where a
+Gaussian example has ratio tending to $4(p-1)/p^2$, and
+Theorem~\ref{upper} below shows that for each
+fixed $p$ the rate is at most $(\frac2p+o(1))\,d$ as $d\to\infty$. We
+do not know whether the factor $L(d)^2$ is necessary.
+We searched for earlier proofs of a rate of the form
+$d/\mathrm{polylog}(d)$ and found none. No assertion of priority is made
+beyond that comparison. Theorem and remark numbers in citations
+are those of the arXiv versions.
+
+\paragraph{The main estimate.}
+For real $u$ and $\beta>0$ put $M_\beta(u)=\sgn(u)|u|^\beta$, with
+$M_\beta(0)=0$. For a real $d$-tail $f$ with $\|f\|_p=1$ write
+\[
+ H=M_{p/2}(f),\qquad E=\E\,H\,DH .
+\]
+Then $\|H\|_2=1$. We shall prove
+\begin{equation}\label{energy}
+ E\ >\ \frac{d}{1024\,L(d)^2} .
+\end{equation}
+The right-hand side does not depend on $p$. Note that $H$ is not a
+$d$-tail. The proof does not need it to be: it tests $T_zf$, which is a
+$d$-tail, against a power of the low-degree part of $H$.
+
+Throughout, $q=p/(p-1)$ and $b=2/q$, so that $1\le b<2$ and $bq=2$.
+
+\sectiontitle{2\quad Random erasures}
+Let $f$ be real with $\|f\|_p\le1$, let $g$ be a real polynomial of degree
+at most $k$ with $\|g\|_2\le1$, and put $h=M_b(g)$. Define a signed measure
+on subsets of $[n]$ by $\mu(S)=\widehat f(S)\widehat h(S)$. For
+$0\le\delta\le1$ let $T\subseteq[n]$ contain each index independently with
+probability $\delta$, and define a signed measure on $\{0,\dots,n\}$ by
+\[
+ \nu_\delta(l)=\sum_S\mu(S)\Pr\bigl(|S\cap T|=l\bigr).
+\]
+\begin{lem}\label{erasure}
+$\sum_l|\nu_\delta(l)|\le(1+2\delta)^{k/q}\le e^{2k\delta}$.
+\end{lem}
+\begin{proof}
+We use the fourth-moment form of Bonami's inequality: for every real
+function $v$ on a cube,
+\begin{equation}\label{bonami}
+ \|v\|_4^2\le\sum_S3^{|S|}\widehat v(S)^2 .
+\end{equation}
+Indeed, write $v=A+x_nB$ with $A,B$ not depending on $x_n$. Averaging over
+$x_n$ and applying the Cauchy--Schwarz inequality gives
+$\|v\|_4^4=\E(A^4+6A^2B^2+B^4)\le(\|A\|_4^2+3\|B\|_4^2)^2$, and
+\eqref{bonami} follows by induction on $n$.
+
+Fix $T$. Write $x$ for the signs outside $T$ and $y$ for those in $T$, and
+$f_x,g_x,h_x$ for the functions of $y$ obtained by fixing $x$. For
+$U\subseteq T$, orthogonality in $x$ gives
+\[
+ \sum_{S:\,S\cap T=U}\mu(S)=\E_x\,\widehat{f_x}(U)\,\widehat{h_x}(U).
+\]
+Hence, by the triangle inequality, the Cauchy--Schwarz inequality in $U$
+and Parseval's identity,
+\[
+ \sum_l|\nu_\delta(l)|\le\E_T\sum_{U\subseteq T}
+ \Bigl|\sum_{S\cap T=U}\mu(S)\Bigr|\le\E_{T,x}\|f_x\|_2\|h_x\|_2 .
+\]
+Since $p\ge2$ we have $\|f_x\|_2\le\|f_x\|_p$, and
+$\E_{T,x}\|f_x\|_p^p=\|f\|_p^p\le1$. Also
+$\|h_x\|_2^q=(\E_y|g_x|^{2b})^{q/2}=\|g_x\|_{2b}^2$. H\"older's inequality
+in $(T,x)$ with exponents $p$ and $q$ therefore gives
+\[
+ \sum_l|\nu_\delta(l)|\le\bigl(\E_{T,x}\|g_x\|_{2b}^2\bigr)^{1/q}.
+\]
+As $2b\le4$, \eqref{bonami} applied to $g_x$ and Parseval's identity in
+$x$ give
+\[
+ \E_{T,x}\|g_x\|_{2b}^2\le\E_T\sum_S3^{|S\cap T|}\widehat g(S)^2
+ =\sum_S(1+2\delta)^{|S|}\widehat g(S)^2\le(1+2\delta)^k .\qedhere
+\]
+\end{proof}
+The lemma does not use any tail property. Note that
+\begin{equation}\label{gen}
+ \sum_l\nu_\delta(l)\,w^l=\sum_S\mu(S)(1-\delta+\delta w)^{|S|}
+ =\E\,h\,T_{1-\delta+\delta w}f ,
+\end{equation}
+so that $\nu_\delta(0)=\E\,h\,T_{1-\delta}f$.
+
+\sectiontitle{3\quad Signed measures under thinning}
+\begin{lem}\label{thin}
+Let $\sigma_0$ be a signed measure on $\{0,\dots,n\}$ supported on
+$\{d,\dots,n\}$. Obtain $\sigma_{j+1}$ from $\sigma_j$ by spreading the
+mass at each $l$ according to the binomial law with parameters $l$ and
+$\frac12$. Suppose $\sum_l|\sigma_j(l)|\le\exp(B/2^j)$ for $0\le j\le J$.
+Then
+\[
+ |\sigma_J(0)|\le\exp\Bigl(2^{-J}\Bigl[B(J+1)-\frac{d}{J+1}\Bigr]\Bigr).
+\]
+\end{lem}
+\begin{proof}
+Put $A_j(w)=\sum_l|\sigma_j(l)|w^l$ for $0\le w\le1$. The binomial theorem
+gives $A_{j+1}(w)\le A_j\bigl(\frac{1+w}{2}\bigr)$, and the Cauchy--Schwarz
+inequality gives $A_j(v)^2\le A_j(1)A_j(v^2)$. Hence
+\[
+ A_{j+1}(w)^2\le A_j(1)\,A_j\Bigl(\bigl(\tfrac{1+w}{2}\bigr)^2\Bigr).
+\]
+Let $w_J=0$ and $w_j=\bigl(\frac{1+w_{j+1}}{2}\bigr)^2$. Iterating,
+\[
+ |\sigma_J(0)|^{2^J}=A_J(w_J)^{2^J}\le A_0(w_0)\prod_{j<J}A_j(1)^{2^j}
+ \le w_0^d\,e^{B(J+1)},
+\]
+since $A_0(w_0)\le w_0^dA_0(1)$. With $a_j=1-w_j$ we have $a_J=1$ and
+$a_j=a_{j+1}(1-a_{j+1}/4)$, so
+$1/a_j=1/a_{j+1}+1/(4-a_{j+1})\le1/a_{j+1}+1$. Thus $a_0\ge1/(J+1)$ and
+$w_0^d\le e^{-d/(J+1)}$.
+\end{proof}
+
+For a $d$-tail $f$ the measures $\sigma_j=\nu_{2^{-j}}$ of Section~2
+satisfy the hypotheses with $B=2k$: $\nu_1$ is supported on levels at
+least $d$, halving the retention probability thins each retained index
+independently with probability $\frac12$, and the bound on the total mass
+is Lemma~\ref{erasure}. Hence, for every $J\ge0$,
+\begin{equation}\label{decay}
+ \bigl|\E\,M_b(g)\,T_{1-2^{-J}}f\bigr|
+ \le\exp\Bigl(2^{-J}\Bigl[2k(J+1)-\frac{d}{J+1}\Bigr]\Bigr).
+\end{equation}
+
+\sectiontitle{4\quad A function of small energy}
+Let $f$ be a real $d$-tail with $\|f\|_p=1$, and $H$, $E$ as in
+Section~1. Put $\Phi(f)=M_{p-1}(f)=M_b(H)$, so that $\E \Phi(f)f=1$ and
+$\|\Phi(f)\|_q=1$. For real $v,w$,
+\begin{equation}\label{twopoint}
+ \frac{4(p-1)}{p^2}\,\bigl|M_{p/2}(v)-M_{p/2}(w)\bigr|^2
+ \le\bigl(\Phi(v)-\Phi(w)\bigr)(v-w)
+ \le2\,\bigl|M_{p/2}(v)-M_{p/2}(w)\bigr|^2 .
+\end{equation}
+For the lower bound integrate the derivative of $M_{p/2}$ between $v$ and
+$w$ and apply the Cauchy--Schwarz inequality, using
+$(M_{p/2}')^2=\frac{p^2}{4(p-1)}\Phi'$. For the upper bound let $r=|v|$,
+$t=|w|$. If $v,w$ have the same sign the middle term is
+$r^p+t^p-r^{p-1}t-t^{p-1}r\le(r^{p/2}-t^{p/2})^2$, since
+$r^{p-1}t+t^{p-1}r\ge2(rt)^{p/2}$. If they have opposite signs it is
+$r^p+t^p+r^{p-1}t+t^{p-1}r\le2(r^p+t^p)\le2(r^{p/2}+t^{p/2})^2$.
+
+For $0\le u\le1$ the operator $K=T_{1-u}$ is a symmetric Markov operator.
+For a stationary pair $(X,Y)$ with transition $K$,
+$\E \Phi(f)(I-K)f=\tfrac12\E(\Phi(f(X))-\Phi(f(Y)))(f(X)-f(Y))$ and
+$\E H(I-K)H=\tfrac12\E(H(X)-H(Y))^2$. By the upper bound in
+\eqref{twopoint},
+\begin{equation}\label{near}
+ 1-\E \Phi(f)\,T_{1-u}f\le2\,\E H(I-T_{1-u})H\le2uE ,
+\end{equation}
+where the last step uses $1-(1-u)^j\le uj$ on each Fourier level.
+
+\begin{proof}[Proof of \eqref{energy}]
+Let $J\ge0$ be maximal with $2^J(J+1)\le d$, and put $m=J+1$ and
+$u=2^{-J}$. Then $m\le L(d)$ and, by maximality,
+$d<2^{J+1}(J+2)\le4m\,2^J$, so
+\[
+ \frac md\le u<\frac{4m}{d}.
+\]
+Let $k=\lfloor d/(4m^2)\rfloor$ and let $g$ be the orthogonal projection
+of $H$ onto polynomials of degree at most $k$. Then $\|g\|_2\le1$, and
+\eqref{decay} gives
+\[
+ \bigl|\E\,M_b(g)\,T_{1-u}f\bigr|\le\exp\Bigl(u\Bigl[\frac{d}{2m}-\frac
+ dm\Bigr]\Bigr)=\exp\Bigl(-\frac{ud}{2m}\Bigr)\le e^{-1/2}.
+\]
+On the other hand $\|H-g\|_2^2\le E/(k+1)$. The mean value theorem gives
+$|M_b(v)-M_b(w)|\le b\,|v-w|\,(|v|+|w|)^{b-1}$, and H\"older's inequality
+with $\frac1q=\frac12+\frac{b-1}{2}$ gives
+\[
+ \|\Phi(f)-M_b(g)\|_q\le b\,\|H-g\|_2\,\bigl\||H|+|g|\bigr\|_2^{\,b-1}
+ \le b\,2^{b-1}\sqrt{E/(k+1)}<4\sqrt{E/(k+1)} .
+\]
+Since $T_{1-u}$ is a contraction of $L^p$, \eqref{near} yields
+\[
+ 1\le e^{-1/2}+2uE+4\sqrt{E/(k+1)} .
+\]
+Suppose $E\le d/(1024m^2)$. Then $2uE<\frac{8m}{d}\cdot\frac{d}{1024m^2}
+\le\frac1{128}$, and since $k+1>d/(4m^2)$ we get
+$4\sqrt{E/(k+1)}<4\sqrt{1/256}=\frac14$. But
+$e^{-1/2}+\frac1{128}+\frac14<1$. Hence $E>d/(1024m^2)\ge d/(1024L(d)^2)$.
+\end{proof}
+
+\sectiontitle{5\quad The generator and the semigroup}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $x^{(i)}$ for $x$ with its $i$th sign reversed. Since
+$Dv(x)=\frac12\sum_i(v(x)-v(x^{(i)}))$, for real $u,v$ we have
+$\E\,u\,Dv=\frac14\sum_i\E(u(x)-u(x^{(i)}))(v(x)-v(x^{(i)}))$. Applying the
+lower bound in \eqref{twopoint} on each edge gives, for real $f$,
+\[
+ \E \Phi(f)\,Df\ge\frac{4(p-1)}{p^2}\,\E\,H\,DH .
+\]
+With \eqref{energy} and homogeneity this proves \eqref{pair} for real
+scalar $d$-tails.
+
+For values in a Hilbert space, take the underlying real inner product and
+restrict to the finite-dimensional real span of the values of $f$. Let $G$
+be a standard Gaussian vector in that span. Each real function
+$\ip Gf$ is a $d$-tail. For fixed vectors $v,w$, projecting $w$ onto the
+line of $v$ gives
+\[
+ \E_G\Phi(\ip Gv)\ip Gw=m_p\|v\|^{p-2}\ip vw,\qquad
+ \E_G|\ip Gv|^p=m_p\|v\|^p ,
+\]
+where $m_p$ is the $p$th absolute moment of a standard real Gaussian
+variable; both hold also at $v=0$. Averaging the scalar inequality for
+$\ip Gf$ over $G$ and cancelling $m_p$ gives \eqref{pair}.
+
+The function $f_t=e^{-tD}f$ is again a $d$-tail, and since $p\ge2$,
+\[
+ \frac{d}{dt}\|f_t\|_p^p=-p\,\re\,\E\ip{\|f_t\|^{p-2}f_t}{Df_t}
+ \le-p\lambda_{p,d}\|f_t\|_p^p .
+\]
+Integration gives the first part of \eqref{heat}. The second follows from
+\eqref{pair} and H\"older's inequality, since
+$\bigl\|\,\|f\|^{p-2}f\bigr\|_q=\|f\|_p^{p-1}$.
+\end{proof}
+
+\sectiontitle{6\quad A second proof by the maximum principle}
+The thinning lemma can be replaced by a complex-analytic argument. It
+gives \eqref{energy} in the form $E\ge c\,d/\log^2(ed)$ with a much smaller
+absolute constant $c$, and we include it because it uses the bounds of
+Section~2 differently. Logarithms in this section are natural. Let $f$ be a
+real $d$-tail with $\|f\|_p=1$, let $g$ have degree at most $k$ and
+$\|g\|_2=1$, and let $F(z)=\E\,M_b(g)\,T_zf$, a polynomial divisible by
+$z^d$. By \eqref{gen} and Lemma~\ref{erasure}, for $0<\delta\le1$,
+\begin{equation}\label{disk}
+ |F(z)|\le e^{2k\delta}\qquad\text{if }|z-(1-\delta)|\le\delta .
+\end{equation}
+Moreover $\|M_b(g)\|_2=\|g\|_{2b}^b\le3^{kb/2}\le3^k$ by \eqref{bonami},
+and $\|T_zf\|_2\le|z|^d\|f\|_2\le|z|^d$ for $|z|\le1$, so
+\begin{equation}\label{origin}
+ |F(z)|\le3^k|z|^d\qquad\text{if }|z|\le1 .
+\end{equation}
+Put
+\[
+ \Lambda=\log(ed),\qquad\eta=\frac1{4\Lambda},\qquad s=\frac1{64d},\qquad
+ \theta=\arccos\eta,\qquad\alpha=\frac{\pi}{2\theta},\qquad
+ a=\frac{e^{-3/2}}{512}.
+\]
+\begin{lem}\label{sector}
+If $k\le a\,d\,\eta^2$, then $|F(1-s)|\le e^{-a/2}$.
+\end{lem}
+\begin{proof}
+Write $u=1-z$ and work in the sector $0<|u|\le\eta$, $|\arg u|\le\theta$.
+Put $x=\re u$. Then $x\ge\eta|u|$. With $\delta=|u|^2/(2x)$ we have
+$\delta\le|u|/(2\eta)\le\tfrac12$ and
+$|\delta-u|^2=\delta^2-2\delta x+|u|^2=\delta^2$, so $z$ lies on the circle
+of radius $\delta$ about $1-\delta$. By \eqref{disk},
+\begin{equation}\label{side}
+ |F(1-u)|\le\exp\bigl(k|u|^2/x\bigr)\le\exp\bigl(kx/\eta^2\bigr).
+\end{equation}
+Let $\xi=(u/\eta)^\alpha$, with the branch that is positive on the positive
+axis; it extends continuously by $0$ to $u=0$. Consider
+\[
+ B(u)=F(1-u)\exp\Bigl(-\frac{ku}{\eta^2}+\frac{d\eta}{8}\,(\xi+\xi^3)\Bigr).
+\]
+It is holomorphic in the open sector and continuous on the closed sector.
+We show $|B|\le1$ on the boundary.
+
+On the two straight sides $\arg\xi=\pm\pi/2$, so $\xi+\xi^3$ is purely
+imaginary and $|B|=|F(1-u)|e^{-kx/\eta^2}\le1$ by \eqref{side}. At the
+vertex this holds by continuity.
+
+On the arc $|u|=\eta$ write $\xi=e^{i\varphi}$ with $|\varphi|\le\pi/2$.
+Then $\re(\xi+\xi^3)=2\cos\varphi\cos2\varphi$. If $|\varphi|\ge\pi/4$ this
+is nonpositive and \eqref{side} again gives $|B|\le1$. If $|\varphi|<\pi/4$
+then $|\arg u|<\pi/4$ because $\alpha>1$, so
+\[
+ |1-u|^2=1-2\eta\cos(\arg u)+\eta^2\le1-\sqrt2\,\eta+\eta^2\le1-\eta ,
+\]
+as $\eta\le\tfrac14$. The hypothesis gives $k\log3\le d\eta/4$. By
+\eqref{origin},
+\[
+ |F(1-u)|\le\exp\bigl(k\log3-d\eta/2\bigr)\le e^{-d\eta/4}.
+\]
+Since $\re(\xi+\xi^3)\le2$ and $\re(-ku/\eta^2)\le0$, we get $|B|\le1$
+here as well.
+
+By the maximum principle $|B(s)|\le1$; note $s/\eta=\Lambda/(16d)\le1/16$. At
+$u=s$ the number $\xi$ is positive, so
+\[
+ |F(1-s)|\le\exp\Bigl(\frac{ks}{\eta^2}-\frac{d\eta}{8}\,\xi\Bigr)
+ =\exp\Bigl(\frac{k}{64d\eta^2}-\frac{1}{512}\,(s/\eta)^{\alpha-1}\Bigr).
+\]
+Now $\alpha-1=\arcsin\eta/\arccos\eta\le2\eta$ for $\eta\le\tfrac14$, and
+$\log(\eta/s)=\log(16d/\Lambda)\le3\Lambda$. Hence
+$(s/\eta)^{\alpha-1}\ge e^{-6\eta\Lambda}=e^{-3/2}$. The exponent is at most
+$a/64-a\le-a/2$.
+\end{proof}
+
+
+To conclude, set $\Delta=1-e^{-a/2}$, $A=512/\Delta^2$ and
+$k=\lfloor AE\rfloor$, and let $g_0$ be the projection of $H$ onto degrees
+at most $k$. Then $\|H-g_0\|_2^2\le E/(k+1)<1/A$, so $g_0\ne0$, and
+$g=g_0/\|g_0\|_2$ satisfies $\|H-g\|_2^2=2(1-\|g_0\|_2)\le2/A$. As in
+Section~4, $\|\Phi(f)-M_b(g)\|_q\le4\sqrt{2/A}=\Delta/4$. If
+$E\le a\,d\,\eta^2/A$ then $k\le a\,d\,\eta^2$, so
+Lemma~\ref{sector} gives $|F(1-s)|\le1-\Delta$, while \eqref{near} with
+$u=s$ gives $F(1-s)\ge1-2sE-\Delta/4\ge1-\Delta/2$ because
+$2sE\le a\eta^2/(32A)\le\Delta/4$. This contradiction shows
+$E>\frac{a}{16A}\,d/\log^2(ed)$.
+
+\sectiontitle{7\quad An upper bound for the rate}
+For $2\le p<\infty$ let
+\[
+ A_p(d)=\inf\ \frac{\E\,|f|^{p-2}f\,Df}{d\,\E|f|^p},
+\]
+the infimum over all $n\ge d$ and all nonzero real $d$-tails $f$ on
+$\{-1,1\}^n$. If $\|e^{-tD}f\|_p\le e^{-rt}\|f\|_p$ holds for all
+$d$-tails and all $t\ge0$, then differentiating the $p$th power at $t=0$
+gives $r\le d\,A_p(d)$. Theorem~\ref{main} says
+$A_p(d)\ge\frac{p-1}{256p^2}L(d)^{-2}$.
+
+\begin{thm}\label{upper}
+For every fixed $p\ge2$,
+\[
+ A_p(d)\le\frac2p+O_p\Bigl(\sqrt{\frac{\log(d+1)}{d}}\Bigr).
+\]
+\end{thm}
+
+A character of order $d$ gives $A_p(d)\le1$ for every $p$, which settles $p=2$. Let $p>2$. Logarithms
+are natural. We first construct functions on the Gaussian line and then
+transfer them to the cube. Let $\gamma$ be the standard Gaussian measure on
+the line, $N=-\partial_x^2+x\partial_x$, and $\Phi(v)=|v|^{p-2}v$. A function
+is a \emph{Gaussian $d$-tail} if it is orthogonal in $L^2(\gamma)$ to all
+polynomials of degree less than $d$. Put
+\[
+ \sigma=\frac{p}{2(p-1)},\qquad\beta=1-\frac2p,\qquad
+ \kappa=\sqrt{2p\log(d+1)},\qquad X=2\sqrt\sigma\,(\sqrt d+\kappa),\qquad
+ \tau=\frac Xp .
+\]
+
+\paragraph{The tilt.}
+Let $F_0(x)=\exp(\tau x-X^2/(2p))$. Then $\int F_0^p\,d\gamma=1$, and
+$F_0^p\,d\gamma$ is the normal law with mean $X$ and variance one. Since
+$NF_0=(\tau x-\tau^2)F_0$,
+\begin{equation}\label{tilt}
+ \int F_0^{p-1}NF_0\,d\gamma=\tau X-\tau^2=(p-1)\tau^2
+ =\frac2p\,(\sqrt d+\kappa)^2,\qquad\|NF_0\|_{L^p(\gamma)}=O_p(d).
+\end{equation}
+
+\paragraph{The correction.}
+Let $UF=e^{-x^2/(2p)}F$, so that
+$\|UF\|_{L^p(dx)}=(2\pi)^{1/(2p)}\|F\|_{L^p(\gamma)}$. Let $H_j$ be the
+Hermite polynomials with $e^{tx-t^2/2}=\sum_jH_j(x)t^j/j!$, and
+\[
+ \psi_j(x)=(2\pi\sigma)^{-1/4}e^{-x^2/(4\sigma)}H_j(x/\sqrt\sigma)/\sqrt{j!},
+\]
+an orthonormal system in $L^2(dx)$. Since
+$\frac1{4\sigma}+\frac1{2p}=\frac12$, the function $UF$ is orthogonal to
+$\psi_0,\dots,\psi_{d-1}$ in $L^2(dx)$ exactly when $F$ is a Gaussian
+$d$-tail. Let $G=UF_0=e^{-(x-X)^2/(2p)}$, $c_j=\int G\psi_j\,dx$,
+$C=\sum_{j<d}c_j\psi_j$ and
+\begin{equation}\label{corrected}
+ F=U^{-1}(G-C)=F_0-e^{-\beta x^2/2}P(x),
+\end{equation}
+where $P$ is a polynomial of degree less than $d$. Then $F$ is a Gaussian
+$d$-tail.
+
+\begin{lem}\label{corr}
+$\|F-F_0\|_{L^p(\gamma)}=O_p(d^{-1/2})$ and
+$\|N(F-F_0)\|_{L^p(\gamma)}=O_p(d^{1/2})$.
+\end{lem}
+\begin{proof}
+Integrating the generating function of the $\psi_j$ against $G$ gives
+\[
+ \sum_{j\ge0}\frac{c_j}{\sqrt{j!}}\,t^j=K_p\exp\Bigl(-\frac{X^2}{2(p+2\sigma)}
+ +\frac{2X\sqrt\sigma}{p+2\sigma}\,t+\frac{p-2\sigma}{2(p+2\sigma)}\,t^2\Bigr),
+ \qquad K_p=(2\pi\sigma)^{-1/4}\sqrt{\frac{4\pi\sigma p}{p+2\sigma}} .
+\]
+All Taylor coefficients on the right are nonnegative because $p\ge2\sigma$.
+Hence $c_j\ge0$, and for $j\ge1$ and $t=\sqrt j$ we get
+$c_j\le\sqrt{j!}\,j^{-j/2}$ times the right-hand side at $t=\sqrt j$.
+With $\sqrt{j!}\,j^{-j/2}\le e^{1/2}j^{1/4}e^{-j/2}$ and
+$2\sigma/(p+2\sigma)=1/p$, completing the square gives, also for $j=0$,
+\[
+ 0\le c_j\le e^{1/2}K_p\,(j+1)^{1/4}
+ \exp\Bigl(-\frac{(\sqrt d+\kappa-\sqrt j)^2}{p}\Bigr)
+ \le e^{1/2}K_p\,(j+1)^{1/4}(d+1)^{-2}\qquad(j<d),
+\]
+since $\kappa^2/p=2\log(d+1)$. The recurrences
+$x\psi_j=\sqrt\sigma(\sqrt{j+1}\,\psi_{j+1}+\sqrt j\,\psi_{j-1})$ and
+$2\sqrt\sigma\,\psi_j'=\sqrt j\,\psi_{j-1}-\sqrt{j+1}\,\psi_{j+1}$ give
+$\|\psi_j\|_\infty^2\le2\|\psi_j\|_2\|\psi_j'\|_2=O_p(\sqrt{j+1})$, hence
+$\|\psi_j\|_{L^p(dx)}=O_p((j+1)^{1/4})$. A direct computation gives
+\[
+ UNU^{-1}=-\partial_x^2+\beta x\partial_x+\frac{p-1}{p^2}x^2-\frac1p ,
+\]
+and applying the recurrences twice,
+$\|UNU^{-1}\psi_j\|_{L^p(dx)}=O_p((j+1)^{5/4})$. Summing over $j<d$,
+\[
+ \|C\|_{L^p(dx)}=O_p\bigl(d\cdot d^{1/2}(d+1)^{-2}\bigr)=O_p(d^{-1/2}),
+ \qquad\|UNU^{-1}C\|_{L^p(dx)}=O_p(d^{1/2}),
+\]
+and $F-F_0=-U^{-1}C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{upper} on the Gaussian line]
+By Lemma~\ref{corr}, $\int|F|^p\,d\gamma=1+O_p(d^{-1/2})$. By the mean
+value theorem and H\"older's inequality,
+$\|\Phi(F)-\Phi(F_0)\|_{q}\le(p-1)(\|F\|_p+\|F_0\|_p)^{p-2}\|F-F_0\|_p
+=O_p(d^{-1/2})$, with norms in $L^q(\gamma)$ and $L^p(\gamma)$; also
+$\|\Phi(F)\|_q=\|F\|_p^{p-1}=O_p(1)$. Write
+\[
+ \int\Phi(F)NF\,d\gamma-\int\Phi(F_0)NF_0\,d\gamma
+ =\int(\Phi(F)-\Phi(F_0))NF_0\,d\gamma+\int\Phi(F)N(F-F_0)\,d\gamma .
+\]
+By \eqref{tilt} and Lemma~\ref{corr} both terms are $O_p(\sqrt d)$. Hence
+\[
+ \frac{\int\Phi(F)NF\,d\gamma}{d\int|F|^p\,d\gamma}
+ =\frac2p\Bigl(1+\frac{\kappa}{\sqrt d}\Bigr)^2+O_p(d^{-1/2})
+ =\frac2p+O_p\Bigl(\sqrt{\frac{\log(d+1)}{d}}\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Transfer to the cube]
+Fix $p$ and $d$. For $n\ge d$ let $S_n=n^{-1/2}\sum_ix_i$ with law $\mu_n$,
+and write $s$ for the real variable.
+Let $P_n$ be the polynomial of degree less than $d$ with
+\[
+ \int s^me^{-\beta s^2/2}P_n\,d\mu_n=\int s^mF_0\,d\mu_n\qquad(0\le m<d),
+\]
+which exists and is unique because the Gram matrix is positive definite
+($\mu_n$ has $n+1>d$ atoms and the weight is positive). Put
+$F_n=F_0-e^{-\beta s^2/2}P_n$ and $f_n=F_n(S_n)$, so that
+$\E\,S_n^mf_n=0$ for $m<d$. For $|B|=m<d$, symmetry of $f_n$ gives
+$\widehat{f_n}(B)=\E f_n\,e_m/\binom nm$, where $e_m$ is the $m$th
+elementary symmetric polynomial in $x_1,\dots,x_n$. Since $x_i^2=1$ on
+the cube, Newton's identities make $e_m$ a polynomial of degree $m$ in
+$\sum_ix_i$. Hence $\widehat{f_n}(B)=0$, and $f_n$ is a $d$-tail.
+
+Since $\E e^{tS_n}\le e^{t^2/2}$, functions of $S_n$ bounded by a fixed
+polynomial times a fixed exponential in $|s|$ are uniformly integrable; so
+$\int g_n\,d\mu_n\to\int g\,d\gamma$ whenever $g_n\to g$ locally uniformly
+with such a bound. By the central limit theorem the Gram systems converge
+to the Gaussian one (the weight $e^{-\beta s^2/2}$ is bounded since
+$p>2$), whose matrix is positive definite and whose solution is $P$ in
+\eqref{corrected}. Hence $P_n\to P$ coefficientwise, and $F_n$ with its
+first three derivatives converges locally uniformly to $F$, with a
+common bound of that form. A Taylor expansion of
+$F_n(s-2x_i/\sqrt n)$, summed over $i$ with $\sum_ix_i=\sqrt n\,s$ and
+$\sum_ix_i^2=n$, gives at $s=S_n$
+\[
+ Df_n=\tfrac12\sum_i\bigl(F_n(s)-F_n(s-2x_i/\sqrt n)\bigr)
+ =sF_n'(s)-F_n''(s)+R_n,\qquad
+ |R_n|\le\frac{4}{3\sqrt n}\sup_{|y-s|\le2/\sqrt n}|F_n'''(y)| ,
+\]
+and the supremum is again bounded by a fixed polynomial times a fixed
+exponential. Therefore
+\[
+ \E|f_n|^p\to\int|F|^p\,d\gamma,\qquad
+ \E\,\Phi(f_n)Df_n\to\int\Phi(F)NF\,d\gamma\qquad(n\to\infty),
+\]
+and the first limit is positive, since $F_0$ is not of the form
+$e^{-\beta s^2/2}P$. Thus $A_p(d)$ is at most the ratio computed on the
+Gaussian line.
+\end{proof}
+
+With $\kappa=0$ the same functions give smaller ratios numerically, for
+example $0.538$ at $p=4$, $d=256$, where the bound with the shift is
+about $1.00$; but the proof of Lemma~\ref{corr} uses the shift.
+
+\sectiontitle{8\quad Remarks}
+\paragraph{Where $p\ge2$ is used.}
+Mainly in $\|f_x\|_2\le\|f_x\|_p$ and in $2b\le4$, both in
+Lemma~\ref{erasure}; also in $b\ge1$ (Section~4), in differentiating
+$\|f_t\|_p^p$ (Section~5), in $\|f\|_2\le\|f\|_p$ (Section~6) and in
+$\beta>0$ (Section~7). The argument says nothing for $p<2$, where the statement is false
+\cite{hi}.
+
+\paragraph{What Lean checks.}
+Theorem~\ref{main} and the estimate \eqref{energy} (with $\ge$) are
+verified in Lean 4.28.0 against mathlib v4.28.0. The statement files
+import only mathlib. In them a point of the cube is a function from
+$n$ indices to truth values, with true standing for $-1$; the mean is
+the uniform average; $\widehat f(S)$ is the mean of $f\chi_S$; a $d$-tail
+is a function with $\widehat f(S)=0$ whenever $|S|<d$; the energy of $h$
+is $\sum_S|S|\,\widehat h(S)^2$; $Df=\sum_S|S|\widehat f(S)\chi_S$ and
+$e^{-tD}f=\sum_Se^{-t|S|}\widehat f(S)\chi_S$. The propositions, each for
+all $n$, $d\ge1$, real $p\ge2$ and every $d$-tail $f$, are:
+\begin{itemize}\setlength\itemsep{0pt}\sloppy
+\item \texttt{HeatCube.EnergyBound} (file \texttt{ExpectedHeat}):
+$\frac{d}{1024L(d)^2}\,\E|f|^p\le\sum_S|S|\,\widehat{M_{p/2}(f)}(S)^2$
+for real $f$;
+\item \texttt{HeatCube.HeatBound} (same file):
+$\E|e^{-tD}f|^p\le\exp(-p\lambda_{p,d}t)\,\E|f|^p$ for real $f$ and
+$t\ge0$, the $p$th power of the first inequality in \eqref{heat};
+\item \texttt{HeatCube.PairingBound} and \texttt{HeatCube.GeneratorBound}
+(file \texttt{ExpectedGenerator}): the inequality \eqref{pair} and
+$\|Df\|_p\ge\lambda_{p,d}\|f\|_p$ for real $f$;
+\item \texttt{HilbertHeatBound} and \texttt{HilbertGeneratorBound} in the
+same namespace (file \texttt{ExpectedHilbert}): the heat and generator
+bounds for $f$ with values in an arbitrary real inner product space;
+\item \texttt{StandardHeatBound} (file \texttt{StandardStatement}, 20
+lines): the first inequality in \eqref{heat} for real $f$, written out
+with explicit finite sums and no definitions of ours;
+\item \texttt{MathlibHeatBound} (file \texttt{MathlibStatement}): the
+same inequality for the uniform probability measure on the cube, with
+mathlib's integral and its $L^p$ seminorm \texttt{eLpNorm}.
+\end{itemize}
+The theorems of the same names in lower case prove them. The development
+has 57 modules; it was compiled and replayed with the kernel checker from
+a clean directory, and every theorem depends only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
+sources are at
+\url{https://github.com/bartcortooms/math-papers/tree/main/heat-smoothing}. The
+same project proves a time-dependent refinement and versions on product
+probability spaces, which are not discussed here. The formal proof
+follows Sections~2 to~5 with some changes of route; for example it uses
+Young's inequality in Lemma~\ref{erasure}, which gives $(1+2\delta)^k$
+in place of $(1+2\delta)^{k/q}$.
+
+Not verified in Lean: the second proof of Section~6 and
+Theorem~\ref{upper}.
+
+\paragraph{Other checks.}
+Each of the two proofs was read line by line by AI systems independent of
+the one that produced it, and the intermediate inequalities
+(Lemmas~\ref{erasure} and~\ref{thin}, the comparison \eqref{twopoint} and
+the bounds \eqref{disk}, \eqref{origin}) were tested numerically on random
+instances. The proof of Theorem~\ref{upper} was read line by line by
+three such systems, once in the form printed here. The functions $f_n$
+were checked numerically to be exact $d$-tails on finite cubes, their
+ratios to converge to the Gaussian ratio, and the value $0.538$ was
+recomputed. The paper has not been read by a specialist.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ddfkosw} K. Domelevo, P. Durcik, V. Fragkiadaki, O. Klein,
+D. Oliveira e Silva, L. Slav\'{\i}kov\'a and B. Wr\'obel.
+\emph{Dimension-free estimates for low degree functions on the Hamming cube}.
+Studia Mathematica 280 (2025), 161--173.
+\href{https://arxiv.org/abs/2401.07699}{arXiv:2401.07699}.
+\bibitem{ei} A. Eskenazis and P. Ivanisvili.
+\emph{Polynomial inequalities on the Hamming cube}.
+Probability Theory and Related Fields 178 (2020), 235--287.
+\href{https://arxiv.org/abs/1902.02406}{arXiv:1902.02406}.
+\bibitem{hi} S. Heilman and P. Ivanisvili (curators).
+\emph{Markov--Bernstein inequalities and heat smoothing below $L^2$}.
+\href{https://paatai.github.io/ai-proofs/markov-bernstein-heat-smoothing-below-L2/markov-bernstein-heat-smoothing-below-L2.pdf}{Online note},
+18 November 2026.
+\bibitem{hmo} S. Heilman, E. Mossel and K. Oleszkiewicz.
+\emph{Strong contraction and influences in tail spaces}.
+Transactions of the American Mathematical Society 369 (2017), 4843--4863.
+\href{https://arxiv.org/abs/1406.7855}{arXiv:1406.7855}.
+\bibitem{in} P. Ivanisvili and F. Nazarov.
+\emph{On Weissler's conjecture on the Hamming cube I}.
+International Mathematics Research Notices 2022, 6991--7020.
+\href{https://arxiv.org/abs/1907.11359}{arXiv:1907.11359}.
+\bibitem{ivh} P. Ivanisvili (curator).
+\emph{The heat smoothing conjecture on the Hamming cube: equivalent forms,
+top tails, odd powers and narrow spectra}.
+\href{https://github.com/paatai/nazarov-problems/blob/c6395bbc31eeda0ffa0325e56030f984892564c2/paper/heat-smoothing-real/main.tex}{Online manuscript},
+version of 10 December 2026.
+\bibitem{mn} M. Mendel and A. Naor.
+\emph{Nonlinear spectral calculus and super-expanders}.
+Publications math\'ematiques de l'IH\'ES 119 (2014), 1--95.
+\href{https://arxiv.org/abs/1207.4705}{arXiv:1207.4705}.
+\end{thebibliography}
+\endgroup
+\end{document}

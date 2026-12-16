@@ -1,0 +1,70 @@
+name = "heat_smoothing"
+version = "0.1.0"
+defaultTargets = ["HeatSmoothing"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "HeatSmoothing"
+roots = [
+  "ExpectedHeat",
+  "ExpectedGenerator",
+  "ExpectedHilbert",
+  "StandardStatement",
+  "ExpectedThinning",
+  "Thin",
+  "Fourier",
+  "Noise",
+  "Weights",
+  "Bonami",
+  "Restrict",
+  "TwoPoint",
+  "Erasure",
+  "Link",
+  "Lower",
+  "Project",
+  "Final",
+  "Pairing",
+  "HeatFlow",
+  "Generator",
+  "Rotation",
+  "Average",
+  "Hilbert",
+  "Bridge",
+  "BridgeAudit",
+  "MathlibStatement",
+  "MathlibBridge",
+  "MathlibAudit",
+  "TimeTest",
+  "TimeParams",
+  "TimePeak",
+  "SmallTime",
+  "ExpectedProduct",
+  "AffineMass",
+  "AffineThin",
+  "BlockErase",
+  "ReplicaMean",
+  "ReplicaErase",
+  "ReplicaThin",
+  "ReplicaParams",
+  "ReplicaGap",
+  "ReplicaProject",
+  "ReplicaCompare",
+  "ProductEnergy",
+  "Slots",
+  "SlotPair",
+  "ProductModel",
+  "Decompose",
+  "CoordinateLift",
+  "ProductPair",
+  "ProductNorm",
+  "ProductCurve",
+  "ProductFlow",
+  "ProductRotate",
+  "ProductHilbert",
+  "Products",
+  "ExtensionAudit",
+]
