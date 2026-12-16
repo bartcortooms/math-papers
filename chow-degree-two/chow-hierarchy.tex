@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={The precision of Chow parameters beyond degree one},
+ pdfsubject={Polynomial threshold functions on the uniform Boolean cube}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\ifdefined\reviewlayout\pagestyle{empty}\fi
+\begin{document}
+\noindent{\color{ink}\huge\bfseries The precision of Chow parameters\\[3pt]
+beyond degree one\par}
+\vspace{7pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
+\medskip
+
+\noindent\textbf{Abstract.}
+How accurately must the low-degree correlations of a polynomial threshold
+function agree with those of a bounded function to force small $L^1$ error?
+On the uniform sign cube, quasipolynomial inverse tolerance fails
+already at degree two. We determine the first two terms of the logarithm
+of the required precision in bits. Two new signs let a degree-$d$ score
+cancel all the visible moments of an earlier example using a fresh
+degree-$(d-1)$ example. Iteration gives a hierarchy of lower bounds at
+all degrees. In the reverse direction, for quadratics, every move to
+a much rarer event pays for an increase in affine dimension. A lattice
+estimate controls the cost of each such increase.
+
+\section{Main result}
+
+All logarithms are binary. Take independent uniform signs $X_1,\ldots,X_n$.
+Write $\chi_S(x)=\prod_{i\in S}x_i$ and
+$\Ch_d(h)=(\E[h(X)\chi_S(X)])_{|S|\le d}$, including the mean.
+Write $\Pi_{\le d}$ for orthogonal projection onto their span, so
+$\|\Ch_d(h)\|_2=\|\Pi_{\le d} h\|_2$.
+A degree-$d$ threshold function is $f=\sgn p$, where $p$ is multilinear
+of degree at most $d$ and $\sgn(0)=1$. Set
+\[
+ \Delta_d(\eps)=\inf\{\,\|\Ch_d(f-g)\|_2:\ \E|f-g|\ge\eps\,\},
+ \qquad B_d(\eps)=\log(1/\Delta_d(\eps)).
+\]
+The infimum ranges over all finite dimensions, such $f$, and functions
+$g$ valued in $[-1,1]$. Thus $B_d$ measures precision for the Euclidean
+error of the entire vector.
+
+\begin{theorem}\label{thm:main}
+For $L=\log(1/\eps)$ tending to infinity,
+\[
+ \boxed{\ \log B_2(\eps)=L\log L+L\log\log L+O(L).\ }
+\]
+The same estimate holds for Boolean competitors and even when the target
+score is required to be homogeneous of degree two.
+\end{theorem}
+
+Equivalently $B_2(\eps)=(L\log L)^L\,2^{O(L)}$, with the factor between
+$2^{-CL}$ and $2^{CL}$. The theorem leaves an exponential factor in the
+number of bits. For Boolean competitors $\E|f-g|$ is twice the disagreement
+probability. Measuring the latter changes $L$ by one.
+
+\newpage
+\subsection{The question and the hierarchy}
+
+Diakonikolas and Kane \cite[Theorem 3]{DK} prove $\Delta_d(\eps)>0$
+for every fixed $d$ and $\eps>0$. Their bound on the inverse tolerance is of Ackermann type, and
+Section~5 of their paper asks for a nearly tight relation. In the remarks
+after their Theorem~3 they write: ``We believe that the right dependence
+is quasi-polynomial in $1/\eps$ for constant $d$.'' In Section~5 they note
+that standard bounds on integer weights show that the tolerance cannot
+exceed $\eps^{\Omega_d(\log(1/\eps)^{d-1})}$, which was the lower bound
+known before. Theorem~\ref{thm:main} shows that the stated belief is false
+already for $d=2$, in their setting: a degree-two threshold target, a
+competitor valued in $[-1,1]$ or Boolean, $L^1$ distance and Euclidean
+distance of Chow vectors. Their Theorem~3 is unaffected, and the upper
+bound here makes it quantitative at degree two. To compare endpoints
+with their implication $\dist(f,g)\le\eps$, use the examples below of
+distance at least $2^{-L}$ with requested error $2^{-L-1}$.
+For every fixed $a,C>0$, their Chow distances are eventually smaller
+than $2^{-C(L+1)^a}$.
+
+For integers $r\ge0$ put $s_r=65536+3r$. Define the following functions, where $T^{[j]}$ denotes
+$j$ iterations. The function $T_r$ is defined for integers $m\ge s_r$,
+so the second formula is used for $m\ge s_{r+1}$.
+\[
+ T_0(m)=\left\lfloor\frac{m(\lfloor\log m\rfloor-10)}2\right\rfloor,
+ \qquad T_{r+1}(m)=T_r^{[m-s_r-1]}(s_r).
+\]
+Here the index is one less than the degree.
+
+\begin{theorem}[Finite lower bounds]\label{thm:hierarchy}
+For each $r\ge0$ and $m\ge s_r$ there is a homogeneous degree-$(r+1)$
+score $p$ and a bounded competitor $g$ such that $D=\sgn p-g$ satisfies
+\[
+  \E|D|\ge2^{-m},\qquad \Ch_r(D)=0,\qquad
+  \|\Ch_{r+1}(D)\|_2\le2^{-T_r(m)}.
+\]
+\end{theorem}
+
+At degree three this already forces a tower of exponentials whose height
+grows linearly with $m$. Indeed $T_0(u)\ge2u$ in its domain, so
+$T_1(u)\ge 2^{u-s_0-1}s_0\ge2^{u/2}$ for large $u$.
+After a fixed number of initial steps the map $u\mapsto2^{u/2}$,
+iterated twice, dominates $u\mapsto2^u$. We do not give matching
+upper bounds for degrees three and above.
+
+\paragraph{Strategy.}
+At degree one, hard examples arise from thresholds requiring large integer
+weights \cite{Hastad,Goldberg,DDFS}. We give the certificate we need
+in Section~\ref{sec:lower}. Section~\ref{sec:selector} first gives a way
+to use such examples repeatedly while increasing the degree just once.
+For the quadratic upper bound we isolate a finite set of coordinates
+and describe the rest of the score by a collection of affine forms.
+Their short integer descriptions allow one simultaneous compression,
+even when some of the conditional probabilities are extremely small.
+
+\paragraph{Verification.}
+Theorem~\ref{thm:hierarchy} and the failure of every fixed polynomial
+bit budget for degree two have complete finite Lean proofs.
+The finite upper bound for degree two also has a Lean proof, by a
+different route from the one written here. The asymptotic comparisons,
+Boolean rounding and the upper-bound proof of
+Sections~\ref{sec:upper}--\ref{sec:sim} are on paper. Section~\ref{sec:scope} details the scope.
+
+\input{selector.tex}
+\input{quadratic.tex}
+\input{certificate.tex}
+\input{scope.tex}
+\end{document}

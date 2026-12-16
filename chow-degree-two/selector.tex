@@ -1,0 +1,148 @@
+\newpage
+\section{Cancelling moments with a selector}\label{sec:selector}
+
+A witness with parameters $(d,m,N)$ consists of a homogeneous degree-$d$
+score $p$ and functions $D,R$ on its sign cube satisfying
+\[
+\begin{gathered}
+ |D|\le1,\qquad pD>0\ \text{where }D\ne0,\qquad \E|D|\ge2^{-m},\\
+ \Pi_{<d}D=0,\qquad \Pi_{\le d}D=\Pi_{\le d}R,\qquad
+ \|R\|_\infty\le 2^{-N}/2.
+\end{gathered}
+\]
+Here $\Pi_{<d}$ is the orthogonal projection onto the span of the
+$\chi_S$ with $|S|<d$.
+The bounded competitor is $g=\sgn p-D$. Bessel's inequality gives
+$\|\Ch_d(D)\|_2\le\|R\|_2\le 2^{-N}/2$. A small \emph{pointwise}
+bound on a representative of the moments is what permits another step.
+
+\begin{lemma}[Composition]\label{lem:compose}
+A witness $(d,k,N)$ gives a witness $(d+1,k+2,N)$. Given also a
+witness $(d+1,m,k)$ it gives one with parameters $(d+1,m+1,N)$.
+\end{lemma}
+\begin{proof}
+Use independent cubes $x,y$. On the first take the old degree-$(d+1)$
+data $(p,D,R)$, or take all three functions zero if starting anew.
+On the second take the fresh degree-$d$ data $(h,U,V)$.
+Let $a=\E|U|\ge2^{-k}$, so $|R|\le a/2$.
+Use two additional independent signs $s_1,s_2$ and set $t=(s_1+s_2)/2$.
+The new score, discrepancy and representative are
+\begin{align*}
+ p'&=p(x)+M t h(y),\\
+ D'&=(1-|t|)D(x)+\tfrac12 t U(y)-|t|\, |U(y)|\,R(x)/a,\\
+ R'&=\tfrac12 t V(y).
+\end{align*}
+Choose $M>0$ so that $M|h(y)|>|p(x)|$ whenever $U(y)\ne0$.
+This is possible on a finite cube by sign compatibility.
+
+For $t=0$ the old score and discrepancy survive. For $t=\pm1$ the
+correction has magnitude at most $|U(y)|/2$. Consequently $|D'|\le1$,
+and whenever it is nonzero its sign agrees strictly with $p'$.
+For fixed $x,y$, the two active values of $D'$ differ by $U(y)$
+and have opposite weak signs. Since the selector has law
+$(1/4,1/2,1/4)$ on $(-1,0,1)$, this gives the exact identity
+\[
+ \E|D'|=\tfrac12\E|D|+\tfrac14\E|U| .
+\]
+This proves both mass bounds. Ties in $h$ cause no problem since
+$U$ is zero there.
+
+\newpage
+To verify all moments, test against $\chi_A(x)\chi_B(y)\chi_C(s)$
+with $|A|+|B|+|C|\le d+1$.
+The first and last terms of $D'$ both vanish against this test
+if $|A|<d+1$ by the hypotheses on $D,R$. Otherwise both $B$ and $C$
+are empty. Their combined contribution is
+\[
+ \tfrac12\E[D\chi_A]-
+ \frac{1}{2a}\E|U|\,\E[R\chi_A]=0.
+\]
+The middle term vanishes if $C$ is empty because $\E t=0$.
+Otherwise $|B|\le d$, so $U$ can be replaced by $V$. If the total
+degree is less than $d+1$ then $|B|<d$ and the middle term also
+vanishes. This proves $\Pi_{<d+1}D'=0$ and
+$\Pi_{\le d+1}D'=\Pi_{\le d+1}R'$. Finally
+$\|R'\|_\infty\le\|V\|_\infty/2$.
+\end{proof}
+
+\subsection{Starting and iterating the construction}
+
+The only input we need is proved in Section~\ref{sec:lower}. In dimension
+$m$ there are $C$ sign vectors $x_i$, counted with multiplicity,
+strictly positive for one linear form, with
+$y=\sum_i x_i\in\{-1,1\}^m$ and $m^m\le 2^{8m}C^2$.
+Use this form as $p$ and put
+\[
+ D(x)=C^{-1}\sum_{i=1}^C(\1_{\{x=x_i\}}-\1_{\{x=-x_i\}}),
+ \qquad R(x)=\frac{2\langle y,x\rangle}{C\,2^m}.
+\]
+The positive and negative supports are disjoint. Hence $|D|\le1$,
+$\E|D|=2^{1-m}$ and $D$ has the required signs. The mean is zero,
+and $R$ has exactly the same singleton moments as $D$. For $m\ge s_0$,
+\[
+ C\ge 2^{T_0(m)+m},\qquad \|R\|_\infty\le\frac{2m}{C2^m}
+ \le 2^{-T_0(m)}/2 .
+\]
+This proves the base witness $(1,m,T_0(m))$.
+
+Every $T_r(m)\ge 2m$ on its domain. For the induction, at the smallest
+next argument $m=s_r+3$ we iterate at least twice and
+$4s_r\ge2(s_r+3)$. Each increase by one adds another doubling.
+Now assume witnesses $(r+1,k,T_r(k))$ exist for every $k\ge s_r$.
+Start at $k=s_r$ with the first conclusion of Lemma~\ref{lem:compose}.
+The new mass parameter is $s_r+2$. Each further step takes the current
+precision as the fresh mass parameter, applies $T_r$ to this precision
+and adds one to the old mass parameter. Thus at $m$ the number of
+iterations is $m-s_r-1$, as claimed in Theorem~\ref{thm:hierarchy}.
+
+\newpage
+\subsection{Reading the quadratic rate}\label{sec:rate}
+
+Put $u_0=s_0$, $u_{j+1}=T_0(u_j)$ and $a_j=\log u_j$.
+For $u\ge65536$,
+\[
+  2u\le T_0(u),\qquad
+  c u\log u\le T_0(u)\le u\log u
+\]
+for an absolute $c>0$. Thus $a_j\ge16+j$ and
+$a_{j+1}\ge a_j+\log a_j-O(1)$. Summing first with the linear
+lower bound on $a_j$ gives $a_j\ge j\log j-O(j)$, using integral
+comparison for $\sum_{i\le j}\log i$. Substitute this bound in the
+same inequality. Now $\log a_i\ge\log i+\log\log i-O(1)$ for
+large $i$. For $i\ge\sqrt j$ the second term is at least
+$\log\log j-1$. We obtain
+\[
+ a_j\ge j\log j+j\log\log j-O(j).
+\]
+Use $m=\lfloor L\rfloor$ and $j=m-s_0-1$, so $j=L-O(1)$ and
+$j\log j=L\log L-O(\log L)$. The mass is at least
+$2^{-m}\ge\eps$, and the degree-two Chow norm is at most $2^{-u_j}$.
+This proves the lower bound on $\log B_2$ in Theorem~\ref{thm:main}.
+
+\subsection{Boolean competitors}
+
+For each degree $d$ the infimum over arbitrary finite dimensions
+is unchanged on requiring $g$ to be Boolean. A related random rounding
+argument is in \cite[Lemma 12]{DK}. For the weak inequality in our
+definition, round the conditional flip probability upward as follows.
+
+Use $b$ disjoint blocks of $d+1$ fresh signs each. The products within
+the blocks encode an independent uniform integer $J$ from $0$ to
+$2^b-1$. Let the target ignore all fresh signs. Put
+$t(x)=(1-f(x)g(x))/2$ and set
+\[
+  G(x,J)=
+  \begin{cases}
+    -f(x)&J<\lceil2^b t(x)\rceil,\\
+    f(x)&\text{otherwise}.
+  \end{cases}
+\]
+Then $\E|f-G|\ge\E|f-g|$ and the conditional mean of $G$ is within
+$2^{1-b}$ of $g$. Any monomial of degree at most $d$ touching a fresh
+block has zero correlation with $G$. Within that block flip one sign
+it uses and one it omits. This preserves $J$ and reverses the monomial.
+The change on the old coordinates has Euclidean norm at most
+$2^{1-b}$ by Bessel's inequality. Send $b$ to infinity. This argument
+preserves the form of the target and concerns the infimum. It does
+not require the rounded functions to have the exact lower-degree
+equalities of Theorem~\ref{thm:hierarchy}.

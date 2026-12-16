@@ -1,0 +1,154 @@
+\newpage
+\section{Short integer descriptions of linear forms}\label{sec:lattice}
+
+The next lemma bounds the \emph{product} of the lengths of the integer
+directions. Bounding each length by the same worst-case estimate would
+lose another factor $D$ in the exponent.
+
+\begin{lemma}\label{lem:short}
+For $D\ge2$ suppose $\Pr(|a\cdot X|\le1)\ge2^{-D}$. Then
+\[
+ a=r_0+\sum_{j=1}^s t_j k_j,\qquad
+ k_j\in\Z^n\setminus\{0\},\quad t_j\in\R,\quad s\le D,
+\]
+where
+\[
+  \log(2+\|r_0\|_2)+\sum_{j=1}^s\log\|k_j\|_2=O(D\log(2D)).
+\]
+\end{lemma}
+
+\subsection{Integer projection and its atoms}
+
+Choose a maximal list of coordinates of $a$ for which every nonzero
+ternary combination of the selected coefficients has magnitude strictly
+greater than one. Write $v$ for the list of coefficients, $k$ for
+its length. The $2^k$ signed sums are pairwise separated by more than
+two. Conditional on the other signs at most one sum can put $a\cdot X$
+in $[-1,1]$, so $k\le D$. By maximality,
+\[
+ a=Bv+r,\qquad B\in\{-1,0,1\}^{n\times k},\qquad
+ \|r\|_2^2\le16\cdot 2^{2D}.
+\]
+Indeed use the unit rows on the selected coordinates, zero rows for
+$|a_i|\le1$, and ternary combinations within one on all other coordinates.
+Lemma~\ref{lem:anti} bounds the sum of the squared errors. If $k=0$
+this proves Lemma~\ref{lem:short}. Otherwise put $V=B^\top B$,
+which is positive definite, and $Y=B^\top X$.
+
+\begin{lemma}\label{lem:atom}
+For this matrix $B$ we have
+$\max_z\Pr(Y=z)\le(C\sqrt k)^k/\sqrt{\det V}$.
+\end{lemma}
+\begin{proof}
+Write $b_i$ for the rows, omitting zeros. Fourier inversion on the
+integer lattice bounds an atom by the integral of
+$\prod_i|\cos(2\pi b_i\theta)|$ for uniform $\theta\in[0,1)^k$.
+Indeed each integer frequency integrates to zero except the origin.
+Sample an invertible $k$-row submatrix $H$ with probability
+$\det(H)^2/\det V$, using Cauchy--Binet. Its inclusion probabilities
+$\lambda_i$ are positive since each nonzero row extends to a basis.
+Also $\sum_i\lambda_i=k$.
+
+\newpage
+Put $f_i=|\cos(2\pi b_i\theta)|$. The weighted geometric mean over
+$H$ of $\prod_{i\in H} f_i^{1/\lambda_i}$ is exactly $\prod_i f_i$.
+Bound it by the weighted arithmetic mean. For each basis, $H\theta$
+modulo one is uniform, since the integer torus map is surjective
+and its image law is translation invariant. Hence the integral for
+that basis factors and is at most $C^k\prod_{i\in H}\sqrt{\lambda_i}$.
+For the one-dimensional estimate, on $[-\pi/2,\pi/2]$ one has
+$0\le\cos t\le e^{-t^2/2}$ by integrating $\tan t\ge t$ on the
+positive half. Cauchy--Schwarz and Cauchy--Binet now give
+\[
+ \left(\E_H\prod_{i\in H}\sqrt{\lambda_i}\right)^2
+ \le \E_H\prod_{i\in H}\lambda_i
+ =\frac{\det(\sum_i\lambda_i b_i^\top b_i)}{\det V}
+ \le\frac{k^k}{\det V}.
+\]
+The last matrix in the numerator has trace at most $k^2$.
+\end{proof}
+
+\subsection{Counting central rows}
+
+With probability at least $2^{-D-1}$ we have simultaneously
+\[
+ |a\cdot X|\le1,\qquad |r\cdot X|\le 2^{6D},\qquad
+ \|V^{-1/2}Y\|_2\le 10D.
+\]
+Use the second moment bound on $r\cdot X$. Each coordinate of
+$V^{-1/2}Y$ is a linear form of norm one, so the last exceptional
+probability is bounded by $2k\exp(-50D^2/k)$. This follows by
+multiplying $\cosh(t)\le e^{t^2/2}$ for the independent signs,
+applying exponential Markov and taking a union bound.
+
+Let $E\subset\Z^k$ be the set of values of $Y$ on this event, so
+the probability of the event is at most $|E|$ times the largest atom. Lemma~\ref{lem:atom}
+implies
+\begin{equation}
+ |E|\ge2^{-O(D\log(2D))}\sqrt{\det V},\qquad
+ |z\cdot v|\le1+2^{6D}\quad(z\in E).                    \label{eq:rows}
+\end{equation}
+Put $h=\dim\spn E$. Choose an integer row basis $U$ of the lattice
+$\Lambda=\spn_{\R}(E)\cap\Z^k$. Its rows can be completed to an
+integer unimodular matrix $T$. Indeed the quotient $\Z^k/\Lambda$
+is torsion-free by definition of $\Lambda$, hence free by the structure
+theorem for finitely generated abelian groups. Lift a basis of the quotient.
+
+Take the last $k-h$ columns $C$ of $T^{-1}$. These form an integer basis
+of $\ker U\cap\Z^k$. The complementary principal minor identity for
+$TV^{-1}T^\top$, or the Schur complement, gives
+\begin{equation}
+ \sqrt{\det(C^\top V C)}=\sqrt{\det V}\,\sqrt{\det(UV^{-1}U^\top)}.
+ \label{eq:jacobi}
+\end{equation}
+We use determinant one in dimension zero.
+
+\newpage
+\subsection{Converting the count to short directions}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:short}]
+Choose $h$ independent rows $J$ from $E$ maximizing $|\det R|$ for
+$J=RU$. Every row of $E$ has integer coordinates in $U$. Its coordinates
+in $J$ have magnitude at most one by replacing one row at a time.
+Consequently distinct rows give distinct residues modulo three times
+the row lattice of $J$. There are $3^h|\det R|$ such residues in
+$\Lambda$, by the index formula for an integer lattice. This formula
+also follows by integer row elimination and counting residues from the
+diagonal of a triangular basis. Thus $|\det R|\ge |E|/3^h$.
+
+Every row of $JV^{-1/2}$ has norm at most $10D$ by our choice of $E$.
+Hadamard's inequality and \eqref{eq:rows}--\eqref{eq:jacobi} give
+\begin{align*}
+ (10D)^h&\ge\sqrt{\det(JV^{-1}J^\top)}
+ =\frac{|\det R|}{\sqrt{\det V}}\sqrt{\det(C^\top VC)}\\
+ &\ge2^{-O(D\log(2D))}\sqrt{\det(C^\top VC)} .
+\end{align*}
+The last square root is at least one, since $BC$ is integral with
+independent columns. This calculation has two consequences.
+
+First, the lattice $BC\Z^{k-h}$ has covolume at most
+$2^{O(D\log(2D))}$ in its span. Second, the product of nonzero singular
+values of $JV^{-1/2}$ is at least $2^{-O(D\log(2D))}$.
+Its largest singular value is at most $10D\sqrt h$. For $h>0$ its
+smallest nonzero singular value is therefore at least
+$2^{-O(D\log(2D))}$. Project $V^{1/2}v$ orthogonally onto the kernel
+of $JV^{-1/2}$ and write the result as $V^{1/2}v_0$. Applying the
+singular value bound to $Jv$ and using \eqref{eq:rows} yields
+\[
+  \|B(v-v_0)\|_2\le 2^{O(D\log(2D))},\qquad
+  Bv_0\in\spn_{\R}(BC).
+\]
+For $h=0$ take $v_0=v$.
+
+In the lattice of rank $s=k-h$ choose successively shortest vectors
+$k_j$ outside the span of their predecessors. Their lengths $\lambda_j$
+are nondecreasing. In an orthonormal basis adapted to the successive
+spans, an open box with side lengths $\lambda_j/\sqrt s$ contains no
+two distinct points congruent modulo the lattice. Indeed if the last
+nonzero coordinate of their difference has index $j$, the difference
+is outside the preceding span and has length less than $\lambda_j$.
+Cutting the box by translates of a fundamental domain and translating
+back gives $\prod_j\lambda_j\le s^{s/2}\sqrt{\det(C^\top VC)}$.
+For $s=0$ take the empty product. Set $r_0=r+B(v-v_0)$ and express
+$Bv_0$ in the real basis of the $k_j$. This proves the lemma.
+\end{proof}

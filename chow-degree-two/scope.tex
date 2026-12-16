@@ -1,0 +1,97 @@
+\newpage
+\section{Consequences and verification scope}\label{sec:scope}
+
+\paragraph{Reconstruction.}
+A sufficient tolerance for one algorithm follows by applying
+Diakonikolas and Kane \cite[Theorem 37]{DK}. Choose $\xi>0$ with
+$6\xi<\Delta_2(\eps)$. Given parameters within Euclidean error $\xi$
+of the target, their algorithm produces, with probability at least
+$1-\delta$, a quadratic polynomial clipped to $[-1,1]$ whose Chow
+distance from the target is at most $6\xi$. Its $L^1$ error is less
+than $\eps$. Taking the sign gives a quadratic threshold of disagreement
+probability less than $\eps$, since a wrong label costs at least one
+in pointwise absolute error. Their time bound is
+$\widetilde O(n^4)\operatorname{poly}(1/\xi)\log(1/\delta)$.
+Our proof allows $\xi=2^{-F_{\ell+1}}$ for large $L$, with the constants
+chosen in Section~\ref{sec:upper}.
+
+The lower examples have a threshold target and a bounded or Boolean
+competitor. They leave open how much accuracy is necessary for
+reconstruction with a promised threshold target. A lower bound against
+two threshold functions, or on the complexity of learning from full
+examples, would require a separate argument.
+
+\paragraph{Proof record.}
+The standalone Lean file \texttt{ExpectedHierarchy.lean} specifies the
+uniform mean, signs, monomials, homogeneous scores, all moment differences
+and the recurrence. The conclusions in \texttt{HierarchyMain.lean} are
+\texttt{all\_degrees}, \texttt{quadratic} and \texttt{no\_quasipolynomial}.
+The last asserts that for every $k$ and arbitrarily large integral $m$,
+a quadratic example at error at least $2^{-m}$ has Chow distance at most
+$2^{-m^k-1}$. These finite proofs include the linear construction and
+have been rebuilt and replayed from source in Lean 4.28.0 with mathlib.
+The finite upper bound is also checked in Lean, by a second route through
+the estimates with different constants. The file
+\texttt{ExpectedQuadratic.lean} states it: for every integer $u\ge1000$,
+every quadratic threshold $f$ and every $g$ valued in $[-1,1]$ on any
+finite set of coordinates,
+\[
+ \E|f-g|\ge32\cdot2^{-u}\quad\Longrightarrow\quad
+ \|\Ch_2(f-g)\|_2\ge2^{-P(u)},\qquad
+ P(u)=2^{100000u}\bigl(2^{60}u(1+\lfloor\log u\rfloor)\bigr)^{u+1}.
+\]
+The theorem is \texttt{Chow.Q.robust} in \texttt{QMain.lean}. Since
+$\log P(u)=u\log u+u\log\log u+O(u)$, applying this with
+$u=\lceil L\rceil+5$, so that $32\cdot2^{-u}\le\eps$, and the quadratic
+lower construction with $m=\lfloor L\rfloor$, give Theorem~\ref{thm:main} for bounded competitors. All the
+declarations named depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The algorithms, the asymptotic evaluation, Boolean rounding and the proof
+of the upper bound as written in
+Sections~\ref{sec:upper}--\ref{sec:sim} are on paper. The main proofs use elementary linear algebra,
+finite probability, integration on a torus, and the lattice facts
+explained in Section~\ref{sec:lattice}. Only the reconstruction
+consequence invokes an external algorithmic theorem.
+
+The Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{chow-degree-two}. We searched for earlier work on this
+question and found none beyond the papers cited. No assertion of priority
+is made beyond that comparison.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AV}
+N. Alon and V. H. V\~u.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{Anti-Hadamard
+matrices, coin weighing, threshold gates and indecomposable hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series A} 79 (1997).
+\bibitem{Linear}
+B. Cortooms. Sharp robustness of Chow parameters. Manuscript, 2026.
+\url{https://github.com/bartcortooms/math-papers}, directory
+\texttt{robust-chow}.
+\bibitem{DDFS}
+A. De, I. Diakonikolas, V. Feldman and R. A. Servedio.
+\href{https://www.cs.columbia.edu/~rocco/Public/chow-journal3b.pdf}{Nearly
+optimal solutions for the Chow parameters problem and low-weight approximation
+of halfspaces}. \emph{Journal of the ACM} 61 (2014).
+\bibitem{DK}
+I. Diakonikolas and D. M. Kane.
+\href{https://arxiv.org/abs/1811.03491}{Degree-$d$ Chow parameters robustly
+determine degree-$d$ PTFs (and algorithmic applications)}. STOC 2019.
+Numbering follows the full version, arXiv:1811.03491.
+\bibitem{Goldberg}
+P. W. Goldberg.
+\href{https://www.cs.ox.ac.uk/people/paul.goldberg/papers/sidma42676.pdf}{A
+bound on the precision required to estimate a Boolean perceptron from its
+average satisfying assignment}. \emph{SIAM Journal on Discrete Mathematics}
+20 (2006).
+\bibitem{Hastad}
+J. H{\aa}stad.
+\href{https://www.csc.kth.se/~johanh/threshweights.pdf}{On the size of weights
+for threshold gates}. \emph{SIAM Journal on Discrete Mathematics} 7 (1994).
+\end{thebibliography}

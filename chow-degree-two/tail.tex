@@ -1,0 +1,102 @@
+\newpage
+\section{Isolating a quadratic tail}\label{sec:tail}
+
+We prove Lemma~\ref{lem:head} using an elementary small-ball estimate.
+Throughout this section $X$ denotes a vector of uniform independent signs.
+
+\begin{lemma}[Clipped second moment]\label{lem:anti}
+Let $S=\sum_i X_i v_i$ for vectors in a finite-dimensional Euclidean
+space. If $\Pr(\|S\|\le R)\ge\alpha>0$ with $R>0$, then
+\[
+  \sum_i\min(\|v_i\|^2,R^2)\le C R^2/\alpha^2 .
+\]
+In the scalar case one may take $C=16$.
+\end{lemma}
+\begin{proof}
+First suppose the $v_i$ are scalars and $R=1$. Put
+$c_i=\max(-1,\min(1,v_i))$ and $\phi(t)=\max(-2,\min(2,t))$.
+Flipping sign $i$ gives
+\[
+ 2\E[c_i X_i\phi(S)]=
+ \E[c_i X_i(\phi(S)-\phi(S-2v_iX_i))]\ge\alpha c_i^2.
+\]
+The integrand is nonnegative by monotonicity. On $|S|\le1$ the clipped
+change has magnitude at least $|c_i|$, since the initial value is a
+unit from either boundary or farther. Summing and applying
+Cauchy--Schwarz gives $\alpha\|c\|_2^2\le4\|c\|_2$. Scaling proves
+the scalar result for all radii.
+
+In the vector case choose a random direction $g$ with independent
+uniform sign coordinates in an orthonormal basis. Put $b_i=g\cdot v_i$.
+By expansion, $\E b_i^2=\|v_i\|^2$ and $\E b_i^4\le3\|v_i\|^4$.
+Consequently $b_i^2\ge\|v_i\|^2/2$ with probability at least $1/12$,
+by Cauchy--Schwarz on the contribution of this event to the second
+moment. Give each successful index weight $\min(\|v_i\|^2,R^2)$.
+With probability at least $1/24$ the successful weight is at least
+$1/24$ of the total weight, by averaging.
+
+For $G=\{\|S\|\le R\}$,
+$\E_g\E_X[(g\cdot S)^2\mid G]\le R^2$. By Markov we can choose a
+direction meeting the weight condition with inner expectation at
+most $48R^2$. For this fixed direction, the probability of
+$|\sum_i X_i b_i|\le\sqrt{96}R$ is at least $\alpha/2$.
+Apply the scalar result. Each successful index contributes at least
+half its weight to $\sum_i\min(b_i^2,96R^2)$. This proves the claim.
+\end{proof}
+
+We will apply the scalar bound to affine forms as well. If the event
+concerns an absolute value, multiplying the whole affine form by an
+independent sign produces a linear form in independent signs, with the
+constant as its extra coefficient.
+
+\newpage
+\subsection{From one cut to all the coefficients}
+
+\begin{proof}[Proof of Lemma~\ref{lem:head}]
+Regard each quadratic coefficient as the weight of an unordered edge.
+For any bipartition write $M$ for the matrix of crossing weights, $x$
+for row signs, $y$ for column signs. Resample $x$ independently as $x'$.
+By conditioning on $y$ and applying Cauchy--Schwarz, both $|p(x,y)|$
+and $|p(x',y)|$ are at most one with probability at least $\eta^2$.
+Their difference is affine in $y$, with slope $Z=M^\top(x-x')$.
+
+Set $\rho=\eta^2/2$. There is an event $G$ of pairs $(x,x')$ of
+probability at least $\rho$ on which the difference has magnitude at
+most two with conditional probability at least $\rho$.
+The scalar estimate of Lemma~\ref{lem:anti} gives
+\[
+   \sum_j\min(Z_j^2,1)\le R:=64/\rho^2\quad\text{on }G.
+\]
+Remove columns with $\Pr(|Z_j|>1\mid G)>1/8$. There are at most $8R$.
+
+Sample each remaining column independently with probability $q=1/(8R)$
+to form $J$. Call a sample good if
+$\Pr(\exists j\in J:\ |Z_j|>1\mid G)\le1/2$.
+Conditional on inclusion of a fixed remaining $j$, the expected value of
+this probability is at most $1/8+qR=1/4$ by a union bound. Hence
+$\Pr(J\text{ good},\ j\in J)\ge q/2$.
+For a good $J$, unconditionally $\Pr(\|Z_J\|^2\le R)\ge\rho/2$.
+Apply the vector estimate with radius $\sqrt R$ to the rows of $M$
+restricted to $J$ and their negatives. The signs $(x,x')$ are independent
+under this unconditional law. Thus
+\[
+ \sum_i\min\left(\sum_{j\in J}M_{ij}^2,R\right)\le O(R/\rho^2).
+\]
+Let $a_i$ sum $M_{ij}^2$ over retained columns.
+The left side dominates
+$\sum_i\sum_{j\in J}M_{ij}^2\min(1,R/a_i)$, taking the factor as one
+when $a_i=0$. Multiply by the indicator of good samples and average.
+The inclusion bound gives $\sum_i\min(a_i,R)\le O(R^2/\rho^2)$.
+Remove the rows with $a_i>R$. Hence $O(\rho^{-4})$ vertices of this
+cut suffice to leave squared mass $O(\rho^{-6})$.
+
+To find a single head, assign each vertex capacity $R$. Process every
+edge once, giving it as much mass as allowed by its squared weight and
+the unused capacities of both endpoints. On any cut, crossing mass is
+at most $O(\rho^{-4})R+O(\rho^{-6})$ by the deletion estimate.
+A uniform random cut captures half the mass in expectation. Thus total
+assigned mass is $O(\rho^{-6})$. The saturated vertices number
+$O(\rho^{-4})$ and every edge between unsaturated vertices received
+its full squared weight. Use the saturated vertices as the head.
+Orthogonality gives the asserted tail norm.
+\end{proof}

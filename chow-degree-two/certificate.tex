@@ -1,0 +1,113 @@
+\newpage
+\section{The linear certificate}\label{sec:lower}
+
+For completeness we include the certificate from the degree-one case \cite{Linear}. We start from
+a variant of H{\aa}stad's lexicographic Walsh threshold \cite[Section 2]{Hastad}.
+We order characters by binary value and aggregate whole partitions of
+the address space. The resulting integer combination of positive inputs
+has an explicit small sum. Large certificates are also related to the
+inverse matrix constructions of Alon and V\~u \cite[Sections 2 and 3.3]{AV}.
+We give the multiplicities directly.
+
+\begin{lemma}\label{lem:certificate}
+For $m=2^k$, $k\ge 1$, there is an odd strict homogeneous threshold
+$f$ on $m$ bits and a multiset $\mathcal M$ of $C$ inputs with $f=1$
+such that
+\[
+  \sum_{x\in\mathcal M} x\in\{-1,1\}^m,
+  \qquad 2^{km/2-2m}\le C\le 2^{km/2+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Index the $m$ coordinates by $u\in\{-1,1\}^k$ and write $S_j$ for
+the positions of the ones in the $k$-bit integer $j$. For $0\le j<m$
+write $\chi_j(u)=\prod_{\ell\in S_j}u_\ell$. These sign vectors form
+an orthogonal basis by pairing the two signs of a differing coordinate.
+Let $f(x)$ be the sign of the last nonzero $\langle x,\chi_j\rangle$
+in increasing order of $j$. This is the sign of the strict linear form
+\[
+ \sum_{j=0}^{m-1}(m+1)^j\langle x,\chi_j\rangle .
+\]
+Indeed the last coefficient has absolute value at least one, and all
+preceding terms together have smaller absolute value.
+
+We build a multiset summing to $\chi_j$. Start with the one input
+$\chi_1$, then run through all $j$ with $|S_j|\ge2$ in increasing order.
+Let $i$ be the preceding index in this sequence including the initial $1$.
+Then $T=S_i\cap S_j$ has size $|S_j|-1$. Usually $i=j-1$, which
+clears the lowest set bit of $j$ and fills the positions below it.
+If $j-1$ is a power of two, then $j=2^b+1$, $i=2^b-1$ and the
+intersection consists of the low bit. Put $q=2^{|T|}$.
+
+For every sign pattern $v$ on $T$ use the input
+\[
+ z_v(u)=-\chi_i(u)+\big(\chi_i(u)+\chi_j(u)\big)\,
+                        \1_{\{u|_T=v\}} .
+\]
+It equals $\chi_j$ on this cell and $-\chi_i$ elsewhere. To check its
+label, expand the cell indicator as $q^{-1}\prod_{\ell\in T}(1+v_\ell u_\ell)$.
+Every nonconstant term removes a nonempty subset of bits from $i$ or $j$,
+so the leading character is $\chi_j$ with coefficient $1/q$. Thus
+$f(z_v)=1$. Summing the cells gives the exact identity
+\[
+   \chi_j=(q-1)\chi_i+\sum_v z_v .                         \tag{*}
+\]
+Take $q-1$ copies of the previous multiset and add these $q$ inputs.
+The size changes from $c$ to $(q-1)c+q$, which lies between
+$2^{|S_j|-2}c$ and $2^{|S_j|}c$ since $c\ge1$ and $q\ge2$.
+The sum of $|S_j|$ over all $j$ is $km/2$. The omitted indices
+have $|S_j|-2\le0$. Multiplying proves both bounds (with slack in
+the upper one). The last character is $\chi_{m-1}$.
+\end{proof}
+
+\newpage
+\subsection{Combining certificates in every dimension}
+
+Call a list of $C$ sign vectors in dimension $m$ a certificate if they
+are all strictly positive for one linear form and their sum is a sign
+vector. Multiplicities are allowed. The form need only be positive on
+the listed rows.
+
+\begin{lemma}\label{lem:glue}
+Certificates of lengths $C_A,C_B$ in positive dimensions $a,b$ give
+one of length at least $C_A C_B/2$ in dimension $a+b$.
+\end{lemma}
+\begin{proof}
+Write the two lists as $x_i,z_j$, their sums as $y_A,y_B$ and their
+scores as $h_A,h_B$. Normalize the minimum score on the second list
+to one, attained at $\beta$. Then
+\[
+ t(z)=b h_B(z)-\langle\beta,z\rangle
+\]
+vanishes at $\pm\beta$ and is strictly positive on all listed rows
+different from $\beta$. Use $h_A(x)+Tt(z)$ with $T$ sufficiently large.
+
+Let $r$ count occurrences of $\beta$ and put $q=C_B-r$. First take
+$(-y_A,z_j)$ for the $q$ other rows. Then add $q+1$ copies of the
+first list, each paired with suitable signs times $\beta$. All these
+rows are strictly positive. To choose the signs, fix one coordinate
+$u$ of the first block and $v$ of the second. Use one copy with
+$\delta=-z_{j,v}\beta_v$ for each of the $q$ rows and a last copy with
+$\delta=y_{B,v}\beta_v$. Within each copy pair $x_i$ with
+$\delta x_{i,u}y_{A,u}\beta$. The sum in its second block is
+$\delta\beta$ because $\sum_i x_{i,u}=y_{A,u}$. The $\delta$'s
+sum to $r$, so the total is $(y_A,y_B)$ and $r\le q+1$. The length
+$q+(q+1)C_A$ is at least $C_A C_B/2$.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+For every $m\ge1$ a certificate exists with $m^m\le 2^{8m}C^2$.
+\end{corollary}
+\begin{proof}
+For $1\le m<2^k$ prove by induction on $k$ that one can achieve
+$2^{km}\le2^{6m+2^k}C^2$. The case $k=0$ is empty.
+Put $a=2^{k-1}$. For $m<a$ use the previous stage and $m\le a$.
+For $m=a$ use Lemma~\ref{lem:certificate}, or a single positive bit
+if $a=1$. For $m=a+b$ with $1\le b<a$, combine that power-of-two
+certificate with the induction hypothesis for $b$ using
+Lemma~\ref{lem:glue}. The resulting exponent is at most
+$4a+(6b+a)+2+m\le6m+2a$.
+Choose the least $k$ with $m<2^k$, so $2^k\le2m$.
+\end{proof}
+

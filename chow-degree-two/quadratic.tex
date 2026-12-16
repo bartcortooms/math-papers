@@ -1,0 +1,153 @@
+\newpage
+\section{An upper bound from affine dimension}\label{sec:upper}
+
+We prove the remaining direction of Theorem~\ref{thm:main}.
+The following two lemmas account for the dimension dependence.
+We first show how their quantitative conclusions are used.
+
+\begin{lemma}[Quadratic tail]\label{lem:head}
+If $p$ has degree at most two and $\Pr(|p|\le1)\ge\eta>0$, one can
+select $m=O(\eta^{-8})$ of its signs, denoted by $x$, such that with
+the remaining signs $y$,
+\[
+  p(x,y)=u(x)+a(x)\cdot y+q(y),\qquad \|q\|_2=O(\eta^{-6}).
+\]
+Here $u$ has degree at most two, $a$ is vector-valued affine, and $q$
+is homogeneous multilinear of degree two.
+\end{lemma}
+
+Call $x$ the head and write $c(x)=(1,x)$. The second lemma describes
+what can be done with a basis of head assignments. A set of many
+assignments supplies most of the basis. Extra rows may be available
+only at far lower probabilities.
+
+\begin{lemma}[Simultaneous compression]\label{lem:sim}
+Use the decomposition in Lemma~\ref{lem:head}. Suppose $\ell\ge2$,
+$m,\|q\|_2\le2^{C_0\ell}$ for an absolute constant $C_0\ge1$.
+From a set $A$ of head assignments of mass at least $2^{-\ell}$ select
+rows $c(x_1),\ldots,c(x_b)$ forming a basis of $\spn c(A)$.
+Adjoin further rows $c(x_{b+1}),\ldots,c(x_{b+s})$ so the full list
+is independent. Write $H$ for its span.
+
+Suppose $\tau\ge1$ and
+$\Pr_y(|p(x_i,y)|\le\tau)\ge2^{-D_i}$, where $D_i=\ell$ for $i\le b$
+and $D_i\ge\ell$ otherwise. For any $W\ge1$ there is a score $p_*$
+of degree at most two with
+\begin{equation}
+ \log(2+\|p_*\|_2)\le C\left((m+\ell+2)^4+\log(2W)
+ +\sum_{i>b}D_i\big(\log(2D_i)+\ell\log(2\ell)\big)\right).
+ \label{eq:cost}
+\end{equation}
+Here $C$ depends only on $C_0$. For every fixed $x$ with $c(x)\in H$,
+except on a set of $y$ of probability at most $2^{-W}$,
+\begin{equation}
+ \begin{aligned}
+   |p(x,y)|\le\tau&\implies p_*(x,y)=p(x,y)/\tau,\\
+   |p(x,y)|>\tau&\implies \sgn(p(x,y))p_*(x,y)\ge1.
+ \end{aligned}
+ \label{eq:clip}
+\end{equation}
+\end{lemma}
+
+The norm in \eqref{eq:cost} is global. The sign guarantee in
+\eqref{eq:clip} is restricted to $H$. Crucially, a new direction with
+parameter $D_i$ costs neither $mD_i$ nor $D_i^2$ in \eqref{eq:cost}.
+The two lemmas are proved in Sections~\ref{sec:tail} and~\ref{sec:sim}.
+
+\newpage
+\subsection{Which head assignments to retain}
+
+Let $d=(f-g)/2$, $w=|d|$, $\mu=\E w\ge\eps/2$.
+Then $0\le w\le1$ and $d=fw$. Shift the constant of $p$ slightly
+upward to remove ties without changing its labels on the finite cube.
+Multiply the score by a positive constant so that $1$ is a median of
+$|p|$ under the law with density $w/\mu$. Thus
+\begin{equation}
+ \E w\1_{\{|p|\le1\}}\ge\mu/2,\qquad
+ \E w\1_{\{|p|\ge1\}}\ge\mu/2.                           \label{eq:median}
+\end{equation}
+Apply Lemma~\ref{lem:head} with $\eta=\eps/4$. Put
+$\ell=\lceil L\rceil+6$. We can fix $C_0$ so that
+$m,\|q\|_2\le2^{C_0\ell}$. On the head cube let
+\[
+ v(x)=\E_y w(x,y),\qquad A=\{x:v(x)\ge2^{1-\ell}\}.
+\]
+This set has mass at least $\mu-2^{1-\ell}\ge2^{-\ell}$, since
+$\Pr(A)\ge\E[v\1_A]\ge\mu-2^{1-\ell}$. Take a
+basis from $c(A)$ and put $H_0=\spn c(A)$. Then
+$\operatorname{codim} H_0\le\ell$. Indeed its affine slice with first
+coordinate one has dimension $\dim H_0-1$. Projection to suitably
+chosen free coordinates is injective there, so the slice meets the cube
+in at most $2^{\dim H_0-1}$ points.
+
+For large absolute constants $B,K$ define
+\[
+  F_j=2^{B\ell}\big(K\ell\log(2\ell)\big)^j\quad(0\le j\le\ell+1).
+\]
+Start at $s=0$. While some $x$ with $c(x)\notin H_s$ satisfies
+$v(x)\ge 2^{1-F_{s+1}}$, choose such a row as $c(x_{b+s+1})$,
+adjoin it to form $H_{s+1}$ and increase $s$ by one. Each addition
+raises dimension, so $s\le\ell$. At termination let $H=H_s$ and
+$W=F_{s+1}$. Then
+\begin{equation}
+ \E w\1_{\{c(x)\notin H\}}\le 2^{1-W}.                    \label{eq:outside}
+\end{equation}
+
+At each selected state $x_i$ choose a median $r_i$ of $|p(x_i,y)|$
+under the conditional law with density $w(x_i,y)/v(x_i)$.
+Take $\tau=\max(1,\max_i r_i)$. At every selected state the unweighted
+probability of $|p|\le\tau$ is at least $v(x_i)/2$. Thus the hypotheses
+of Lemma~\ref{lem:sim} hold with $D_i=\ell$ for $i\le b$ and
+$D_{b+j}=F_j$ for $1\le j\le s$. The common scale lets us keep the
+original probability estimate at every earlier row.
+
+\newpage
+\subsection{Paying for exceptional inputs}
+
+The selected span carries enough mass above the common threshold to
+test against the compressed score. Specifically, for large $L$,
+\begin{equation}
+ \E w\1_{\{c(x)\in H,\ |p|\ge\tau\}}\ge2^{-W/100}.           \label{eq:above}
+\end{equation}
+When $\tau=1$ use \eqref{eq:median} and \eqref{eq:outside} to get at
+least $\mu/2-2^{1-W}$. Otherwise take a selected state attaining
+the largest median. Its conditional weighted mass above or at that
+median is at least $v(x_i)/2\ge2^{-F_s}$, also when $s=0$ since
+$F_0\ge\ell$. One head assignment has probability $2^{-m}$, so it
+suffices to have $m+F_s\le W/100$.
+
+Choose $B>4C_0+10$. For fixed $K\ge2$ and all sufficiently large
+$\ell$ we have
+\[
+ \log(2F_j)\le(B+5)\ell\log(2\ell),\qquad
+ \sum_{j=1}^s F_j\le 2F_s.
+\]
+Thus the contribution to \eqref{eq:cost} from the new directions is at
+most $2C(B+6)W/K$. Choose $K\ge1000(C+1)(B+6)$.
+The other terms in \eqref{eq:cost} and $m+F_s$ are $o(W)$
+uniformly in $0\le s\le\ell$. This proves \eqref{eq:above} and gives
+$\|p_*\|_2\le2^{W/100}$.
+
+Let $\mathcal B$ consist of the assignments outside $H$ and the
+exceptions to \eqref{eq:clip} inside $H$. Then
+$\E d^2\1_{\mathcal B}\le\E w\1_{\mathcal B}\le3\cdot2^{-W}$.
+Off $\mathcal B$ we have $dp_*\ge0$, with $dp_*\ge w$ when
+$|p|\ge\tau$. On $\mathcal B$ apply Cauchy--Schwarz. This gives
+\[
+ \E[dp_*]\ge2^{-W/100}-2^{-W}-\|p_*\|_2\sqrt{3\cdot2^{-W}}
+ \ge\tfrac12\,2^{-W/100}.
+\]
+Since $p_*$ has degree at most two,
+\[
+ \|\Ch_2(f-g)\|_2\ge 2\E[dp_*]/\|p_*\|_2\ge2^{-W/50}.
+\]
+Finally
+\[
+ \log W\le B\ell+(\ell+1)(\log\ell+\log\log(2\ell)+\log K)
+ = L\log L+L\log\log L+O(L).
+\]
+This proves the upper estimate subject to the two lemmas.
+
+\input{tail.tex}
+\input{lattice.tex}
+\input{simultaneous.tex}
