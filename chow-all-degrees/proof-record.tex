@@ -1,0 +1,120 @@
+\newpage
+\section{Reconstruction and proof record}\label{sec:scope}
+
+\paragraph{A sufficient tolerance for reconstruction.}
+Apply Diakonikolas and Kane \cite[Theorem 37]{DK}. Choose $\xi>0$
+with $6\xi<\Delta_d(\eps)$. Given parameters within Euclidean error
+$\xi$ of the target, with probability at least $1-\delta$ their
+algorithm produces a degree-$d$ polynomial clipped to $[-1,1]$
+whose Chow distance from the target is at most $6\xi$.
+Its $L^1$ error is less than $\eps$. Taking the sign gives a degree-$d$
+threshold of disagreement probability less than $\eps$, since a
+wrong label costs at least one in pointwise absolute error. Their time
+bound is $\widetilde O(n^{2d})\operatorname{poly}(1/\xi)\log(1/\delta)$.
+For example, for $d\ge3$, $L\ge0$ integral and $\eps=2^{-L}$,
+Theorem~\ref{thm:joint} allows $\xi=2^{-\A(d+1,L+9)-3}$.
+
+The structural lower bounds here compare a threshold to a bounded
+or Boolean function. A necessary tolerance for reconstruction
+under a promise that both alternatives are thresholds requires
+a separate construction. Likewise these lower bounds concern the
+information in the Chow vector. They impose no learning-time lower
+bound for algorithms with access to full labeled examples.
+
+\paragraph{Finite statements.}
+The Lean 4.28.0 sources use mathlib and are public at
+\url{https://github.com/bartcortooms/math-papers} in the directory
+\texttt{chow-all-degrees}. The following
+files state the results independently of the proofs.
+\begin{itemize}
+ \item \texttt{ExpectedHierarchy.lean} defines signs, uniform means,
+ homogeneous scores, the moment vector through its squared norm,
+ and the recurrence. The bounded examples in
+ \texttt{ExpectedUniform.lean} have zero discrepancy moments below
+ the top degree. The large-degree cutoff there is existential.
+ \item \texttt{ExpectedDegrees.lean} allows all multilinear scores
+ of degree at most $d$. The uniform upper bound uses this convention.
+ \texttt{ExpectedBoolean.lean} states the finite rounded examples
+ with the explicit cutoff from Theorem~\ref{thm:hierarchy}.
+ \item \texttt{ExpectedAck.lean} uses mathlib's two-argument
+ \texttt{ack} and its definition of primitive recursion. The
+ conclusions in \texttt{AckMain.lean} and \texttt{UAckLower.lean}
+ include the three upper shifts $9,8,7$ starting in degrees $3,4,5$
+ respectively, and the lower bound for $L\ge65538$.
+ \item \texttt{ExpectedNear.lean} and \texttt{VMain.lean} state and
+ prove the large-degree lower bound starting at $L=0$,
+ Lemma~\ref{lem:near} and Corollary~\ref{cor:primitive}.
+\end{itemize}
+
+\newpage
+\paragraph{Quadratic upper bound.}
+The statement in \texttt{ExpectedQuadratic.lean} has a symmetric
+zero-diagonal matrix and a factor $1/2$ in the quadratic form, so
+each unordered pair is counted once. For every integer $m\ge1000$ it
+asserts
+\[
+ B_2(32\cdot2^{-m})\ \le\
+ 2^{100000m}\left(2^{60}m(\lfloor\log m\rfloor+1)\right)^{m+1}.
+\]
+Taking $m=\lceil L\rceil+5$ gives the upper estimate of
+Theorem~\ref{thm:main}. The formal proof uses second moments for
+the final clipping step and treats the error from large residuals
+in the inner product directly, as in Section~\ref{sec:terminal}.
+This avoids formalizing a high moment inequality. In the formal
+short-directions lemma the input exponent is integral and at least
+$1000$. Section~\ref{sec:lattice} keeps the size of the initial
+separated list to give the stated count also for real exponents.
+
+\paragraph{Scope.}
+The finite upper and lower bounds, the Ackermann comparisons and
+the primitive recursive obstruction are checked in Lean. The project
+README gives entry points and replay instructions. The limiting
+statements, equality of the infima under arbitrary Boolean rounding,
+agreement estimate following Lemma~\ref{lem:near}, historical comparison
+and reconstruction consequence use the arguments
+on paper. Only the reconstruction consequence invokes an external
+algorithmic theorem.
+
+\paragraph{Earlier work.}
+The upper bound of \cite{DK} is stated there as growth like
+$\mathrm{Ackermann}(d+O(1),1/\eps)$, without an explicit recursion, and
+our upper bound follows the same induction over the degree; what is new
+on that side is the explicit row and argument. We searched for earlier
+lower bounds beyond the quasipolynomial one recorded in
+\cite[Section 5]{DK}, and for any refutation of the belief stated after
+\cite[Theorem 3]{DK}, and found none. No assertion of priority is made
+beyond that comparison.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AV}
+N. Alon and V. H. V\~u.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{Anti-Hadamard
+matrices, coin weighing, threshold gates and indecomposable hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series A} 79 (1997).
+\bibitem{DDFS}
+A. De, I. Diakonikolas, V. Feldman and R. A. Servedio.
+\href{https://www.cs.columbia.edu/~rocco/Public/chow-journal3b.pdf}{Nearly
+optimal solutions for the Chow parameters problem and low-weight approximation
+of halfspaces}. \emph{Journal of the ACM} 61 (2014).
+\bibitem{DK}
+I. Diakonikolas and D. M. Kane.
+\href{https://arxiv.org/abs/1811.03491}{Degree-$d$ Chow parameters robustly
+determine degree-$d$ PTFs (and algorithmic applications)}. STOC 2019.
+Numbering follows the full version, arXiv:1811.03491.
+\bibitem{Goldberg}
+P. W. Goldberg.
+\href{https://www.cs.ox.ac.uk/people/paul.goldberg/papers/sidma42676.pdf}{A
+bound on the precision required to estimate a Boolean perceptron from its
+average satisfying assignment}. \emph{SIAM Journal on Discrete Mathematics}
+20 (2006).
+\bibitem{Hastad}
+J. H{\aa}stad.
+\href{https://www.csc.kth.se/~johanh/threshweights.pdf}{On the size of weights
+for threshold gates}. \emph{SIAM Journal on Discrete Mathematics} 7 (1994).
+\end{thebibliography}
+

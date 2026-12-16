@@ -1,0 +1,178 @@
+\newpage
+\section{Starting at fixed error}\label{sec:dense}
+
+\paragraph{A common starting mass.}
+For every $r,j\ge0$ we can make a witness
+\[
+  (r+1,\ 65538+j,\ T_r(s_r+j)).                       \tag{I}
+\]
+For $r=0$ weaken the linear witness. Suppose (I) holds at $r$.
+At degree $r+2$ start with a witness of precision $65538$ and
+mass parameter $m_0=65536$. Indeed the degree-one example at
+$s_0$ has at least this precision. Multiply its score, discrepancy and
+representative by a product of $r+1$ new signs. Any surviving test
+must contain all these signs, so this preserves the witness conditions.
+
+Apply Lemma~\ref{lem:compose} with the fresh witness (I) at $j=0$.
+This reaches precision $T_r(s_r)$. At each subsequent step take the
+current precision $k$ as the mass parameter for a fresh
+$(r+1,k,T_r(k))$ witness from Section~\ref{sec:selector}.
+After $2+j$ steps the precision is $T_{r+1}(s_{r+1}+j)$ and the
+mass parameter is $m_0+2+j$, proving (I) at the next degree.
+
+\paragraph{Changing the starting mass.}
+For a large target degree $d=r+2$ we can instead use $m_0=1$.
+To see this take a block of three signs with sum $p$, and put
+\[
+ f=\sgn p,\quad h=\tfrac23|p|,\quad
+ u=\begin{cases}3/2& |p|=3,\\4/5& |p|=1.\end{cases}
+\]
+Then $\E h=1$, $\E u=39/40$ and $\E[h/u]=23/24$.
+For any $\phi$, $f\phi(u)$ has zero mean by symmetry, and
+\[
+ \E[f X_i\phi(u)]=\tfrac13\E[|p|\phi(u)]
+       =\E[f X_i]\,\E[h\phi(u)] .
+\]
+On $d$ independent blocks use products $P,F,H,U$ of these four
+functions. For every $|S|\le d$,
+\[
+ \E[F\chi_S\phi(U)]=\E[F\chi_S]\,\E[H\phi(U)] .
+\]
+Indeed a missed block gives zero by sign reversal. Otherwise exactly
+one sign lies in each block. In a block with sum $p_b$ and chosen sign
+$X_i$, the conditional mean of $f_bX_i$ given $|p_b|$ is $h_b/2$, and
+$\E[f_bX_i]=1/2$. Conditioning on all the $|p_b|$, which determine $U$
+and $H$, therefore gives $\E[F\chi_S\mid\cdot\,]=\E[F\chi_S]\,H$,
+which is the formula.
+
+Put $D=F\1_{\{U\le1\}}$, $R=F\E[H\1_{\{U\le1\}}]$.
+This gives the required moment identities and strict sign compatibility.
+Moreover
+\[
+ \E|D|\ge1-(39/40)^d,\qquad
+ \|R\|_\infty\le\E[H/U]=(23/24)^d.
+\]
+Since $(39/40)^{28}<1/2$, for $d\ge28\cdot65539$ this gives
+$(d,1,65538)$. The same $2+j$ steps now cost only $3+j$ mass bits.
+For a Boolean competitor at precision $N$ use $b=N+2$ in the rounding
+at the end of Section~\ref{sec:selector}, spending the reserved $2^{-N}/2$.
+
+\newpage
+\subsection{Using the full discrepancy}\label{sec:full}
+
+Let $d=r+2\ge28\cdot65539$. The last construction actually starts
+with $\E|D|\ge1-2^{-65539}$ and $\|R\|_\infty\le2^{-65539}$.
+Use (I) at $j=0$ as the first fresh witness. The exact mass
+identity in Lemma~\ref{lem:compose} gives
+\[
+  \E|D'|\ge (1-2^{-65539})/2+2^{-65538}/4=1/2.
+\]
+After $L+1$ steps as above, including the first, the witness has
+\[
+ N=T_r^{[L+1]}(s_r),\qquad \E|D|\ge 2^{-L-1},\qquad
+ \|R\|_\infty\le 2^{-N}/4.
+\]
+The extra factor in the last bound comes from $R'=tV/2$ at the
+last step. Use $g=\sgn p-2D$ now. Sign compatibility gives $|g|\le1$,
+and rounding with $N+2$ parity blocks produces a Boolean competitor
+with error at least $2^{-L}$ and Chow distance at most $2^{-N}$.
+
+\begin{lemma}\label{lem:near}
+Let $b,s$ be nonnegative integers with $b\ge\max(28\cdot65539,28(s+3))$.
+There are a homogeneous degree-$(b+s)$ threshold $f$ and a Boolean
+$g$ with
+\[
+ \Pr(f\ne g)\ge1-2^{-s},\qquad
+ \|\Ch_{b+s}(f-g)\|_2\le2^{-\A(b+1,0)}.
+\]
+\end{lemma}
+\begin{proof}
+Put $N=\A(b+1,0)$. Start at degree $b$ with $L=0$ just before
+doubling and rounding. The mass is at least $1/2$ and the representative
+is bounded by $2^{-N}/4$, since $T_{b-2}(s_{b-2})\ge N$ by
+\eqref{eq:alow} below.
+
+At each of $s$ steps, use the unrounded witness as the fresh input
+$(h,U,V)$ of Lemma~\ref{lem:compose}, with $a=\E|U|\ge1/2$.
+For the old input use the three-sign block construction at the next
+degree, with $\E|D|\ge1-q$ and $|R|\le q$ for $q=2^{-s-3}$.
+Replace $tU/2,tV/2$ by $ctU,ctV$, where $c=1-2q$.
+The correction is unchanged and has magnitude at most
+$(1-c)|U|$ since $q\le (1-c)a$. As $c\ge1/2$, the signs are
+compatible, the magnitude is at most one, and the moment cancellation
+is unchanged. The new representative still has magnitude at most
+$2^{-N}/4$. The new mass satisfies
+\[
+ a'=\E|D|/2+ca/2\ge (1-q+ca)/2\ge 1/2,\qquad
+ 1-a'\le(1-a)/2+3q/2 .
+\]
+After $s$ steps the deficit is at most $2^{-s-1}+3q<2^{-s}$.
+Doubling and rounding as above proves the claim.
+\end{proof}
+
+\paragraph{Why some agreement is necessary.}
+Conversely, for Boolean $g$ and any degree-$d$ threshold $f$, a
+Chow distance at most $3^{-d}$ forces agreement on at least $9^{-d}/4$
+of the cube. Normalize the score to $\|p\|_2=1$, using $p=1$ for
+a constant positive target. The fourth moment bound $\|p\|_4\le
+3^{d/2}\|p\|_2$ follows by induction in the number of signs. Write
+$p=u+x_n v$ and apply Cauchy--Schwarz to obtain $\|p\|_4^2\le
+\|u\|_4^2+3\|v\|_4^2$, with $\deg v\le d-1$.
+Thus H\"older gives $\E|p|\ge3^{-d}$, and
+\[
+  2\sqrt{\Pr(f=g)}\ \ge\ \E[p(f+g)]
+  =2\E|p|-\E[p(f-g)]\ \ge\ 3^{-d}.
+\]
+Hence the exponential scale of the agreement in Corollary~\ref{cor:primitive}
+is necessary up to the constant in its exponent.
+
+\newpage
+\section{Conversion to the Ackermann function}\label{sec:comparison}
+
+Both comparisons preserve the index up to the same fixed offset.
+For every $r,j\ge0$,
+\begin{equation}
+ s_r+3+\A(r+2,j+1)\le T_r(s_r+j).                      \label{eq:alow}
+\end{equation}
+At $r=0$ use $T_0(u)\ge3u$ and $\A(2,n)=2n+3$.
+For the induction put $a=\A(r+2,\cdot)$, $b=\A(r+3,\cdot)$.
+By \eqref{eq:alow} at $r$ and strict increase of $a$,
+\[
+ x\ge s_r+3+u\quad\Longrightarrow\quad
+ T_r(x)\ge s_r+3+a(u+4)\ge s_{r+1}+3+a(u).
+\]
+Since $T_r(s_r)\ge s_r+3+a(1)=s_r+3+b(0)$,
+the second iteration gives the claim at $r+1$ and $j=0$.
+Each further iteration advances $b$ by one step.
+
+Conversely for $r\ge2$,
+\begin{equation}
+ T_r(s_r+j)\le \A(r+2,j+q_r),
+ \qquad q_2=4,\quad q_3=3,\quad q_r=2\ (r\ge4).       \label{eq:aup}
+\end{equation}
+First $T_1(x)\le 2^{x^2}$ on its domain. After $i$ applications
+of $T_0$ to $s_0$ the value is at most $2^{(16+i)^2}$. Indeed
+an input at most $2^{k^2}$ is multiplied by at most
+$k^2\le2^{2k}$, and $16+(x-s_0-1)\le x$.
+
+Now $\A(3,y)=2^{y+3}-3\ge 2^{y+1}$ and
+$\A(4,2)\ge 2^{41}>2s_1^2$. Therefore, if $y\ge2x^2$ then
+$\A(3,y)\ge 2T_1(x)^2$. Iterating $j+2$ times starting at
+$y=\A(4,2)$ and $x=s_1$ proves \eqref{eq:aup} for $r=2$.
+
+Suppose \eqref{eq:aup} holds at $r\ge2$. Then for all $x\ge s_r$,
+$T_r(x)\le\A(r+2,x)$ since $q_r\le s_r$. Start the two iterations at
+$x=s_r$ and $y=\A(r+3,\max(0,3-r))$. We have $y\ge s_r$.
+For $r=2,3$ this follows from $\A(4,2)\ge2^{41}$ and
+$\A(k+1,n)\ge\A(k,n+1)$. For larger $r$ the value at zero
+increases by at least three with each row, since
+$\A(k,1)=\A(k-1,\A(k,0))\ge k+\A(k,0)$.
+After $j+2$ steps we get \eqref{eq:aup} at $r+1$.
+
+In Section~\ref{sec:full}, \eqref{eq:alow} gives $N\ge\A(d,1)=\A(d+1,0)$
+when $L=0$, and $N=T_{d-1}(s_{d-1}+L-1)\ge\A(d+1,L)$ otherwise.
+At smaller degrees use \eqref{eq:alow} with $j=L-65538$ in
+Theorem~\ref{thm:hierarchy} when $L\ge65538$. Use \eqref{eq:aup} with
+$j=L+5$ for the upper bound. This proves Theorem~\ref{thm:joint}
+subject to the upper bound in Theorem~\ref{thm:hierarchy}.
+

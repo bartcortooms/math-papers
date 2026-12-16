@@ -1,0 +1,156 @@
+\newpage
+\section{Compressing all selected rows together}\label{sec:sim}
+
+\subsection{Integer interpolation on the head}
+
+Use the notation of Lemma~\ref{lem:sim}. For each selected index $i$
+choose an affine function $\alpha_i$ satisfying
+$\alpha_i(x_j)=\1_{\{i=j\}}$ on the selected rows. We claim one
+can take $\alpha_i=A_i/Q_i$ with $A_i$ integer affine, $Q_i$ a
+positive integer, and
+\begin{equation}
+ \log(2+Q_i+\max_x |A_i(x)|)\le
+ \begin{cases}
+  O((m+1)\log(2m+2))&i\le b,\\
+  O(\ell\log(2\ell))&i>b .
+ \end{cases}                                                \label{eq:interp}
+\end{equation}
+For $i\le b$ solve on a nonsingular column restriction of the selected
+rows $c(x_j)$ and set unused coefficients to zero. The first estimate
+follows by Cramer's rule and Hadamard's inequality.
+
+For $i>b$, write $N_0=(\spn c(A))^\perp$. We first show that $N_0$
+is contained in the span of at most $\ell$ nonzero integral vectors
+$k_j$ with
+\[
+  \sum_j\log\|k_j\|_2=O(\ell\log(2\ell)).
+\]
+For every $v\in N_0$ the linear form $v$ vanishes with probability
+at least $2^{-\ell}$ on independent signs, by multiplying $c(x)$
+by an independent sign. Apply Lemma~\ref{lem:short} to $tv$ for
+positive integers $t$. In fixed dimension, only finitely many lists
+of integer vectors satisfy the length and count bounds. On a
+constant-list subsequence divide by $t$ and use closedness to put
+$v$ in its span. One list works simultaneously for the whole subspace.
+Indeed a real vector space is never a finite union of proper linear
+subspaces. Otherwise, multiplying one nonzero linear functional
+vanishing on each such subspace would give a nonzero polynomial
+vanishing everywhere.
+
+For $i>b$, independence modulo $\spn c(A)$ guarantees an interpolating
+vector in $N_0$. Thus the system is consistent using only the columns
+$k_j\cdot c(x)$ of this list. Each value is an integer of magnitude
+at most $\|k_j\|_1\le\|k_j\|_2^2$. Solve on a full-rank square minor,
+setting unused coefficients to zero. Consistency supplies the other
+equations. The determinants in Cramer's rule are at most
+$\lceil\ell\rceil^{\lceil\ell\rceil/2}\prod_j\|k_j\|_2^2$ in
+absolute value by bounding the columns separately. Summing the
+resulting terms proves \eqref{eq:interp} even for atypical head values.
+For every $c(x)\in H$ we now have $a(x)=\sum_i\alpha_i(x)a(x_i)$.
+
+\newpage
+\subsection{Separating integer features from the residual}
+
+For each $i$ let $a_i=a(x_i)/\tau$. Except with probability at most
+$2^{-D_i-1}$, the quadratic term $q/\tau$ has magnitude at most
+$2^{C_0\ell+D_i+1}$ by its second moment. Consequently
+\[
+ \Pr_y\left(\left|u(x_i)/\tau+a_i\cdot y\right|\le K_i\right)
+ \ge2^{-D_i-1},\qquad K_i=1+2^{C_0\ell+D_i+1}.
+\]
+Multiply the affine form by an independent sign as before, divide by
+$K_i$ and apply Lemma~\ref{lem:short} with $D_i+1$. Drop the intercept
+coordinate, discard zero generators and absorb $K_i$ into real
+coefficients and the residual. This gives
+\[
+  a_i=r_i+\sum_{j=1}^{s_i} b_{ij} k_{ij},\quad
+  s_i\le D_i+1,\quad
+  \log(2+\|r_i\|_2)+\sum_j\log\|k_{ij}\|_2=O(D_i\log(2D_i)),
+\]
+with each $k_{ij}$ nonzero and integral. For $c(x)\in H$ write
+\[
+  p(x,y)/\tau=R(x,y)+d\cdot Z(x,y),\qquad
+  R(x,y)=q(y)/\tau+\sum_i\alpha_i(x)\,r_i\cdot y .
+\]
+The integer feature vector $Z$ consists of the squarefree head
+monomials of degree at most two, including the constant, and the functions
+$A_i(x)(k_{ij}\cdot y)$. Their coefficients in $d$ are those of
+$u/\tau$ and the scalars $b_{ij}/Q_i$. Both parts are globally defined
+polynomials of degree at most two.
+
+Let $M$ denote the quantity in parentheses in \eqref{eq:cost}
+with $\log(2W)$ omitted. Let $n_*$ be the number of features and
+$B_j=\max(1,\max_{x,y}|Z_j(x,y)|)$. Then
+\begin{equation}
+ \max_x\|R(x,\cdot)\|_2\le2^{O(M)},\qquad
+ n_*\log(2n_*)+\sum_{j=1}^{n_*}\log B_j\le O(M).
+ \label{eq:feature}
+\end{equation}
+Indeed $|k_{ij}\cdot y|\le\|k_{ij}\|_2^2$ by integrality. The first
+$b$ rows supply $O((m+1)\ell)$ features and the head monomials number
+$O((m+1)^2)$. Their contribution fits in the fourth power in $M$ by
+\eqref{eq:interp}. The last $s$ rows add $O(\sum_{i>b} D_i)$
+features. For $s>0$ convexity gives
+\[
+ (\sum_{i>b}D_i)\log(2\sum_{i>b} D_i)
+ \le\sum_{i>b}D_i\log(2sD_i).
+\]
+Use $s\le\ell$, the second bound of \eqref{eq:interp} and the product
+bound on the generator lengths to obtain \eqref{eq:feature}.
+
+\newpage
+\subsection{Clipping the integer features}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:sim}]
+Choose $K\ge1$ with $\log K=O(M+\log(2W))$ such that
+$\Pr_y(|R(x,y)|>K)\le2^{-W}$ at every fixed $x$. We give the
+moment argument for this choice.
+
+For integers $h\ge1$, the $L^{2h}$ norm of a linear form in signs
+is at most $\sqrt{2h}$ times its $L^2$ norm. In the expansion every
+surviving product pairs equal indices. Each pairing contributes the
+$h$-th power of the squared norm, and there are at most $(2h)^h$
+pairings. For a homogeneous multilinear quadratic, retain only the
+terms crossing a uniform random cut. Twice the average crossing
+polynomial is the original one. On a fixed cut condition on one side,
+use the linear estimate on the other, apply the $L^h$ triangle
+inequality to the sum of squared conditional coefficients, and use
+the linear estimate again. Explicitly, for a crossing matrix $A$,
+\[
+ \|x^\top A y\|_{2h}^2
+ \le 2h\,\|\textstyle\sum_i(Ay)_i^2\|_h
+ \le 2h\sum_i\|(Ay)_i\|_{2h}^2
+ \le (2h)^2\sum_{i,j}A_{ij}^2.
+\]
+Averaging bounds the $L^{2h}$ norm of the quadratic by $4h$ times
+its $L^2$ norm. By orthogonality the sum of the linear and quadratic
+parts satisfies $\|R(x,\cdot)\|_{2h}\le6h\|R(x,\cdot)\|_2$.
+Take $h=\lceil W\rceil$ and $K=1+12h\max_x\|R(x,\cdot)\|_2$.
+Markov and \eqref{eq:feature} give the desired estimates.
+
+Seek coefficients $d_*$ satisfying, for all rows $z=Z(x,y)$ with
+$c(x)\in H$,
+\[
+ \begin{cases}
+  z\cdot d_*=z\cdot d & |z\cdot d|\le K+1,\\
+  \sgn(z\cdot d)\, z\cdot d_*\ge K+1 & |z\cdot d|>K+1.
+ \end{cases}
+\]
+The system is feasible at $d$. Restrict to a maximal independent
+subset of feature columns, which leaves the attainable values unchanged.
+Choose a feasible point with the maximum number of tight constraints.
+Its tight rows span the remaining coefficient space. Otherwise a
+direction annihilating the tight rows moves some slack constraint
+toward equality, after choosing the sign. Moving to the first newly
+tight constraint preserves all old ones, a contradiction.
+
+Solve on an independent square stack of tight rows. The determinant
+is a nonzero integer. The right-hand sides have magnitude at most
+$K+1$. By Cramer's rule and columnwise Hadamard, setting omitted
+coefficients to zero,
+$\|d_*\|_\infty\le(K+1)n_*^{n_*/2}\prod_j B_j$.
+Thus $p_*=R+d_*\cdot Z$ satisfies \eqref{eq:cost}. Where $|R|\le K$,
+the normalized score is unchanged if $|d\cdot Z|\le K+1$.
+Otherwise its magnitude exceeds one and the new score has the same
+sign and magnitude at least one. This proves \eqref{eq:clip}.
+\end{proof}

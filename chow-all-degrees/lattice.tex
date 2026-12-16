@@ -1,0 +1,221 @@
+\newpage
+\section{Short integer descriptions of linear forms}\label{sec:lattice}
+
+For an integer vector $k$ put $c(k)=1+\|k\|_1$. We bound the
+\emph{product} of the costs of the integer generators.
+A separate worst-case bound on each generator would lose a factor
+of order $D$ in the exponent.
+
+\begin{lemma}\label{lem:short}
+For real $D\ge2$ suppose $\Pr(|a\cdot X|\le1)\ge2^{-D}$. Put
+$L=\max(1000,\lceil D\rceil)$. Then
+\[
+ a=b+\sum_{j=1}^s t_j k_j,\qquad
+ k_j\in\Z^n\setminus\{0\},\quad t_j\in\R,\quad s\le D,
+\]
+where $\|b\|_2^2,\prod_j c(k_j)\le L^{1000L}$.
+In particular
+$\log(2+\|b\|_2)+\sum_j\log\|k_j\|_2=O(D\log(2D))$.
+\end{lemma}
+
+The proof has two counts. We first make a score with many exact
+zeros. We then find many integer points in a common fiber of the
+equations defined by those zeros. Repeatedly halving a large parity
+class of points in this fiber yields the short generators.
+
+\subsection{Projecting to integer coordinates}
+
+Set $\eta=2^{-L}$, $p=2^{10L}$, $K=p^2$. Choose a maximal list
+$v$ of coefficients of $a$ for which every ternary combination
+with a nonzero coefficient vector has magnitude greater than one. Its $2^d$ signed sums, for $d$ the
+length, are separated by more than two. Conditioning on the remaining
+signs gives $2^{-D}\le2^{-d}$, so $d\le D$. Maximality represents
+each other coefficient of magnitude greater than one within one
+by a ternary combination of $v$. Use the zero row for $|a_i|\le1$
+and the corresponding unit row at each selected coordinate. This gives
+\[
+ a=r+Bv,\qquad \|r\|_2\le p,\qquad \|B e_j\|_2\le p
+\]
+for a ternary matrix $B$ containing all unit rows. Both squared norms
+are at most $\sum_i\min(a_i^2,1)\le16\eta^{-2}$ by
+Lemma~\ref{lem:anti}. If $d=0$ we are done.
+
+For any finite spanning $P\subset\Z^q$ choose a stack $J$ of $q$
+rows from $P$ of largest absolute determinant. Then
+\begin{equation}
+ |P|\le 3^q|\det J|.                                      \label{eq:index}
+\end{equation}
+Indeed, by row replacement all coordinates in basis $J$ are in
+$[-1,1]$. Distinct points are distinct modulo the row lattice of $3J$,
+since differences of coordinates have magnitude at most two.
+The index of this lattice is $|\det(3J)|$. Integer row operations
+give a triangular basis by Euclidean division, after which successive
+reduction gives the product of the absolute diagonal entries as the
+number of residues. We use determinant one in dimension zero.
+
+\newpage
+\subsection{Making small values exact}
+
+Write $Y=B^\top X$. For $z\in\{0,\ldots,p-1\}^d$ put
+\[
+ \Phi(z)=\E\exp(2\pi\mathrm i z\cdot Y/p)
+        =\prod_i\cos(2\pi(Bz)_i/p),\qquad
+ P=\{z:|\Phi(z)|\ge p^{-d}\}.
+\]
+Summing characters modulo $p$ gives
+$\Pr(Y=y)\le\Pr(Y\equiv y\bmod p)\le (|P|+1)/p^d$.
+Partition $[0,p)^d$ into $(10L)^d$ equal half-open boxes.
+Let $H$ consist of zero and all differences of points of $P$
+in one box. Subtracting a representative in each occupied box shows
+$|P|\le (10L)^d |H|$. We have
+\begin{equation}
+ \max_y\Pr(Y=y)\le \frac{2(10L)^d |H|}{p^d},
+ \qquad \|Bh\|_2\le pL^5\quad(h\in H).                     \label{eq:freq}
+\end{equation}
+For $h=z-z'$ from a box the numbers $t_i=(Bh)_i/p$ satisfy
+$|t_i|\le d/(10L)\le1/10$. For phases differing by $2\pi t_i$,
+the product-to-sum identity bounds the absolute cosine product by
+$(1+\cos(2\pi t_i))/2\le\exp(-t_i^2)$. Multiply over $i$ and use
+$p^{-2d}\le|\Phi(z)\Phi(z')|$ and $2d\ln p\le L^{10}$.
+
+Apply \eqref{eq:index} to $H$ enlarged by all unit vectors and divide
+the resulting stack by $p$ to get an invertible matrix $V$. By
+\eqref{eq:freq} and the column bounds,
+\[
+ \|BV_j^\top\|_2\le L^5,\qquad
+ \max_y\Pr(Y=y)\le 2(30L)^d|\det V|\le L^{10L}|\det V|,
+\]
+where $V_j$ is row $j$. Call an input good when
+$|r\cdot X|\le pL^4$ and $\|VY\|_\infty\le L^9$.
+The exponential moment of either sign of a linear form divided by
+a positive bound on its coefficient norm is at most $\exp(1/2)$,
+by multiplying $\cosh t\le\exp(t^2/2)$. Failure thus has probability
+at most $2(d+1)\exp(1/2-L^4)\le\eta/2$.
+The good values of $Y$ span $\R^d$. For $z\ne0$, $Bz\ne0$ by the
+unit rows, so conditioning on all but one sign shows
+$\Pr(z\cdot Y=0)\le1/2$.
+
+For each good value $y$, impose $y\cdot u=y\cdot v$ if
+$|y\cdot v|\le K$, and otherwise impose
+$\sgn(y\cdot v)y\cdot u\ge K$. These constraints are feasible at
+$v$. Choose a feasible $u$ with as many tight rows as possible,
+counting equality rows. Their set $A$ spans. Otherwise a direction
+annihilating the tight rows moves some slack row toward equality
+after choosing its sign. Move to the first newly tight constraint
+to get a contradiction.
+
+When $|a\cdot X|\le1$ on a good input,
+$|Y\cdot v|\le1+pL^4\le K$. Thus $Y\in A$ and $Y\cdot(v-u)=0$ there.
+Choose $J$ from $A$ by \eqref{eq:index}. We get
+\[
+ \eta/2\le\Pr(Y\in A)\le3^d L^{10L}|\det(JV^\top)|,\qquad
+ |\det(JV^\top)|\ge L^{-15L}.
+\]
+
+\newpage
+Writing $u=V^\top t$, the system $(JV^\top)t=Ju$ has entries
+bounded by $L^9$ and right-hand side bounded by $K$. Cramer's rule
+gives $\|t\|_\infty\le L^{15L}d!L^{9d}K\le L^{45L}$ and
+$\|Bu\|_2\le dL^5L^{45L}\le L^{75L}$. Set $w=v-u$, $b=r+Bu$.
+We have
+\begin{equation}
+ a=b+Bw,\quad \|b\|_2^2\le L^{1000L},\quad
+ \Pr(w\cdot Y=0)\ge\eta/2.                              \label{eq:zeros}
+\end{equation}
+
+\subsection{Counting a fiber of the equations}
+
+Call $y$ central if $|y\cdot z|^2\le1024L\|Bz\|_2^2$
+for every $z\in\R^d$. Let $E$ be the realized central values of
+$Y$ with $w\cdot Y=0$. We have $\Pr(Y\in E)\ge\eta/4$.
+Indeed take an orthonormal basis of the column space of $B$ and
+let $Z$ be the $d$ inner products of $X$ with the basis vectors.
+By Cauchy--Schwarz $\|Z\|_2^2\le1024L$ implies centrality.
+For fixed $t$, the exponential moment calculation above gives
+$\E\exp(t\cdot Z-\|t\|_2^2)\le\exp(-\|t\|_2^2/2)$.
+Sum this over the finite set of possible values of
+$\lfloor Z/2\rfloor$ coordinatewise. The total is at most $5^d$,
+since $\sum_{j\in\Z}\exp(-j^2/2)\le1+2\sum_{j\ge1}\exp(-j/2)<5$.
+For $t=\lfloor Z/2\rfloor$ the exponent is at least $\|Z\|_2^2/4-d$.
+If $\|Z\|_2^2>1024L$ it exceeds $8L$. The failure probability is at
+most $5^d\exp(-8L)\le\eta/4$. Use \eqref{eq:zeros}.
+
+Enlarge the frequency set of \eqref{eq:freq} by putting
+\[
+ M=L^{100L},\quad N=pM,\quad
+ F=\{Mh+z:h\in H,\ z\in\{0,\ldots,M-1\}^d\}.
+\]
+The residue $z$ is recovered modulo $M$, so $|F|=M^d|H|$.
+The tile at zero contains the unit vectors. Combining
+\eqref{eq:freq} with the mass of $E$ gives
+\[
+ N^d\le 8\cdot2^L(10L)^d |E||F|\le L^{20L}|E||F|.
+\]
+For $x=Mh+z$ we have $\|Bz\|_2\le dMp$, so $\|Bx\|_2\le2NL^5$.
+Consequently
+\[
+ |y\cdot x|\le NL^{15}=:A_0\quad(y\in E,\ x\in F),\qquad
+ \|B(x-x')\|_2\le NL^{10}=:R\quad(x,x'\in F).
+\]
+
+Let $U=\{z:y\cdot z=0\text{ for all }y\in E\}$, $m=\dim U$,
+$q=d-m$. In particular $w\in U$. Choose an integer row basis $C$ of
+the subgroup generated by $E$ in $\Z^d$. To see existence, project
+to a nonzero coordinate, choose a vector realizing its least positive
+value, and subtract multiples of that vector to reduce to the kernel
+of this coordinate. Iteration gives an integer basis with distinct pivot
+coordinates and real rank $q$.
+
+\newpage
+Write $y=\alpha_y C$ for $y\in E$ and put
+$P_1=\{\alpha_y:y\in E\}$, $P_2=\{Cx:x\in F\}$. Both are spanning
+subsets of $\Z^q$ since $E$ spans the row space of $C$ and $F$ spans
+$\R^d$. Also $|P_1|=|E|$ and $|\alpha_y\cdot Cx|\le A_0$.
+Apply \eqref{eq:index} to $P_1,P_2$ with stacks $J_1,J_2$.
+Every entry of $J_1J_2^\top$ has magnitude at most $A_0$, so
+\[
+ |E||P_2|\le9^q|\det(J_1J_2^\top)|
+       \le \big(9(q+1)A_0\big)^q.
+\]
+Take a largest fiber $G$ of $x\mapsto Cx$ on $F$, and put $g=|G|$.
+As $|F|\le g|P_2|$ and $10(d+1)\le L^2$, the two counts give
+\[
+ N^d\le L^{20L}g\big(10(d+1)NL^{15}\big)^{d-m}
+ \le L^{20L+17(d-m)}gN^{d-m}.
+\]
+Hence $N^m\le L^{40L}g$ and $G-G\subset U$.
+Counting the pairings together cancels $|E|$.
+
+\subsection{Packing by parity classes}
+
+Write $D_G=\spn(G-G)$, $r'=\dim D_G$.
+For any nonempty finite integer set $G$ with diameter at most $R$
+in the norm $\|B\,\cdot\,\|_2$, there is a basis $u_j$ of $D_G$
+consisting of integer vectors such that
+\begin{equation}
+ |G|\le(2R)^{r'},\qquad
+ |G|^2\prod_j c(Bu_j)\le(4R)^{2r'}.                     \label{eq:packing}
+\end{equation}
+The integer points in an $r'$-dimensional real subspace occupy at most
+$2^{r'}$ parity classes by the integer basis argument above applied
+to the subgroup of those points. Translate $G$ by one of its points.
+For $R<1$ the unit rows of $B$ force $G$ to be a singleton, proving
+\eqref{eq:packing}. Otherwise choose a largest parity class $S$ in $G$,
+$z\in S$, and put $G'=(S-z)/2$.
+Then $|G|\le2^{r'}|G'|$, with new diameter bound $R/2$ and
+$D_{G'}\subseteq D_G$. Repeat until the bound is less than one.
+
+Suppose \eqref{eq:packing} holds for $G'$ of rank $r''$.
+Then $|G|\le 2^{r'}R^{r''}\le(2R)^{r'}$. Extend its basis by
+$r'-r''$ elements of $G-G$. Each new direction costs at most
+$1+\|Bu_j\|_2^2\le(2R)^2$ by integrality. Thus
+\[
+ |G|^2\prod_j c(Bu_j)\le 2^{2r'}(2R)^{2r''}(2R)^{2(r'-r'')}
+    =(4R)^{2r'} .
+\]
+For the fiber above, $g\ge N^m/L^{40L}>(2R)^{m-1}$ if $m>0$,
+since $N\ge L^{100L}$ and $m\le L$. Thus $D_G=U$, also for $m=0$.
+The basis has cost product at most $(4R)^{2m}/g^2\le L^{22m+80L}$.
+Expand $w$ in this basis and take $k_j=Bu_j$ in \eqref{eq:zeros}.
+This proves Lemma~\ref{lem:short}.\hfill$\square$
+

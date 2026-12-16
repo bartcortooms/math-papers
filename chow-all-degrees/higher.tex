@@ -1,0 +1,464 @@
+\newpage
+\section{The higher-degree upper bound}\label{sec:general}
+
+We prove the remaining part of Theorem~\ref{thm:hierarchy}.
+Fix $d\ge3$, $f=\sgn p$, and allow any weight $0\le w\le1$.
+A test of cost $H$ is a globally defined polynomial $T$ of degree
+at most $d$ with
+\[
+ \|T\|_2\le2^H,\qquad \E[fwT]\ge2^{-H}.
+\]
+It implies $\|\Ch_d(fw)\|_2\ge2^{-2H}$ by Cauchy--Schwarz.
+Write $\mu_j=(3-2^{-j})2^{-j}$ for $j\ge0$. Say that $U$ suffices
+at $j$ if every such $f,w$ with $\E w\ge\mu_j$ has a test of cost
+$U$, uniformly in the dimension. The initial assertion at zero is
+vacuous. The slack in a step is $\mu_j-\mu_{j-1}/2=2^{-2j}$.
+
+\begin{lemma}[One step]\label{lem:outer}
+Put $r=d-1$, $c=2^{(r+1000)^{100}}$, and take integers $j\ge1$, $U\ge2^{cj}$.
+If $U$ suffices at $j-1$, then at $j$ we may use
+\begin{equation}
+ \mathcal N(U)=
+ \begin{cases}
+  2^{U^c}&d=3,\\
+  T_{d-2}(2^{U^c})&d\ge4 .
+ \end{cases}                                             \label{eq:payment}
+\end{equation}
+\end{lemma}
+
+The generous choice of $c$ permits explicit estimates independent of
+any hidden constant in $d$. We prove the lemma in two cases.
+If some proper affine hyperplane $H$ satisfies
+$\E[w\1_{H^c}]\le2^{-6U}$, solve the equation for one coordinate.
+Substitute the resulting affine function of the other signs into
+$p$ and multilinearize. Set $w'$ to the weight on the graph when the
+solved value is a sign, zero otherwise. The new function $f'$ is the
+threshold of the substituted score. We have
+\[
+ \E w'\ge2(\mu_j-2^{-6U})\ge\mu_{j-1}.
+\]
+Use the preceding test $T$ for $f',w'$, lifted to ignore the omitted
+sign. Its norm is unchanged. The contribution from $H$ is halved
+and the rest is bounded by Cauchy--Schwarz, so
+\[
+ \E[fwT]\ge 2^{-U-1}-2^{-3U}2^U\ge2^{-U-2}.
+\]
+This covers the first case since $\mathcal N(U)\ge U+2$.
+
+In the rest of the proof the discrepancy puts more than $2^{-6U}$
+outside every proper affine hyperplane. This condition permits the
+removal of two successive top degrees in the unselected variables.
+We first describe the tools for these removals.
+
+\newpage
+\subsection{Separating a bounded homogeneous part}\label{sec:capacity}
+
+Write $G_t=2^{(t+1000)^3}$. The following version keeps track of
+the dependence on the degree. It uses only Lemma~\ref{lem:anti}.
+
+\begin{lemma}\label{lem:high}
+Suppose $P$ has degree at most $t\ge1$ and
+$\Pr(|P|\le M)\ge2^{-D}$ for $M>0$ and integer $D\ge1000$.
+There is a set of at most $2^{G_tD}$ signs such that the sum of
+squared degree-$t$ coefficients avoiding that set is at most
+$M^2 2^{G_tD}$.
+\end{lemma}
+\begin{proof}
+Divide by $M$. The scalar estimate of Lemma~\ref{lem:anti} proves the
+case $t=1$ by deleting coefficients of magnitude greater than one.
+For $t\ge2$ write $a_e$ for the coefficient of a $t$-set $e$.
+Put masses $0\le l_e\le a_e^2$ on the edges with total incident mass
+at most one per vertex. We bound the total for any such assignment.
+
+Partition the signs into sets $X,Y$. For independent copies $x,x'$
+on $X$, conditioning on $y$ and applying Cauchy--Schwarz gives
+probability at least $2^{-2D}$ that both scores are in $[-1,1]$.
+Put $\rho=2^{-2D-1}$. On an event $G$ of pairs of probability at
+least $\rho$, the conditional probability of a difference of magnitude
+at most two is at least $\rho$. The difference has $y$-degree at most
+$t-1$, with top coefficients
+\[
+ Z_S=\sum_{i\in X} a_{\{i\}\cup S}(x_i-x'_i),\qquad
+ S\subseteq Y,\quad |S|=t-1.
+\]
+At each pair in $G$, induction gives a set $J\subseteq Y$ of size
+at most $R=2^{(100+3G_{t-1}+t)D}$ with
+$\sum_{S\cap J=\varnothing} Z_S^2\le R$.
+Indeed $4\cdot2^{G_{t-1}(2D+1)}\le R$.
+
+Put $p_v=\Pr(v\in J\mid G)$, so $\sum p_v\le R$.
+Remove vertices with $p_v>1/(4t)$ at a cost of at most $4tR$
+in incident mass. Partition the remaining vertices in $Y$ into
+at most $4tR+1$ groups of total $p_v$ at most $1/(2t)$ each.
+Fill a group until the next vertex would exceed the allowance,
+so each completed group has weight above $1/(4t)$.
+Any union $I$ of at most $t-1$ groups avoids $J$ with conditional
+probability at least $1/2$. Consequently with unconditional probability
+at least $\rho/2$, $\sum_{S\subseteq I} Z_S^2\le R$, summing only
+over $(t-1)$-sets. Apply the vector estimate to the coefficient
+vectors indexed by those $S$ and their negatives. The proof of
+Lemma~\ref{lem:anti} allows constant $2^{20}$. Thus
+\[
+ \sum_{i\in X}\min\bigg(\sum_{S\subseteq I} a_{\{i\}\cup S}^2,R\bigg)
+ \le 2^{22}R/\rho^2\le R^2.
+\]
+
+\newpage
+This bounds the mass of these edges by the unit vertex capacities.
+The at most $(4tR+2)^{t-1}\le R^{3(t-1)}$ choices of $I$ cover
+all remaining $(t-1)$-sets. Thus the mass on edges meeting $X$
+exactly once is at most $4tR+R^{3(t-1)+2}\le R^{6t}$.
+A uniform cut captures a fraction $t/2^t$ of every edge in expectation.
+
+Finally, fill edges in any order as far as the two kinds of constraints
+permit. If $P_0$ is the total assigned mass, the saturated vertices
+number at most $tP_0$, and every edge avoiding them received its
+full squared weight. Use those vertices as the selected set.
+Both bounds are at most $2^t R^{6t}\le 2^{G_tD}$, using
+$G_t/G_{t-1}\ge 2^{(t+999)^2}\ge 1000(t+1)^2$.
+\end{proof}
+
+\subsection{One common scale on selected rows}
+
+We use the following data throughout a reduction. Split the signs
+into a selected head $x\in\{\pm1\}^m$ and the remaining signs $y$.
+Let $A$ be an active set of head assignments. Write $P$ for a score
+with the same signs as $p$. For integers $B\ge1000$ assume
+\begin{equation}
+ \begin{gathered}
+  m\le B,\qquad
+  \E[w\1_{\{x\in A,\,|P|\ge1\}}]\ge 2^{-B},\\
+  P=Q+R\text{ on }A,\qquad \|R\|_2\le2^B .
+ \end{gathered}                                           \label{eq:data}
+\end{equation}
+All norms are global and $P,Q,R$ are globally defined polynomials of
+degree at most $d$. The degree of $Q$ in $y$ is at most $t$ with
+$1\le t\le d-1$. Seek a test for the weight $w\1_{\{x\in A\}}$.
+We need no sign guarantee outside $A$.
+
+Use a vector $c(x)$ of distinct head monomials, including the constant,
+of degrees at most $d-t$. Its entries must span every coefficient,
+as a function of $x$, of the terms of $Q$ of $y$-degree exactly $t$.
+The full list up to that degree always suffices.
+Write $r'$ for the length, so $1\le r'\le(m+1)^d$.
+Put $v(x)=\E_y w(x,y)$. For an integer $D\ge B+3$ set
+\[
+ A_D=\{x\in A:v(x)\ge2^{-D}\},\qquad
+ H_D=\spn\{c(x):x\in A_D\},\qquad
+ A'=\{x\in A:c(x)\in H_D\}.
+\]
+Select $x_i\in A_D$, $1\le i\le b'$, giving a basis of $H_D$.
+The removed weight is at most $2^{-D}$, so $b'\ge1$ by
+\eqref{eq:data}. As in Section~\ref{sec:sim}, there are interpolants
+$\alpha_i=L_i/q_i$ linear in $c(x)$ with
+$\alpha_i(x_j)=\1_{\{i=j\}}$. The numerators have integer
+coefficients and the denominators are positive integers. A nonzero
+column minor and the determinant formula give
+\begin{equation}
+ q_i,\ \sup_x|L_i(x)|\le (2r')^{2r'},\qquad
+ c(x)=\sum_i\alpha_i(x)c(x_i)\quad(x\in A').                \label{eq:coeff}
+\end{equation}
+
+\newpage
+For each $i$ take a median $a_i$ of $|P(x_i,y)|$ with respect to the
+conditional density $w(x_i,y)/v(x_i)$. Put
+$\tau=\max(1,\max_i a_i)$. Then
+\begin{equation}
+ \E[w\1_{\{x\in A',\,|P|\ge\tau\}}]\ge2^{-(m+D+2)},
+ \qquad
+ \Pr_y(|P(x_i,y)|\le\tau)\ge2^{-D-1}.                     \label{eq:large}
+\end{equation}
+When $\tau=1$ the first estimate follows by subtracting the discarded
+weight from \eqref{eq:data}. Otherwise count just the row attaining
+the maximum median. The second follows from $w\le1$.
+At any row the conditional squared norm of $R$ is at most
+$2^{m+2B}$. By Markov the event $|R|>2^{4D-1}$ has probability
+at most $2^{m+2B-8D+2}\le2^{-D-2}$. Hence
+\begin{equation}
+ \Pr_y\big(|Q(x_i,y)/\tau|\le 2^{4D}\big)\ge2^{-D-2}.        \label{eq:small}
+\end{equation}
+
+\subsection{Lowering the remaining degree}
+
+Put $G=G_d$, $a=3000G$. When $t\ge2$ apply Lemma~\ref{lem:high}
+to \eqref{eq:small} on every selected row. For each row this gives at
+most $2^{G(D+2)}$ more head coordinates leaving the degree-$t$ part
+of $Q(x_i,y)/\tau$ on the other coordinates of norm at most
+$2^{4D+G(D+2)}$. Move the union to the head and write $y=(z,y')$.
+Let $J(x,y')$ denote the terms of $Q/\tau$ of degree $t$ in $y'$
+alone, with their coefficients in $x$ still free. No such term can
+involve $z$. Set
+\[
+ P'=P/\tau,\quad Q'=Q/\tau-J(x,y'),\quad
+ R'=R/\tau+\sum_i\alpha_i(x)J(x_i,y').
+\]
+By \eqref{eq:coeff}, the sum is $J(x,y')$ on $A'$. The interpolants
+cost at most $d-t$ degrees, so all three polynomials still have total
+degree at most $d$. The new $Q'$ has $y'$-degree at most $t-1$.
+The new active set consists of $(x,z)$ with $x\in A'$.
+
+The new data satisfy \eqref{eq:data} with
+\begin{equation}
+ B'=2^{aD}.                                                \label{eq:promote}
+\end{equation}
+Indeed $r'\le(B+1)^d\le2^{dB}$, so the new head size is at most
+$B+r'2^{G(D+2)}\le B'$. By \eqref{eq:large} the high mass is at
+least $2^{-B'}$. By the triangle inequality and \eqref{eq:coeff},
+\[
+ \log(2+\|R'\|_2)
+ \le 3+B+\log r'+2r'\log(2r')+4D+G(D+2)\le B' .
+\]
+No dimension of the original cube occurs in these costs.
+
+\newpage
+\subsection{Stopping when the span is unchanged}
+
+Suppose a nondecreasing integer $h(D)\ge D$ bounds the cost of a
+test on $A'$ using threshold $D$. Start at $D_0=B+3$ and put
+\[
+ D_{i+1}=4h(D_i)+4,\qquad k=r'-\dim H_{D_0}.
+\]
+If $H_{D_i}=H_{D_{i+1}}$, every $x\in A\setminus A'$ has
+$v(x)<2^{-D_{i+1}}$. The lost correlation is at most
+$2^{-2h(D_i)-2}2^{h(D_i)}$ by Cauchy--Schwarz and $w^2\le w$.
+Thus the test on $A'$ works on $A$ with cost $h(D_i)+1$.
+Otherwise the dimension increases by at least one, so one may always
+use cost $D_{k+1}$. This argument works with any upper bound on $k$.
+Each attempt starts from the original data.
+
+\subsection{The last degree}\label{sec:terminal}
+
+For $t=1$ write $Q=u(x)+a(x)\cdot y$. A cost on $A'$ is
+\begin{equation}
+ h(D)=B^{10(d+1)}D(1+\lfloor\log D\rfloor).               \label{eq:last}
+\end{equation}
+To see this multiply the affine form on each row in
+\eqref{eq:small} by an extra independent sign, divide by $2^{4D}$
+and apply Lemma~\ref{lem:short} with $D+2$. Drop the intercept
+coordinate, delete zero vectors and absorb the scaling into the
+real coefficients and residual. Thus
+\[
+ a(x_i)/\tau=r_i+\sum_{j=1}^{n_i} t_{ij}k_{ij},\qquad
+ n_i\le D+2,\quad k_{ij}\in\Z^{\dim y}.
+\]
+Writing $D_*=D(1+\lfloor\log D\rfloor)$, we have
+$\log(2+\|r_i\|_2)+\sum_j\log c(k_{ij})\le10000 D_*$.
+By interpolation on $A'$,
+\[
+ P/\tau=R_*+V\cdot Z,\qquad
+ R_*=R/\tau+\sum_i\alpha_i(x)(r_i\cdot y).
+\]
+The integer coordinates of $Z$ are the head monomials through degree
+$d$, including the constant, and $L_i(x)(k_{ij}\cdot y)$.
+Their coefficients in $V$ are those of $u/\tau$ and $t_{ij}/q_i$.
+All terms have degree at most $d$. For $N$ their number and
+$b_j=\max(1,\sup|Z_j|)$,
+\begin{equation}
+ \log(2+\|R_*\|_2)+N\log(2N)+\sum_j\log b_j
+ \le M:=B^{8d+4}D_* .                                     \label{eq:boxes}
+\end{equation}
+Indeed $r'\le B^{2d}$, $N\le 3 B^{2d}D$, and
+$\log\max(1,\sup|L_i|)\le2r'\log(2r')\le 4B^{4d}$.
+For the residual use the triangle inequality. For the box widths
+use $\sup|k_{ij}\cdot y|\le c(k_{ij})$ and sum the logarithms
+\emph{before} multiplying by the number of rows. These estimates
+give \eqref{eq:boxes} since $B\ge1000$ and $d\ge3$.
+
+\newpage
+Put $K=2^{10M}$. On every integer vector $z$ with $|z_j|\le b_j$
+impose that $z\cdot V_*$ equal $z\cdot V$ if its original absolute
+value is at most $K$, and otherwise retain its sign with magnitude
+at least $K$. These constraints are feasible at $V$. At a feasible
+point with maximally many tight rows those rows span, by the argument
+of Section~\ref{sec:lattice}, since the box includes all unit vectors.
+Cramer's rule on a square independent set gives
+\[
+ \|V_*\|_\infty\le K N^N \prod_j b_j,\qquad
+ |V_*\cdot Z|\le 2^{13M}.
+\]
+The determinant is a nonzero integer. The test $T=R_*+V_*\cdot Z$
+has norm at most $2^{14M}$. Where $|R_*|\le K/2$ on $A'$ we have
+$fT\ge0$, with $fT\ge1$ when $|P|\ge\tau$.
+The event $E=\{|R_*|>K/2\}$ has probability at most $4\cdot2^{-18M}$.
+The loss relative to counting the high points everywhere on $A'$
+is at most
+\[
+ (1+2^{13M})\Pr(E)+\|R_*\|_2\sqrt{\Pr(E)}\le2^{-3M}.
+\]
+Together with \eqref{eq:large} and $h(D)\ge14M$ this proves
+\eqref{eq:last}.
+
+For the stopping rule put $u_i=\log D_i$ and $e=10(d+1)$.
+Then
+\[
+ u_{i+1}\le u_i+3+e\log B+\log(1+u_i).
+\]
+Let $V_0=\log B+k+1$, $W=10(e+1)V_0$. Induction through $i=k+1$
+gives $u_i\le(i+1)W^2$. The initial value is at most $2\log B$.
+Under this bound $\log(1+u_i)\le 4W$ in the required range, so each
+increment is at most $W^2$. Thus on the original active set one can
+take cost
+\begin{equation}
+ D_{k+1}\le 2^{(\log B+k+1)^{100(d+1)}}.                 \label{eq:end}
+\end{equation}
+Here $(k+2)W^2\le V_0^{100(d+1)}$ since $V_0\ge10$.
+The dependence on the missing dimension $k$ instead of the full
+number of head monomials will determine the cubic bound.
+
+\subsection{Growth used in the recursions}
+
+Every $T_i$ is increasing and at least doubles the input on its domain.
+For $i\ge1$ we will use the stronger estimate
+\begin{equation}
+ T_i(x)\ge 2^x\quad(x\ge2s_i).                           \label{eq:exp}
+\end{equation}
+Indeed $T_0(y)\ge4y$ for $y\ge4s_0$. For $k\ge1$ each unit increase
+in the input to $T_k$ at least doubles its value, so $T_k(y)\ge4y$
+for $y\ge4s_k$ as well. Since $T_i(s_i)\ge4s_{i-1}$, every further
+step at least quadruples. Thus $T_i(s_i+j)\ge2^{2j}$, proving
+\eqref{eq:exp}.
+
+\newpage
+\subsection{The inner recursion}
+
+Set $b=(d+1000)^3$, so $G=2^b$. For $1\le t\le d-1$, data
+satisfying \eqref{eq:data} with $B\ge G^3$ have a test on the active
+set of cost at most
+\begin{equation}
+ F_t(B)=T_t(B^b).                                          \label{eq:inner}
+\end{equation}
+At $t=1$ the full monomial list gives $k\le(B+1)^d$ in
+\eqref{eq:end}. Then $\log B+k+1\le B^{2d+1}$ and
+$100(d+1)(2d+1)\le b$. Apply \eqref{eq:exp}.
+
+For $t\ge2$ use the full list and lower the remaining degree as in
+\eqref{eq:promote}. Induction gives
+$h(D)=T_{t-1}(2^{abD})$. It is increasing and at least $D$.
+With $T=T_{t-1}$, the stopping rule now uses
+\[
+  D_{i+1}=4h(D_i)+4\le T^{[4]}(D_i).
+\]
+In fact $D_i\ge B\ge\max(ab,2s_{t-1},4)$, so
+$2^{D_i}\ge D_i^2\ge abD_i$. By \eqref{eq:exp} two iterations
+suffice to reach $2^{abD_i}$, the third applies $T$, and the fourth
+absorbs the front constants. There are at most $(B+1)^d+1$ updates
+including the final cost. Starting at $s_{t-1}$ at most $B+3$
+iterations suffice to get above $B+3$. Since
+\[
+ B+3+4\big((B+1)^d+1\big)\le B^b-s_{t-1}-1,
+\]
+this proves \eqref{eq:inner}. A potentially large number of inner
+steps is absorbed here. The number of outer steps will be kept
+to one per bit of accuracy.
+
+\subsection{Using the full affine span}
+
+Return to Lemma~\ref{lem:outer}, assuming the discrepancy puts more
+than $2^{-6U}$ outside every proper affine hyperplane.
+Shift the constant term of $p$ slightly upward to remove ties and
+scale by a positive constant so that $1$ is a median of $|P|$ under
+the law proportional to $w$. Thus high and low weighted mass are both
+at least $\mu_j/2$. Apply Lemma~\ref{lem:high} with $t=d$, $M=1$,
+$D=1000+j$. It gives a head $x$ of size $m\le2^{G(1000+j)}$,
+and a pure degree-$d$ part in the remaining signs of norm at most
+$2^{G(1000+j)}$. Put that part in $R$ and the rest in $Q$.
+This gives \eqref{eq:data} with $B=U$, $t=d-1$ and the whole head
+cube active. Here $U\ge2^{cj}$ and $c\ge G^4$, since
+$4(d+1000)^3\le(d-1+1000)^{100}$.
+
+\newpage
+Take $c(x)=(1,x)$ and $D=6U$. The span at $D$ must be full.
+Otherwise a nonzero affine form vanishes on all $x$ with
+$v(x)\ge2^{-6U}$. Since at least one such $x$ exists, the zero set
+is a proper affine hyperplane, contradicting the assumption.
+Consequently $m+1$ basis rows can be taken and nothing is discarded.
+Lower the remaining degree once. This gives
+\[
+ B'=2^{6aU},\qquad t'=d-2
+\]
+with the whole enlarged head cube still active.
+When $d\ge4$, \eqref{eq:inner} gives a test of cost at most
+$T_{d-2}(2^{6abU})\le T_{d-2}(2^{U^c})$.
+This proves \eqref{eq:payment} in these degrees.
+
+\subsection{The missing dimension for cubics}
+
+If $d=3$, a direct application of \eqref{eq:inner} could cost
+an extra exponential. We use \eqref{eq:end} instead.
+Write $z$ for the signs newly selected, with $p'$ their number.
+The new $y'$-linear coefficients of $Q'$ use only
+\begin{equation}
+ c_2(x),\qquad (1,x)\otimes z,                             \label{eq:mixed}
+\end{equation}
+where $c_2$ lists the degree-at-most-two head monomials. They contain
+no term quadratic in $z$, since we placed the original pure cubic
+part outside $x$ in $R$ before selecting $z$.
+Use \eqref{eq:mixed} as the coefficient list with $D_0=B'+3$.
+
+For each earlier basis row $x_i$, the old conditional mass was at
+least $2^{-6U}$. Since $w\le1$ and $D_0\ge6U+1$, the set of $z$ at
+which the conditional mass at $(x_i,z)$ is at least $2^{-D_0}$ has
+measure at least $2^{-6U-1}$. Its affine dimension is at least
+$p'-6U-1$, by projection onto free coordinates as in
+Section~\ref{sec:upper}. Differences at fixed $x_i$ therefore give
+at least that many independent directions in
+$(1,x_i)\otimes\R^{p'}$ inside the span at $D_0$.
+The subspaces for distinct $i$ are in direct sum because the
+$(1,x_i)$ are independent. Thus the missing dimension is at most
+\[
+ k\le 1+m+\tbinom m2+(m+1)(6U+1)\le U^4.
+\]
+Even though $p'$ may be exponential in $U$, $\log B'=6aU\le U^2$.
+The exponent in \eqref{eq:end} is at most
+$(U^2+U^4+1)^{400}\le U^{2000}\le U^c$.
+Hence we have a test of cost $2^{U^c}$. This proves
+Lemma~\ref{lem:outer}.\hfill$\square$
+
+\newpage
+\subsection{Counting the outer steps}
+
+Put $k=d-2\ge1$, $p_*=(k+1001)^{100}$ and $c=2^{p_*}$ as in
+Lemma~\ref{lem:outer}. Let $U_0=2^c$, $U_{j+1}=\mathcal N(U_j)$.
+For integers $u\ge U_0$ define
+\[
+ R_k(u)=
+ \begin{cases}
+ u^{c+1},& k=1,\\
+ 2^{u^{c+1}},& k\ge2 .
+ \end{cases}
+\]
+We have $\mathcal N(u)\ge2^u$ and $R_k(u)\ge2u$. Since
+$U_j^2\le2^{U_j}$, induction gives $U_j\ge2^{c(j+1)}$.
+Thus $U_j$ suffices at $j$ for every $j$.
+The crucial comparison is
+\begin{equation}
+ R_k(\mathcal N(u))\le T_k(R_k(u)).                        \label{eq:reserve}
+\end{equation}
+For $k=1$ use $(c+1)u^c\le u^{c+1}$ and \eqref{eq:exp}.
+For $k\ge2$ write $v=2^{u^c}$. We have
+$T_k(x+1)=T_{k-1}(T_k(x))\ge 2^{T_k(x)}$ on its domain by
+\eqref{eq:exp}. Since $2^y\ge y^2$ for $y\ge4$, $c$ increments
+give $T_k(v+c)\ge T_k(v)^{c+1}$. Use one more increment and
+$v+c+1\le2v\le2^{u^{c+1}}$ to get \eqref{eq:reserve}.
+
+We check $R_k(U_0)\le T_{k+1}(s_{k+1}+2)$.
+For $i\ge2$, the two seed iterations give
+\[
+ T_i(s_i)\ge 2^{T_{i-1}(s_{i-1})}
+        \ge2^{4s_{i-2}}\ge2(i+1001)^{100}+1.
+\]
+The last inequality follows by taking $n=\lfloor(i-2)/10\rfloor+1000$
+and using $i+1001\le10n\le2^n$, $100n+2\le4s_{i-2}$.
+Now $U_0^{c+1}=2^{c(c+1)}\le2^{2^{2p_*+1}}$.
+If $k=1$, $T_{k+1}(s_{k+1})\ge2p_*+1$. If $k\ge2$ it is
+at least $2^{T_k(s_k)}\ge 2^{2p_*+1}$. Two further increments,
+each at least exponentiating the current value, prove the check.
+Inducting with \eqref{eq:reserve} yields
+\[
+ 2U_j\le R_k(U_j)\le T_{k+1}(s_{k+1}+j+2).
+\]
+Finally for $\E|f-g|\ge2^{-L}$ use $w=|f-g|/2$ and $j=L+3$,
+so $\E w\ge\mu_j$. As $f-g=2fw$ a test of cost $U_j$ proves
+$B_d(2^{-L})\le2U_j\le T_{d-1}(s_{d-1}+L+5)$.
+This completes the proof of Theorem~\ref{thm:hierarchy}.\hfill$\square$
+

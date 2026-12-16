@@ -1,0 +1,224 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Ackermann bounds for the Chow parameters of polynomial thresholds},
+ pdfsubject={Polynomial threshold functions on the uniform Boolean cube}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\ifdefined\reviewlayout\pagestyle{empty}\fi
+\newcommand{\A}{\mathsf A}
+\newcommand{\pr}{\mathbb P}
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Ackermann bounds for the Chow\\[3pt]
+parameters of polynomial thresholds\par}
+\vspace{7pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
+\medskip
+
+\noindent\textbf{Abstract.}
+How close must the low-degree correlations of a bounded function be
+to those of a polynomial threshold to force small $L^1$ error?
+On the uniform sign cube, even a Boolean competitor disagreeing on
+almost all inputs can match to any primitive recursive precision in
+the degree.
+We give upper and lower bounds on the same row of the Ackermann
+function, within an absolute shift in its second argument: a shift of
+seven for all sufficiently large degrees and a larger one for every
+degree at least three. The Ackermann growth is in the degree; at a
+fixed degree the bound is primitive recursive in $L$. At
+degree two the required number of bits is
+$(L\log L)^L\,2^{O(L)}$ for error $2^{-L}$.
+This rules out a quasipolynomial inverse tolerance suggested
+by Diakonikolas and Kane. The lower bound repeatedly cancels
+moments with two fresh signs. The upper bound counts short integer
+directions and stops at the first scale where a span is unchanged.
+
+\section{The precision question}
+
+Write $\log=\log_2$. On a uniform cube of independent signs set
+$\chi_S(x)=\prod_{i\in S}x_i$ and
+$\Ch_d(h)=(\E[h\chi_S])_{|S|\le d}$, including the mean.
+Write $\Pi_{\le d}$ for orthogonal projection onto their span, so
+$\|\Ch_d(h)\|_2=\|\Pi_{\le d} h\|_2$.
+A degree-$d$ threshold function is $f=\sgn p$, where $p$ is multilinear
+of degree at most $d$ and $\sgn(0)=1$. Set
+\[
+ \Delta_d(\eps)=\inf\{\,\|\Ch_d(f-g)\|_2:\ \E|f-g|\ge\eps\,\},
+ \qquad B_d(\eps)=\log(1/\Delta_d(\eps)).
+\]
+The infimum ranges over all finite dimensions, such $f$, and functions
+$g$ valued in $[-1,1]$. Thus $B_d$ measures precision for
+Euclidean error of the \emph{whole} vector. For sign-valued $g$,
+\mbox{$\E|f-g|=2\Pr(f\ne g)$}.
+
+Use the Ackermann function in the normalization
+\[
+ \A(0,n)=n+1,\quad \A(k+1,0)=\A(k,1),\quad
+ \A(k+1,n+1)=\A(k,\A(k+1,n)).
+\]
+\begin{theorem}\label{thm:joint}
+For all integers $d\ge 28\cdot65539$ and $L\ge0$,
+\[
+ \boxed{\quad \A(d+1,L)\ \le\ B_d(2^{-L})\
+                \le\ \A(d+1,L+7).\quad}
+\]
+For every $d\ge3$ and integer $L\ge65538$, the same result holds
+with $L-65537$ on the left and $L+9$ on the right. The upper
+bound with $L+9$ holds for all integers $L\ge0$.
+All statements hold also with a homogeneous degree-$d$ target
+score and a Boolean competitor.
+\end{theorem}
+
+\newpage
+\subsection{Consequences at fixed degree and fixed error}
+
+Each unit increment in the second argument applies the preceding
+Ackermann row once. The bounded shift in Theorem~\ref{thm:joint}
+still permits enormous ratios between the two bounds.
+The numerical cutoffs are sufficient for our proofs. We have made
+no attempt to optimize them. Real $L$ can be rounded down in a lower
+bound and up in an upper bound by monotonicity.
+
+At degree three $\A(4,n)=2^{\A(4,n-1)+3}-3$ for $n>0$.
+Thus $\log^* B_3(\eps)=L+O(1)$ as $L=\log(1/\eps)\to\infty$,
+using base two and stopping at one. Indeed adding three to the
+fourth row gives a tower with one level added at each step.
+The smaller growth at degree two needs a different calculation.
+
+\begin{theorem}\label{thm:main}
+For $L=\log(1/\eps)$ tending to infinity,
+\[
+ \boxed{\ \log B_2(\eps)=L\log L+L\log\log L+O(L).\ }
+\]
+The estimate holds also with a homogeneous quadratic target
+score and a Boolean competitor.
+\end{theorem}
+
+The error term allows an exponential factor in $B_2$. In particular
+no fixed polynomial in $L$ bounds the precision even at degree two.
+
+\begin{corollary}\label{cor:primitive}
+For every primitive recursive $F\colon\mathbb N\to\mathbb N$ and all
+sufficiently large $d$, there is a homogeneous degree-$d$ threshold
+$f$ and a Boolean $g$ with
+\[
+ \Pr(f\ne g)\ge 1-2^{-\lfloor d/30\rfloor},\qquad
+ \|\Ch_d(f-g)\|_2\le 2^{-F(d)-1}.
+\]
+\end{corollary}
+\begin{proof}
+Every such $F$ is strictly bounded by $\A(m,\cdot)$ for some fixed
+$m$. Here is the elementary multivariate argument. Each row is
+strictly increasing, $\A(k,n)\ge k+n+1$, and
+$\A(k,n+1)\le\A(k+1,n)$, by induction in the defining equations.
+Bound functions of any arity by $\A(m,N)$ for $N$ the maximum
+argument, or zero for an empty list. Initial functions satisfy this
+bound with $m=2$. In composition or recursion raise all bounds to
+one common row $a=\A(m,\cdot)$ with $m\ge2$.
+Composition costs at most $a(a(N))$. Recursion through at most $N$
+steps costs at most $a^{[N+1]}(N)$ because all parameters and step
+indices are at most $N$. With $b=\A(m+1,\cdot)$ we have
+$b(2N+2)=a^{[2N+3]}(1)$, strictly above both costs since
+$a(x)\ge x+1$. Also $\A(m+2,N+1)=b(\A(m+2,N))\ge b(2N+2)$
+since $\A(2,N)=2N+3$. This is at most $\A(m+3,N)$.
+Now take $s=\lfloor d/30\rfloor$, $b=d-s$. For large $d$,
+$b\ge\max(28\cdot65539,28(s+3),m+1)$.
+Then $\A(b,0)=\A(b-2,\A(b-1,0))\ge 2b+3\ge d$, since
+$\A(k,n)\ge\A(2,n)=2n+3$ for $k\ge2$ and $\A(b-1,0)\ge b$, so
+$\A(b+1,0)=\A(b-1,\A(b,0))\ge \A(m,d)>F(d)$.
+Apply Lemma~\ref{lem:near} below.
+\end{proof}
+
+\newpage
+\subsection{Relation to earlier bounds}
+
+Diakonikolas and Kane \cite[Theorem 3 and Section 5]{DK} prove
+$\Delta_d(\eps)>0$ for every fixed $d$ and $\eps>0$, with an
+Ackermann-type inverse tolerance. Their bound has the form
+$\mathrm{Ackermann}(d+O(1),1/\eps)$, with second argument $1/\eps$
+where ours has $\log(1/\eps)+O(1)$. As a limit on what can hold they
+record in Section~5 that the tolerance cannot exceed
+$\eps^{\Omega_d(\log^{d-1}(1/\eps))}$, which was the strongest lower
+bound we found in the literature. They ask for a nearly tight relation
+and suggest after Theorem~3 that quasipolynomial inverse tolerance
+should suffice at constant degree. Theorem~\ref{thm:main} rules out
+that prediction. To compare with their weak conclusion on the distance,
+use our examples at separation $2^{-L}$ and request error $2^{-L-1}$.
+Our results specify the row and its dependence on the error.
+They concern a uniform guarantee over dimensions. For the linear
+case see Goldberg~\cite{Goldberg} and De et al.~\cite{DDFS}.
+
+Several structural steps have direct precedents in \cite{DK}.
+Theorem~17 and Claim~19 there provide a route to controlling the
+top part after a restriction. Claim~25 uses affine dimension.
+Lemma~27 removes a coordinate near a hyperplane, increasing the
+retained discrepancy. Lemma~33 uses evaluations spanning low-degree
+monomials and enlarges the set of selected coordinates. Here we
+keep track of how many directions are still missing, choose a
+common scale on the selected rows, and pay for a sharper cutoff
+only if the span grows. The short integer descriptions in
+Section~\ref{sec:lattice} control the price of each new row.
+We give self-contained proofs of the structural estimates we use.
+
+\subsection{Finite bounds underlying the results}
+
+Put $s_r=65536+3r$, with $r$ one less than the degree.
+For integers $m\ge s_r$ define $T_r(m)$ by
+\[
+ T_0(m)=\left\lfloor\frac{m(\lfloor\log m\rfloor-10)}2\right\rfloor,
+ \qquad T_{r+1}(s_{r+1}+j)=T_r^{[j+2]}(s_r)\quad(j\ge0),
+\]
+where the superscript counts iterations.
+\begin{theorem}\label{thm:hierarchy}
+For each $r\ge0$ and $m\ge s_r$ there is a homogeneous degree-$(r+1)$
+score $p$ and a bounded $g$ such that $D=\sgn p-g$ satisfies
+\[
+  \E|D|\ge2^{-m},\quad \Ch_r(D)=0,\quad
+  \|\Ch_{r+1}(D)\|_2\le2^{-T_r(m)}.
+\]
+At $m=s_r+j$, the mass bound improves to $2^{-65538-j}$ when
+$r\ge1$ and to $2^{-3-j}$ when $r+1\ge28\cdot65539$.
+One can require $g$ Boolean if one omits $\Ch_r(D)=0$.
+The improvement to $2^{-3-j}$ for bounded $g$ with $\Ch_r(D)=0$ is
+proved in Section~\ref{sec:dense} on paper; Lean has it with an
+unspecified cutoff, and with the explicit cutoff for Boolean $g$.
+Conversely for every $r\ge2$ and integer $L\ge0$,
+\[
+ B_{r+1}(2^{-L})\le T_r(s_r+L+5).
+\]
+\end{theorem}
+
+Sections~\ref{sec:selector} and~\ref{sec:dense} construct the examples.
+Section~\ref{sec:comparison} converts these bounds to the Ackermann
+form. Sections~\ref{sec:upper}--\ref{sec:sim} handle degree two.
+The higher-degree upper proof begins in Section~\ref{sec:general}.
+The linear construction is in Section~\ref{sec:lower}.
+
+\input{selector.tex}
+\input{dense.tex}
+\input{quadratic.tex}
+\input{higher.tex}
+\input{certificate.tex}
+\input{proof-record.tex}
+\end{document}
