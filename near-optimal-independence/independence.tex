@@ -44,11 +44,11 @@ fixed depth, with a constant depending on $d$, this gives a bound of the
 form asked for in Open Problem~2.4 of Hatami and Hoza \cite{hh} and in a
 question of Harsha and Srinivasan \cite{hs}. The
 sufficient values of $q$ and $\gamma$ are given with explicit constants,
-which are sufficient and not optimized. The fixed-error theorem at exact
-matching, with constants of its own, and the key lemma, a simultaneous
-bound for mixed Fourier derivatives of the children of the output gate,
-are verified in Lean; the all-error and small-bias theorems are written
-proofs.
+which are sufficient and not optimized. The theorem at exact matching,
+at every error and with constants of its own, and the key lemma, a
+simultaneous bound for mixed Fourier derivatives of the children of the
+output gate, are verified in Lean; the small-bias theorem is a written
+proof.
 
 \sectiontitle{1\quad Statements}
 \paragraph{Conventions.}
@@ -1595,9 +1595,9 @@ result of the order of Theorem~\ref{all}. We make no assertion of
 priority beyond the works compared.
 
 \sectiontitle{9\quad What Lean checks and what it does not}
-In summary, the fixed-error theorem at exact matching and the key lemma
-are verified in Lean; the all-error and small-bias theorems are written
-proofs. The details follow.
+In summary, the theorem at exact matching, at every error, and the key
+lemma are verified in Lean; the small-bias theorem is a written proof.
+The details follow.
 
 \paragraph{Checked: the key lemma.}
 Lemma~\ref{sim} is verified in Lean. Its statement is the proposition
@@ -1688,9 +1688,7 @@ $1+\log_2(2W_0)=O_{D,\eps}(\ln\ln(4M))$, hence
 \]
 the order in Theorem~\ref{fixed}. This conversion is done on paper. The
 dependence of $q_0$ on the error is through the factor $4^l$. The
-logarithmic dependence on $1/\eps$ of Theorem~\ref{all} and the small-bias
-statement of Theorem~\ref{bias} are not covered, and those two theorems
-remain written proofs.
+logarithmic dependence on $1/\eps$ is the subject of the next paragraph.
 
 That $\mathcal C_M(D)$ contains every function computed by a circuit of
 depth at most $D$ with at most $M\ge1$ gates, in the sense of Section~1,
@@ -1706,22 +1704,67 @@ The unrolled class is larger than the class of circuits, because the
 children of different occurrences are chosen independently and the total
 number of gates is not bounded.
 
-The development for this theorem consists of 66 modules, which include
+\paragraph{Checked: every error at exact matching.}
+The Lean theorem \texttt{AC.all\_errors} proves the proposition
+\texttt{AC.AllErrors} of the file \texttt{ExpectedFull}, which imports
+only mathlib, \texttt{ExpectedGain}, \texttt{ExpectedRate} and
+\texttt{ExpectedCircuit}. The classes $\mathcal C_M(D)$ and the notion of
+a function uniform through order $q$ are those above, and so are $L_0$
+and $W_0$. For integers $D\ge2$, $M\ge1$, $h\ge1$ and $l\ge1$ put
+\[
+ k_3=\Bigl(2^{64}\bigl(1+\lfloor\log_2(2W_0)\rfloor\bigr)\Bigr)^2W_0
+     +2^{33}W_0\,l ,
+\]
+\[
+ q_3=\begin{cases}
+ 2(2k_3+W_0)& \text{if } l\le h,\\
+ 2l& \text{if } l>h \text{ and } (M+1)^D\le l,\\
+ 2^{21}\,4^{D}D\,l\,\bigl(2^{14}Dh\bigr)^{D-1}&\text{otherwise.}
+ \end{cases}
+\]
+These are the Lean definitions \texttt{sharpCutoff},
+\texttt{sharpBudget}, \texttt{highWidth} and \texttt{fullBudget}.
+
+\emph{Statement.} Let $D\ge2$, $M$, $h$ and $l$ be integers with
+$1\le M\le2^h$, $h\ge1$ and $l\ge1$. Let $P$ be a function on the cube
+with $P(x)\ge0$ for all $x$ and $\sum_xP(x)=1$ that is uniform through
+order $q_3$. Then for every $F\in\mathcal C_M(D)$,
+\[
+ \Bigl|\sum_xP(x)F(x)-2^{-n}\sum_xF(x)\Bigr|\le2^{-l}.
+\]
+
+There is no upper limit on $l$. For $0<\eps<1/2$ take
+$l=\lceil\log_2(1/\eps)\rceil$ and $h=\max(1,\lceil\log_2M\rceil)$. In
+the first case $W_0=O_D(h^{D-1})$ and
+$1+\log_2(2W_0)=O_D(1+\log h)$, and in the other two cases
+$q_3=O_D(h^{D-1}l)$, so that in every case
+\[
+ q_3=O_D\Bigl(\ln^{D-1}(2M)\bigl[(\ln\ln(4M))^2+\ln(1/\eps)\bigr]\Bigr),
+\]
+the order in Theorem~\ref{all}. This conversion is done on paper. As for
+the fixed-error statement, the proof uses constants of its own, and the
+passage from circuits to the unrolled class is the written observation
+above. The theorem \texttt{AC.accurate\_independence} is the case
+$l\le h$.
+
+The development for these theorems consists of 96 modules, which include
 those of the proof of Lemma~\ref{sim}, and was checked with the same
-versions of Lean and mathlib. The theorem
-\texttt{AC.bounded\_independence} depends only on the axioms
+versions of Lean and mathlib. The theorems
+\texttt{AC.bounded\_independence}, \texttt{AC.accurate\_independence}
+and \texttt{AC.all\_errors} depend only on the axioms
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
 Lean sources are public at
 \url{https://github.com/bartcortooms/math-papers}, in the directory
 \texttt{near-optimal-independence}.
 
 \paragraph{Not checked.}
-Theorems~\ref{all} and~\ref{bias} and Corollary~\ref{open} are written
-proofs and are not machine-checked. For Theorem~\ref{fixed}, what is
-machine-checked is the statement displayed above, with $q_0$ and the
-unrolled class; the value $q_1$ and the passage from circuits to the
-unrolled class are on paper. The Lean proof of that statement uses its
-own definitions and constants and does not verify the statements of
+Theorem~\ref{bias} is a written proof and is not machine-checked. For
+Theorems~\ref{fixed} and~\ref{all}, what is machine-checked are the two
+statements displayed above, with $q_0$, $q_3$ and the unrolled class; the
+values of $q$ in the theorems as stated in Section~1, the passage from
+circuits to the unrolled class, and Corollary~\ref{open} are on paper.
+The Lean proofs of those statements use their
+own definitions and constants and do not verify the statements of
 Sections~3 to~7 in the form given here. In particular the following are
 not formalized as stated: the normalization of circuits
 (Lemma~\ref{norm}); the switching bound and the restriction hypothesis

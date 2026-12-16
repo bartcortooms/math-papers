@@ -1,6 +1,6 @@
 name = "near_optimal_independence"
 version = "0.1.0"
-defaultTargets = ["TransferMain"]
+defaultTargets = ["FullMain"]
 
 [[require]]
 name = "mathlib"
@@ -8,7 +8,7 @@ scope = "leanprover-community"
 rev = "v4.28.0"
 
 [[lean_lib]]
-name = "TransferMain"
+name = "FullMain"
 roots = [
   "ExpectedWitness",
   "ReviewMask",
@@ -76,4 +76,34 @@ roots = [
   "TransferSizes",
   "TransferUnroll",
   "TransferMain",
+  "ExpectedGain",
+  "GainBudget",
+  "GainDefs",
+  "GainEnergy",
+  "GainFirst",
+  "GainGrid",
+  "GainSpec",
+  "GainDerivative",
+  "GainContract",
+  "GainMask",
+  "GainTail",
+  "GainPair",
+  "GainRisk",
+  "GainSwitch",
+  "GainFinite",
+  "GainMain",
+  "ExpectedFull",
+  "Extreme",
+  "MultiDefs",
+  "MultiExtend",
+  "MultiPack",
+  "MultiTrace",
+  "MultiSegment",
+  "MultiSwitch",
+  "MultiLayer",
+  "MultiLeaves",
+  "MultiRisk",
+  "MultiSizes",
+  "MultiApprox",
+  "FullMain",
 ]
