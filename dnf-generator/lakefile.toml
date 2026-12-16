@@ -1,0 +1,51 @@
+name = "dnf_generator"
+version = "0.1.0"
+defaultTargets = ["SmallResult"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "SmallResult"
+roots = [
+  "DLBessel",
+  "DLBase",
+  "DLGram",
+  "DLCutoff",
+  "DLNewton",
+  "DLExpand",
+  "DLKernel",
+  "DLTreeCore",
+  "DLBatch",
+  "DLTree",
+  "DLProb",
+  "DLSwitchCore",
+  "DLSwitch",
+  "DLSpectral",
+  "DLTail",
+  "DLRow",
+  "DLScalar",
+  "DLSize",
+  "SmallBase",
+  "SmallDiff",
+  "SmallPair",
+  "SmallKernel",
+  "SmallTree",
+  "SmallEnvelope",
+  "SmallClip",
+  "SmallWide",
+  "ExpectedBias",
+  "SmallMain",
+  "SmallLink",
+  "ExpectedSampler",
+  "SmallSampler",
+  "ExpectedGenerator",
+  "SmallGenerator",
+  "ExpectedTenth",
+  "SmallTenth",
+  "ExpectedSeed",
+  "SmallSeed",
+  "SmallResult",
+]

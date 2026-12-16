@@ -1,0 +1,49 @@
+name = "robust_chow"
+version = "0.1.0"
+defaultTargets = ["ChowConsequences"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "ChowConsequences"
+roots = [
+  "ExpectedChow",
+  "ChowBase",
+  "ChowTargets",
+  "ChowInterfaces",
+  "ChowBridge",
+  "ChowGrid",
+  "ChowFourierBase",
+  "ChowFourierAtoms",
+  "ChowFourierEnergy",
+  "ChowFourier",
+  "ChowFrame",
+  "ChowAnti",
+  "ChowReduction",
+  "ChowCounting",
+  "ChowClip",
+  "ChowTail",
+  "ChowTypical",
+  "ChowDet",
+  "ChowCramer",
+  "ChowCompression",
+  "ChowSlab",
+  "ChowScale",
+  "ChowAffine",
+  "ChowMain",
+  "ExpectedConsequences",
+  "ChowWeightTarget",
+  "ChowRound",
+  "ChowInteger",
+  "ChowLowerTarget",
+  "ChowPrevious",
+  "ChowTotal",
+  "ChowCharacters",
+  "ChowSeparator",
+  "ChowChain",
+  "ChowLowerTransfer",
+  "ChowConsequences",
+]

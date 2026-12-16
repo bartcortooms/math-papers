@@ -1,0 +1,627 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Bernstein--Markov inequalities on the discrete cube at even exponents}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\ifdefined\reviewlayout\pagestyle{empty}\fi
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Bernstein--Markov inequalities on the\\[2pt]discrete cube at even exponents\par}
+\vspace{7pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
+\par\medskip
+\noindent
+Let $D$ be the generator of the heat semigroup on a finite product
+probability space, and let $f$ have degree at most $d$. We prove
+$\|Df\|_p\le16md\,\|f\|_p$ when $p=2m$ with $m$ odd, and a bound with an
+additional factor $\ln(2md)$ when $m$ is even. The norm on the right is the
+same as on the left. The proof compares an edge difference of the nonlinear
+map $u\mapsto|u|^{p-2}u$ with the quadratic energy of a polynomial of
+degree $m$ in $f$ and $\bar f$. The case of odd $m$ on the uniform Boolean
+cube is verified in Lean.
+
+\sectiontitle{1\quad Statements}
+Let $X=(X_1,\ldots,X_n)$ consist of independent variables, where $X_j$
+takes values in an arbitrary finite set $\Omega_j$ with law $\mu_j$. Delete
+the values of probability zero, so that every point of
+$\Omega=\Omega_1\times\cdots\times\Omega_n$ has positive probability. For a
+function $f\colon\Omega\to\C$ let $E_jf$ be the average of $f$ over the
+$j$th coordinate, that is,
+$E_jf(x)=\sum_{y\in\Omega_j}\mu_j(y)f(x_1,\ldots,x_{j-1},y,x_{j+1},\ldots,x_n)$.
+Write $I$ for the identity operator and
+\begin{equation}\label{gen}
+ D=\sum_{j=1}^n(I-E_j).
+\end{equation}
+We say that $f$ has \emph{degree at most $d$} if it is a sum of functions
+each of which depends on at most $d$ coordinates. On the uniform sign cube
+$\{-1,1\}^n$ this is exactly Walsh degree. All norms are taken under the
+product law: $\|f\|_p=(\E|f(X)|^p)^{1/p}$. For a function with values in a
+real or complex Hilbert space $H$ the operators $E_j$ and $D$ and the
+notion of degree are defined in the same way, and
+$\|f\|_p=(\E\|f(X)\|_H^p)^{1/p}$.
+
+\begin{thm}\label{main}
+Let $p=2m$ for a positive integer $m$ and let $d\ge1$ be an integer.
+Every complex function $f$ of degree at most $d$ satisfies
+\begin{equation}\label{bern}
+ \|Df\|_p\le B_p(d)\,\|f\|_p,\qquad
+ B_p(d)=
+ \begin{cases}
+ 16md,& m\ \text{odd},\\
+ C\,md\ln(2md),& m\ \text{even},
+ \end{cases}
+\end{equation}
+where one may take $C=80e^2/\ln2$. The same bound holds for
+Hilbert-space-valued functions.
+\end{thm}
+
+On the uniform sign cube a Walsh character $\chi$ of order $d$ satisfies
+$D\chi=d\chi$. Hence for $p=6,10,14,\ldots$ the dependence on $d$ in
+\eqref{bern} is optimal. For $p=4$ the estimate is $O(d\ln(2d))$.
+
+Two consequences hold with the same $B=B_p(d)$, for scalar and for
+Hilbert-valued $f$ of degree at most $d$:
+\begin{equation}\label{powers}
+ \|D^kf\|_p\le B^k\|f\|_p\quad(k=1,2,\ldots),\qquad
+ \|e^{-tD}f\|_p\ge e^{-Bt}\|f\|_p\quad(t\ge0).
+\end{equation}
+The second conclusion concerns \emph{low} degrees. Upper bounds on the heat
+flow on tail spaces are a separate problem.
+
+For scalar or Hilbert-valued $f$ define the length of the discrete gradient
+at a point $x$ by
+\begin{equation}\label{grad}
+ |\nabla f|(x)=\Big(\sum_{j=1}^n\|(I-E_j)f(x)\|^2\Big)^{1/2}.
+\end{equation}
+
+\begin{cor}\label{gradcor}
+Under the hypotheses of Theorem~\ref{main}, for scalar or
+Hilbert-valued $f$ of degree at most $d$,
+\begin{equation}\label{gradbound}
+ \big\||\nabla f|\big\|_p\le\sqrt{2e\,B_p(d)}\;\|f\|_p.
+\end{equation}
+On uniform signs the factor $2$ under the radical may be omitted.
+\end{cor}
+On uniform signs a character of order $d$ has $|\nabla\chi|=\sqrt d$,
+so the ratio in \eqref{gradbound} is at least $\sqrt d$.
+
+\paragraph{What is and is not claimed.}
+The bound linear in $d$ is proved only for $p\equiv2\pmod 4$. For $p$
+divisible by four the bound has a logarithmic loss, and we do not know
+whether the loss is necessary. Nothing is claimed for odd or non-integer
+$p$, for $1<p<2$, or for functions with values in a general Banach space.
+The conjecture of Eskenazis and Ivanisvili discussed in Section 2 asks for
+the linear bound for every $1<p<\infty$ and every $K$-convex target space.
+It remains open for $p>2$ outside the cases here and for general targets.
+For $1<p<2$ the note \cite{hi} gives counterexamples on the cube.
+
+\paragraph{The idea.}
+Put $J(u)=|u|^{p-2}u$, so that $\ip{J(f)}{f}=\|f\|_p^p$. The proof turns
+an edge difference of $J(f)$ into the quadratic energy of a polynomial in
+$f$ and $\bar f$. At exponents twice an odd integer this controls the full
+complex pairing $\ip{J(f)}{Df}$. At exponents divisible by four we control
+only its imaginary part, which is insensitive to an edge joining opposite
+values. The difference matters even on one edge.
+
+\sectiontitle{2\quad Background and comparison}
+On the uniform cube the linear bound and the corresponding heat lower
+bound were conjectured by Eskenazis and Ivanisvili
+\cite[\S\S1.2.2--1.2.3]{ei}, for every $1<p<\infty$ and every $K$-convex
+target space. Their Theorems 11 and 14 prove partial results. Their scalar
+bound (28) for the generator is $10d^{2-\theta_p/\pi}$, with
+$\theta_p=2\arcsin(2\sqrt{p-1}/p)$. In particular the exponent at $p=4$ is
+$4/3$. Domelevo, Durcik, Fragkiadaki, Klein, Oliveira e Silva,
+Slav\'{\i}kov\'a and Wr\'obel
+\cite[Conjectures 1.1--1.2, Theorem 1.3, Corollaries 1.4--1.5 and Remarks 1--2]{ddfkosw}
+give the equivalence of the two conjectures and linear bounds with a mixed norm on the right,
+with a same-norm conclusion for restricted ranges such as $\{-1,0,1\}$.
+In \eqref{bern} the norm on the right is the same as on the left, for
+arbitrary scalar values. The conclusions for Hilbert spaces do not
+establish the conjectures for general $K$-convex spaces.
+
+For the gradient on the cube, the comparison is with Eskenazis and
+Ivanisvili \cite[Theorem 15]{ei} and Volberg \cite[Theorem 3.5]{volberg},
+whose power of $d$ for $p\ge2$ is $1-\theta_p/(2\pi)$. In
+Corollary~\ref{gradcor} the power is $1/2$ for $p\equiv2\pmod4$, and $1/2$
+with a factor $\sqrt{\ln(2md)}$ for $p$ divisible by four.
+
+Analogous results in continuous space help explain the problem. Kosov
+\cite[Theorem 1.2 and Lemma 2.3]{kosov} uses polynomial powers for even
+moments in the Gaussian gradient problem. Ivanisvili's covariance note
+\cite[Theorem 1]{iv} and Chen, Chewi, Lu and Zhang \cite[Theorem 1.2]{cclz}
+treat Gaussian polynomials for all $p\ge2$. The November 2026 note curated
+by Heilman and Ivanisvili
+\cite[Theorems 1--2 and the Hamming cube paragraph]{hi} gives
+counterexamples below two, including on the cube. None of those results is
+an input to the proofs below.
+
+A search through the cited papers and recent preprints turned up no
+identical result. This comparison cannot certify priority, and priority
+has not been confirmed by a specialist.
+
+\sectiontitle{3\quad Products and quadratic energy}
+For each coordinate $j$ choose a basis of the complex functions on
+$\Omega_j$ that is orthonormal in $L^2(\mu_j)$ and contains the constant
+one. Products of basis elements, one for each coordinate, are orthonormal
+in $L^2$ of the product law by independence. Their number is
+$|\Omega|$, so they form an orthonormal basis of all complex functions on
+$\Omega$. The \emph{level} of a basis element is the number of its
+nonconstant factors. A nonconstant factor is orthogonal to the constant
+one and so has mean zero. Hence $E_j$ annihilates a basis element whose
+$j$th factor is nonconstant and fixes it otherwise, and by \eqref{gen}
+\begin{equation}\label{level}
+ D\psi=k\,\psi\qquad\text{for every basis element $\psi$ of level $k$.}
+\end{equation}
+A function depending only on the coordinates in a set $S$ expands in the
+basis elements whose nonconstant factors lie in $S$, which have level at
+most $|S|$. Conversely a basis element of level $k$ depends on $k$
+coordinates. Therefore $f$ has degree at most $d$ if and only if it is
+supported on the levels $0,\ldots,d$. We write
+$f=\sum_{k=0}^df_k$ for the decomposition into level pieces, so that
+$Df=\sum_kkf_k$. If $g$ and $h$ have degrees at most $d$ and $e$, then
+$gh$ has degree at most $d+e$, because a product of a function of $d$
+coordinates and a function of $e$ coordinates depends on at most $d+e$
+coordinates. Complex conjugation preserves degree.
+
+Use the inner product $\ip gh=\E\,\overline{g(X)}h(X)$. Let $X^{(j)}$
+be obtained from $X$ by replacing the $j$th coordinate by an independent
+copy. For all $g,h$,
+\begin{equation}\label{dirichlet}
+ \ip g{Dh}=\frac12\sum_{j=1}^n\E\Big[\,
+   \overline{\big(g(X)-g(X^{(j)})\big)}\,\big(h(X)-h(X^{(j)})\big)\Big].
+\end{equation}
+To see this, expand the product in the $j$th summand. The pair
+$(X,X^{(j)})$ is exchangeable, so the two diagonal terms both equal
+$\ip gh$. The $j$th entries of $X$ and $X^{(j)}$ are conditionally
+independent given the other coordinates, so each of the two cross terms
+equals $\E\,\overline{E_jg}\,E_jh=\ip g{E_jh}$, using that $E_j$ is an
+orthogonal projection. The $j$th expectation is thus
+$2\ip g{(I-E_j)h}$.
+
+If $G$ has degree at most $b$ with level pieces $G_k$, then
+\eqref{level} and orthogonality of the levels give
+\begin{equation}\label{energy}
+ 0\le\ip G{DG}=\sum_{k=0}^bk\,\|G_k\|_2^2\le b\,\|G\|_2^2 .
+\end{equation}
+On the sign cube $X^{(j)}$ differs from $X$ with probability $1/2$, so in
+\eqref{dirichlet} one can also sum over all flips, with coefficient $1/4$
+in place of $1/2$.
+
+\sectiontitle{4\quad Two edge inequalities}
+Put $J(u)=|u|^{2m-2}u$ for $u\in\C$. Powers of exponent zero are one.
+
+\begin{lem}\label{edge}
+Let $u,v\in\C$. For odd $m$ put $U(u)=|u|^{m-1}u$. Then
+\begin{equation}\label{odd}
+ |J(u)-J(v)|\,|u-v|\le4\,|U(u)-U(v)|^2 .
+\end{equation}
+For even $m$ put $V(u)=|u|^{m-2}u^2$. Then
+\begin{equation}\label{even}
+ \Big|\im\Big(\overline{\big(J(u)-J(v)\big)}\,(u-v)\Big)\Big|
+ \le2\,|V(u)-V(v)|^2 .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $r=|u|$ and $s=|v|$. Both sides of each inequality are symmetric in
+$u$ and $v$, so we may assume $r\ge s$. If $r=0$ all terms vanish, so let
+$r>0$.
+
+\emph{Proof of \eqref{odd}.} Write $R=r^{m-1}$ and $S=s^{m-1}$, so that
+$U(u)=Ru$ and $U(v)=Sv$. Since $R(r-s)\ge0$, the reverse triangle
+inequality gives
+\begin{equation}\label{rs}
+ (R-S)s\le Rr-Ss=|U(u)|-|U(v)|\le|U(u)-U(v)| .
+\end{equation}
+From $R(u-v)=U(u)-U(v)-(R-S)v$ and \eqref{rs},
+\begin{equation}\label{first}
+ R\,|u-v|\le2\,|U(u)-U(v)| .
+\end{equation}
+Next $J(u)=R\,U(u)$ and $J(v)=S\,U(v)$, hence
+$J(u)-J(v)=R(U(u)-U(v))+(R-S)U(v)$. By \eqref{rs},
+$(R-S)|U(v)|=(R-S)s\cdot S\le R\,|U(u)-U(v)|$. Thus
+\begin{equation}\label{second}
+ |J(u)-J(v)|\le2R\,|U(u)-U(v)| .
+\end{equation}
+Multiplying \eqref{first} by \eqref{second} and dividing by $R>0$ gives
+\eqref{odd}.
+
+\emph{Proof of \eqref{even}.} Expanding,
+\[
+ \overline{\big(J(u)-J(v)\big)}\,(u-v)
+ =r^{2m}+s^{2m}-r^{2m-2}\,\bar uv-s^{2m-2}\,\bar vu ,
+\]
+and $\im(\bar vu)=-\im(\bar uv)$. The left side of \eqref{even} therefore
+equals
+\begin{equation}\label{lhs}
+ \big(r^{2m-2}-s^{2m-2}\big)\,|\im(\bar uv)| .
+\end{equation}
+For $0\le t\le1$ we have
+$1-t^{2m-2}\le1-t^{2m}=(1-t^m)(1+t^m)\le2(1-t^m)$. With $t=s/r$ this
+bounds the first factor:
+\begin{equation}\label{factor}
+ r^{2m-2}-s^{2m-2}\le2\,r^{m-2}\,(r^m-s^m).
+\end{equation}
+Now repeat the argument for \eqref{first} with $u^2,v^2$ in place of $u,v$
+and $R'=r^{m-2}$, $S'=s^{m-2}$ in place of $R,S$. Here
+$V(u)=R'u^2$, $V(v)=S'v^2$, and since $R'(r^2-s^2)\ge0$,
+\begin{equation}\label{rs2}
+ (R'-S')s^2\le R'r^2-S's^2=r^m-s^m\le|V(u)-V(v)| .
+\end{equation}
+From $R'(u^2-v^2)=V(u)-V(v)-(R'-S')v^2$ we get
+\begin{equation}\label{first2}
+ r^{m-2}\,|u^2-v^2|\le2\,|V(u)-V(v)| .
+\end{equation}
+Finally $\re\big((\bar uv)^2\big)=r^2s^2-2(\im(\bar uv))^2$ gives
+\begin{equation}\label{squares}
+ |u^2-v^2|^2=r^4+s^4-2\re\big((\bar uv)^2\big)
+ =(r^2-s^2)^2+4\,(\im(\bar uv))^2 ,
+\end{equation}
+so $2\,|\im(\bar uv)|\le|u^2-v^2|$. Combining \eqref{lhs},
+\eqref{factor}, this inequality, \eqref{first2} and the last inequality in
+\eqref{rs2}, the left side of \eqref{even} is at most
+\[
+ (r^m-s^m)\cdot r^{m-2}\,|u^2-v^2|
+ \le|V(u)-V(v)|\cdot2\,|V(u)-V(v)| .\qedhere
+\]
+\end{proof}
+
+When $m$ is odd, $U(u)=(u\bar u)^{(m-1)/2}u$. When $m$ is even,
+$V(u)=(u\bar u)^{(m-2)/2}u^2$. In either case the selected map is a
+polynomial in $u,\bar u$ of total degree $m$ with modulus $|u|^m$. Let $g$
+be a complex function of degree at most $d$ and let $W$ be $U(g)$ or
+$V(g)$ according to the parity of $m$. By Section 3, $W$ has degree at
+most $md$, and $\|W\|_2^2=\E|g|^{2m}=\|g\|_p^p$. Apply \eqref{dirichlet}
+to the pair $J(g),g$, bound each summand by Lemma~\ref{edge} with
+$u=g(X)$ and $v=g(X^{(j)})$, and recognize \eqref{dirichlet} for the pair
+$W,W$. With \eqref{energy} this yields
+\begin{equation}\label{pair}
+\begin{aligned}
+ |\ip{J(g)}{Dg}|&\le4\ip W{DW}\le4md\,\|g\|_p^p &&(m\ \text{odd}),\\
+ |\im\ip{J(g)}{Dg}|&\le2\ip W{DW}\le2md\,\|g\|_p^p &&(m\ \text{even}).
+\end{aligned}
+\end{equation}
+A real-part version of \eqref{even} with $V$ fails at $v=-u\ne0$: the
+right side vanishes, whereas
+$\overline{(J(u)-J(v))}(u-v)=4|u|^{2m}$.
+
+\sectiontitle{5\quad Exponents twice an odd integer}
+Let $m$ be odd, let $f$ be a complex function of degree at most $d$ and
+set $a=4md$. For $|z|\le(2a)^{-1}$ define
+\begin{equation}\label{resolvent}
+ g_z=(I-zD)^{-1}f=\sum_{k=0}^d(1-zk)^{-1}f_k .
+\end{equation}
+Since $|zk|\le d/(8md)<1$, this is well defined, has degree at most $d$,
+and is analytic in $z$ on a neighbourhood of the closed disk, with
+$g_0=f$ and derivative $g_0'=\sum_kkf_k=Df$ at zero. From
+$g_z=f+zDg_z$,
+\[
+ \|g_z\|_p^p=\ip{J(g_z)}{g_z}=\ip{J(g_z)}{f}+z\ip{J(g_z)}{Dg_z}.
+\]
+H\"older's inequality with $\|J(g_z)\|_{p/(p-1)}=\|g_z\|_p^{p-1}$ bounds
+the first term, and \eqref{pair} with $|z|a\le1/2$ bounds the second:
+\begin{equation}\label{absorb}
+ \|g_z\|_p^p\le\|g_z\|_p^{p-1}\|f\|_p+\tfrac12\|g_z\|_p^p .
+\end{equation}
+Hence $\|g_z\|_p\le2\|f\|_p$ on the disk. Cauchy's formula for the
+derivative at zero, on the circle $|z|=(2a)^{-1}$, and the triangle
+inequality for the norm give
+\begin{equation}\label{oddend}
+ \|Df\|_p=\|g_0'\|_p\le2a\max_{|z|=1/(2a)}\|g_z\|_p\le4a\,\|f\|_p
+ =16md\,\|f\|_p .
+\end{equation}
+This is the first case of \eqref{bern}.
+
+\sectiontitle{6\quad Exponents divisible by four}
+Let $m$ be even, let $f$ be a complex function of degree at most $d$ and
+put $a=2md$. Note that $a\ge4$. Define the polynomial
+\begin{equation}\label{poly}
+ P(z)=\sum_{k=0}^dz^kf_k ,\qquad P(1)=f,\qquad P'(1)=Df .
+\end{equation}
+
+\paragraph{Growth along the circle.}
+Fix any $h$ of degree at most $d$ and let
+$g(\theta)=\sum_ke^{ik\theta}h_k$, which has degree at most $d$ and
+satisfies $g'=iDg$. Put $N(\theta)=\|g(\theta)\|_p^p=\E(g\bar g)^m$.
+Then
+\[
+ N'(\theta)=\E\,m|g|^{2m-2}\,2\re(\bar g\,g')
+ =p\,\re\ip{J(g)}{iDg}=-p\,\im\ip{J(g)}{Dg},
+\]
+so $|N'|\le pa\,N$ by \eqref{pair}. Consequently
+$N(\theta)e^{-pa|\theta|}$ is nonincreasing in $|\theta|$ on each side of
+zero, and $\|g(\theta)\|_p\le e^{a|\theta|}\|h\|_p$. Taking $h=f$,
+\begin{equation}\label{circle}
+ \|P(e^{i\theta})\|_p\le e^{a|\theta|}\,\|f\|_p,\qquad
+ -\pi\le\theta\le\pi .
+\end{equation}
+
+\paragraph{Radial contraction.}
+For $0\le\rho\le1$ the function $P(\rho)$ is the conditional average of
+$f$ when each coordinate is independently kept with probability $\rho$ and
+otherwise replaced by an independent draw from its law. Indeed this
+average multiplies a basis element of level $k$ by $\rho^k$. The
+resampled point has the product law, so Jensen's inequality gives
+$\|P(\rho)\|_p\le\|f\|_p$. Taking $h=P(\rho)$ in the previous paragraph,
+\begin{equation}\label{inside}
+ \|P(\rho e^{i\theta})\|_p\le e^{a|\theta|}\,\|f\|_p,\qquad
+ 0\le\rho\le1,\ -\pi\le\theta\le\pi .
+\end{equation}
+
+\paragraph{A lacunary polynomial.}
+The rest is elementary complex analysis that converts \eqref{circle}
+into the logarithmic loss. Let $J_0=\lceil\log_2a\rceil$ and
+\begin{equation}\label{lac}
+ L(z)=\sum_{j=0}^{J_0}2^{-j}\big(1-z^{2^j}\big),\qquad
+ \re L(e^{i\theta})=\sum_{j=0}^{J_0}2^{-j}\big(1-\cos(2^j\theta)\big)\ge0.
+\end{equation}
+We claim that for $|\theta|\le\pi$,
+\begin{equation}\label{theta}
+ |\theta|\le a^{-1}+10\,\re L(e^{i\theta}).
+\end{equation}
+If $a|\theta|\le1$ there is nothing to prove. If $a|\theta|>1$ and
+$|\theta|\le1$, take the first $j\ge0$ with $2^j|\theta|\ge1$. Then
+$j\le J_0$ because $2^{J_0}|\theta|\ge a|\theta|>1$, and
+$1\le2^j|\theta|<2$. As $1-\cos$ is increasing on $[0,\pi]$, the $j$th
+summand in \eqref{lac} is at least
+$2^{-j}(1-\cos1)\ge(1-\cos1)|\theta|/2$, and $5(1-\cos1)>1$. If
+$1<|\theta|\le\pi$, the summand with $j=0$ is at least $1-\cos1$, and
+$10(1-\cos1)>\pi$. This proves \eqref{theta}.
+
+Let $Q(z)=z^dP(1/z)=\sum_kz^{d-k}f_k$, a polynomial with
+$\|Q(e^{i\theta})\|_p=\|P(e^{-i\theta})\|_p$. By \eqref{circle},
+\eqref{theta} and $|e^{-10aL(z)}|=e^{-10a\re L(z)}$,
+\begin{equation}\label{damped}
+ \big\|Q(z)\,e^{-10aL(z)}\big\|_p\le e\,\|f\|_p\qquad(|z|=1).
+\end{equation}
+The same bound holds in the closed unit disk. Indeed, for each function
+$\phi$ with $\|\phi\|_{p/(p-1)}\le1$ the scalar function
+$z\mapsto\ip\phi{Q(z)}e^{-10aL(z)}$ is entire and bounded by $e\|f\|_p$
+on the circle, hence in the disk by the maximum modulus principle, and
+the supremum over $\phi$ recovers the norm. Also, for $|z|\le1$,
+\begin{equation}\label{lip}
+ |L(z)|\le(J_0+1)\,|1-z| ,
+\end{equation}
+since $|1-z^N|=|1-z|\,|1+z+\cdots+z^{N-1}|\le N|1-z|$ for $N=2^j$.
+Therefore, for $|w|\le1$,
+\begin{equation}\label{disk}
+ \|Q(w)\|_p\le e^{1+10a\re L(w)}\,\|f\|_p
+ \le e^{1+10a(J_0+1)|1-w|}\,\|f\|_p .
+\end{equation}
+
+\paragraph{A small circle around one.}
+Take
+\begin{equation}\label{delta}
+ \delta=\frac1{20a(J_0+1)} .
+\end{equation}
+Let $|z-1|=\delta$. If $|z|\ge1$, put $w=1/z$, so that $|w|\le1$,
+$P(z)=z^dQ(w)$, $|z|^d\le(1+\delta)^d\le e^{d\delta}$ and
+$|1-w|=|z-1|/|z|\le\delta$. By \eqref{disk},
+\begin{equation}\label{outside}
+ \|P(z)\|_p\le e^{d\delta+1+10a(J_0+1)\delta}\,\|f\|_p\le e^2\,\|f\|_p ,
+\end{equation}
+because $10a(J_0+1)\delta=1/2$ and $d\delta\le1/2$. If $|z|<1$, write
+$z=\rho e^{i\theta}$. Then $|\theta|\le\arcsin\delta\le2\delta$, and
+\eqref{inside} gives
+$\|P(z)\|_p\le e^{2a\delta}\|f\|_p\le e^2\|f\|_p$. Cauchy's formula for
+the derivative on the circle $|z-1|=\delta$ now yields
+\begin{equation}\label{evenend}
+ \|Df\|_p=\|P'(1)\|_p\le\frac{e^2}{\delta}\,\|f\|_p
+ =40e^2\,md\,(J_0+1)\,\|f\|_p .
+\end{equation}
+Finally $a\ge4$ gives $J_0+1\le\log_2a+2\le2\log_2a$, so
+\[
+ 40e^2\,md\,(J_0+1)\le\frac{80e^2}{\ln2}\,md\ln(2md).
+\]
+This is the second case of \eqref{bern}.
+
+\sectiontitle{7\quad Powers, heat flow and Hilbert-valued functions}
+\paragraph{Powers and heat flow.}
+By \eqref{level} the operator $D$ maps the space of functions of degree
+at most $d$ into itself. Iterating \eqref{bern} on this space gives the
+first assertion of \eqref{powers}. Summing the exponential series, every
+$g$ of degree at most $d$ satisfies
+\begin{equation}\label{expo}
+ \|e^{tD}g\|_p\le\sum_{k\ge0}\frac{t^k}{k!}\|D^kg\|_p\le e^{Bt}\,\|g\|_p
+ \qquad(t\ge0).
+\end{equation}
+Applying \eqref{expo} to $g=e^{-tD}f$ gives the second assertion of
+\eqref{powers}. In the constant case $d=0$ we have $Df=0$.
+
+\paragraph{Hilbert-valued functions.}
+Let $f$ take values in a Hilbert space $H$ and have degree at most $d$.
+Since $\Omega$ is finite, the values of $f$ span a finite-dimensional
+subspace $H_0$, which also contains the values of $Df$. Let $\gamma$ be a
+standard Gaussian vector in $H_0$, circular complex Gaussian if $H$ is
+complex. For each fixed $\gamma$ the scalar function
+$f_\gamma(x)=\ip\gamma{f(x)}$ has degree at most $d$, and
+$Df_\gamma=\ip\gamma{Df}$. By orthogonal or unitary invariance there is a
+constant $c_p>0$ with $\E_\gamma|\ip\gamma v|^p=c_p\|v\|^p$ for every
+$v\in H_0$. Apply the scalar inequality \eqref{bern} to $f_\gamma$, raise
+it to the power $p$ and average over $\gamma$:
+\[
+ c_p\,\|Df\|_p^p=\E_\gamma\|Df_\gamma\|_p^p
+ \le B^p\,\E_\gamma\|f_\gamma\|_p^p=c_p\,B^p\,\|f\|_p^p .
+\]
+This proves the Hilbert-space case of Theorem~\ref{main}. The arguments
+for \eqref{powers} then apply without change. \hfill$\square$
+
+\sectiontitle{8\quad Gradients}
+\begin{proof}[Proof of Corollary~\ref{gradcor}]
+Write $T_\rho=\rho^D$ for $0<\rho<1$, the operator that multiplies level
+$k$ by $\rho^k$. We first prove, for an arbitrary scalar or Hilbert-valued
+function $f$ and every point $x$,
+\begin{equation}\label{pointwise}
+ |\nabla T_\rho f|(x)^2\le\frac\rho{1-\rho}\,T_\rho\big(\|f\|^2\big)(x).
+\end{equation}
+Fix $x$ and take independent $Y_j$ with law
+$\nu_j=\rho\,\delta_{x_j}+(1-\rho)\mu_j$. As in Section 6,
+$T_\rho g(x)=\E g(Y)$ for every $g$. Put
+$h_j(y)=\E[f(Y)\mid Y_j=y]$ for $y\in\Omega_j$, and
+$c_j=h_j(Y_j)-\E f(Y)$. The $c_j$ have mean zero and depend on distinct
+independent coordinates, so they are orthogonal in $L^2$. Conditioning on
+$Y_j$ shows that the inner product of $c_j$ with $f(Y)$ equals
+$\E\|c_j\|^2$. Expanding $\E\|f(Y)-\sum_jc_j\|^2\ge0$ therefore gives
+\begin{equation}\label{bessel}
+ \sum_{j=1}^n\Var\big(h_j(Y_j)\big)\le\E\|f(Y)\|^2
+ =T_\rho\big(\|f\|^2\big)(x).
+\end{equation}
+Here variance means expected squared distance to the mean. Write
+$\mu_jh_j$ for the mean of $h_j$ under $\mu_j$ and $\Var_{\mu_j}h_j$ for
+its variance under $\mu_j$. The mean of $h_j$ under $\nu_j$ is
+$\rho h_j(x_j)+(1-\rho)\mu_jh_j$, and a direct computation for the mixture
+$\nu_j$ shows that the $j$th summand in \eqref{bessel} equals
+\begin{equation}\label{mixture}
+ (1-\rho)\Var_{\mu_j}h_j+\rho(1-\rho)\,\|h_j(x_j)-\mu_jh_j\|^2 .
+\end{equation}
+The function $h_j$ does not depend on $x_j$. Hence
+$T_\rho f(x)=\rho h_j(x_j)+(1-\rho)\mu_jh_j$ and
+$E_jT_\rho f(x)=\mu_jh_j$, that is,
+\begin{equation}\label{diff}
+ (I-E_j)T_\rho f(x)=\rho\,\big(h_j(x_j)-\mu_jh_j\big).
+\end{equation}
+Dropping the first term of \eqref{mixture} and summing over $j$,
+\eqref{bessel} and \eqref{diff} give \eqref{pointwise}. For uniform signs
+$\Var_{\mu_j}h_j=\|h_j(x_j)-\mu_jh_j\|^2$, so \eqref{mixture} equals
+$(1-\rho^2)\|h_j(x_j)-\mu_jh_j\|^2$ and the coefficient in
+\eqref{pointwise} improves to $\rho^2/(1-\rho^2)$.
+
+Raise \eqref{pointwise} to the power $p/2\ge1$. Jensen's inequality gives
+$(T_\rho(\|f\|^2))^{p/2}\le T_\rho(\|f\|^p)$, and $\E\,T_\rho G(X)=\E G(X)$
+for every $G$. Averaging in $x$,
+\begin{equation}\label{smooth}
+ \big\||\nabla T_\rho f|\big\|_p
+ \le\Big(\frac\rho{1-\rho}\Big)^{1/2}\|f\|_p .
+\end{equation}
+Now let $f$ have degree at most $d$, write $B=B_p(d)$, and apply
+\eqref{smooth} to $e^{tD}f$ with $t=1/(2B)$ and $\rho=e^{-t}$, so that
+$T_\rho e^{tD}f=f$. By \eqref{expo}, which holds for Hilbert-valued
+functions by Section 7, $\|e^{tD}f\|_p\le e^{1/2}\|f\|_p$. Finally
+$\rho/(1-\rho)=1/(e^t-1)\le1/t=2B$, and on uniform signs
+$\rho^2/(1-\rho^2)=1/(e^{2t}-1)\le1/(2t)=B$.
+\end{proof}
+
+\sectiontitle{9\quad What Lean checks}
+The file \texttt{ExpectedCube.lean} states two finite conclusions using
+only mathlib. A point of the cube is a function from a finite index type
+to the two Booleans. The operator \texttt{lap} sends $f$ to
+$x\mapsto\sum_i(f(x)-f(x^{i}))/2$, where $x^{i}$ is $x$ with the $i$th bit
+changed. This is $D$ for uniform bits. The predicate \texttt{low d f}
+says that $f$ is a complex combination of Walsh characters of order at
+most $d$. Moments are unnormalized sums $\sum_x|f(x)|^p$ over the cube.
+Both sides of each statement use the same normalization, so the
+statements are unchanged by passing to the uniform law.
+
+\paragraph{The pairing estimate.}
+\texttt{CubeBernstein.energy} proves, for all natural numbers $r,d$ and
+every complex $f$ of Walsh degree at most $d$,
+\[
+ \Big|\sum_x\overline{|f(x)|^{4r}f(x)}\;Df(x)\Big|
+ \le4(2r+1)d\sum_x|f(x)|^{4r+2}.
+\]
+This is the first line of \eqref{pair} with $m=2r+1$ on the uniform
+Boolean cube.
+
+\paragraph{The norm inequality.}
+\texttt{CubeBernstein.bernstein} proves, under the same hypotheses,
+\[
+ \sum_x|Df(x)|^{4r+2}\le\big(16(2r+1)d\big)^{4r+2}\sum_x|f(x)|^{4r+2}.
+\]
+This is \eqref{bern} with $p=4r+2$ and the same constant $16md$, for
+$m=2r+1$. It differs from Theorem~\ref{main} in three respects. It
+concerns only the uniform Boolean cube, only complex-valued functions,
+and only odd $m$. The Lean statement also allows $d=0$.
+
+\paragraph{How the formal proof differs.}
+Lean replaces Cauchy's formula in \eqref{oddend} by a finite average.
+It solves the resolvent equation at the $N$th roots of unity, for $N$ a
+power of two, with $f$ replaced by $(I-(\varrho D)^N)f$ and
+$\varrho=(2a)^{-1}$, extracts the first coefficient exactly, and lets
+$N$ tend to infinity.
+
+\paragraph{Written proofs only.}
+Everything else has a written proof only: general product spaces, the
+case of even $m$ with the estimates \eqref{even}, \eqref{circle} and
+\eqref{evenend}, Hilbert-valued functions, the powers and heat flow in
+\eqref{powers}, and the gradient bound of Corollary~\ref{gradcor}.
+
+The development consists of nine modules. It was checked with Lean
+4.28.0 against mathlib at the matching release tag, and the proof
+objects were replayed in the kernel. The two declarations named above
+depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{cube-bernstein}.
+
+\paragraph{Numerical checks.}
+The script \texttt{check.py} uses exact integer arithmetic on Gaussian
+integers. It tests \eqref{odd}, in squared form, and \eqref{even} for
+$1\le m\le12$ and all $u,v$ with real and imaginary parts in
+$\{-3,\ldots,3\}$. For three product laws, with weights proportional to
+$(1,1)$ on six coordinates, $(1,3)$ on five and $(2,1,5)$ on four, it
+draws random functions of each degree $d$ and tests, for $1\le m\le7$,
+the bounds \eqref{energy} for $W$, the comparison of the pairing with
+$\ip W{DW}$ in \eqref{pair} for both parities, and the inequality
+\eqref{bern} for odd $m$. It does not test \eqref{bern} for even $m$. It
+also tests the extraction of the first coefficient from a geometric sum
+of length four at the fourth roots of unity. A second script,
+\texttt{phase-check.py}, belongs to a separate note on the growth
+estimate \eqref{circle} at $p=4$. It tests in floating point, on $2^{14}$
+points of the sign cube, the Walsh expansion and moment formulas of one
+explicit example of that note. No statement of this paper depends on it.
+These checks are not part of any proof.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cclz} F. Chen, S. Chewi, J. Lu and M. S. Zhang.
+\emph{Sharp Gaussian divergence and Bernstein--Markov inequalities}.
+\href{https://arxiv.org/abs/2609.32851}{arXiv:2609.32851}, 2026. Theorem 1.2.
+\bibitem{ddfkosw} K. Domelevo, P. Durcik, V. Fragkiadaki, O. Klein,
+D. Oliveira e Silva, L. Slav\'{\i}kov\'a and B. Wr\'obel.
+\emph{Dimension-free estimates for low degree functions on the Hamming cube}.
+\href{https://arxiv.org/abs/2401.07699}{arXiv:2401.07699}, 2024.
+Conjectures 1.1--1.2, Theorem 1.3, Corollaries 1.4--1.5 and Remarks 1--2.
+\bibitem{ei} A. Eskenazis and P. Ivanisvili.
+\emph{Polynomial inequalities on the Hamming cube}.
+Probability Theory and Related Fields 178 (2020), 235--287.
+\href{https://arxiv.org/abs/1902.02406}{arXiv:1902.02406}.
+\S\S1.2.2--1.2.3, bound (28) and Theorems 11, 14 and 15.
+\bibitem{hi} S. Heilman and P. Ivanisvili (curators).
+\emph{Markov--Bernstein inequalities and heat smoothing below $L_2$}.
+\href{https://paatai.github.io/ai-proofs/markov-bernstein-heat-smoothing-below-L2/markov-bernstein-heat-smoothing-below-L2.pdf}{Online note},
+November 2026. Theorems 1--2 and the Hamming cube paragraph.
+\bibitem{iv} P. Ivanisvili.
+\emph{A covariance proof of Gaussian Markov--Bernstein inequalities for $p\ge2$}.
+\href{https://paatai.github.io/sharp-markov-bernstein-gauss.pdf}{Online note},
+September 2026. Theorem 1.
+\bibitem{kosov} E. Kosov.
+\emph{Dimension-free Markov--Bernstein inequalities for product measures}.
+\href{https://arxiv.org/abs/2606.13575}{arXiv:2606.13575}, 2026.
+Theorem 1.2 and Lemma 2.3.
+\bibitem{volberg} A. Volberg.
+\emph{Tail spaces estimates on Hamming cube and Bernstein--Markov inequality}.
+\href{https://arxiv.org/abs/2208.00472}{arXiv:2208.00472}, 2022. Theorem 3.5.
+\end{thebibliography}
+\endgroup
+\end{document}

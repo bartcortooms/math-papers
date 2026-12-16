@@ -1,0 +1,501 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Sharp robustness of Chow parameters},pdfsubject={Halfspaces on the uniform Boolean cube}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ch}{d_{\mathrm{Chow}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\clip}{\operatorname{clip}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\ifdefined\reviewlayout\pagestyle{empty}\fi
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Sharp robustness of Chow parameters\par}
+\vspace{5pt}
+\noindent{\large Compressing the scores of halfspaces on the Boolean cube}\par
+\vspace{8pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
+\medskip
+
+\noindent\textbf{Abstract.}
+How accurately do the mean and the individual bit correlations determine a halfspace?
+For Chow error $\delta$ we show that the dimension-free worst-case distance
+is $\exp(-\Theta(s/\log s))$, where $s=\log(1/\delta)$. The upper bound is
+new and holds against every function with values in $[-1,1]$. The matching
+lower bound was known for bounded competitors. We show that Boolean
+competitors attain the same order in the exponent. The main step replaces a threshold
+score by one of controlled norm, preserving its clipped value except on a
+very small exceptional set. We count lattice points twice, first at
+frequencies with large characteristic function and then among input values
+where the score constraints are tight. The determinants from the two counts
+cancel. We also obtain matching joint dependence on dimension and accuracy,
+up to constants in the exponent, for approximation by integer weights.
+
+\section{Results}
+
+Let $X$ be uniform on $\{-1,1\}^n$ and set $\sgn(t)=1$ for $t\ge0$,
+$-1$ otherwise. A halfspace, or linear threshold function, is
+$f(x)=\sgn(\langle a,x\rangle-t)$ with real coefficients.
+For $g:\{-1,1\}^n\to[-1,1]$, put $D=f-g$ and define
+\[
+  \dist(f,g)=\E|D(X)|,\qquad
+  \ch(f,g)^2=(\E D(X))^2+\|\E[D(X)X]\|_2^2 .
+\]
+For Boolean $g$, distance here is twice the disagreement probability.
+Even for bounded $g$, distance zero follows from equality of Chow parameters.
+Indeed, move the threshold within a gap to avoid all ties and observe that
+$D$ times the strict score is nonnegative, vanishing only where $D=0$.
+Its expectation is determined by the Chow differences.
+
+\begin{theorem}[Finite robustness]\label{thm:finite}
+For every $n$, every halfspace $f$, every such $g$ and every integer $L\ge1000$,
+\[
+  \dist(f,g)\ge 8\cdot 2^{-L}\quad\Longrightarrow\quad
+  \ch(f,g)\ge L^{-150L}.
+\]
+\end{theorem}
+
+\begin{theorem}[Optimal order]\label{thm:order}
+As $\delta\downarrow0$, with $s=\log(1/\delta)$,
+\[
+  \sup_{n,f,g:\,\ch(f,g)\le\delta}\dist(f,g)
+     =\exp\!\left(-\Theta\!\left(\frac{s}{\log s}\right)\right).
+\]
+The same conclusion holds when the supremum is restricted to Boolean $g$.
+Equivalently, writing $\ell=\log(1/\eps)$, the infimum of $\ch(f,g)$
+subject to $\dist(f,g)\ge\eps$ is $\exp(-\Theta(\ell\log\ell))$.
+\end{theorem}
+
+For the first upper bound use $L=\lfloor s/(300\log s)\rfloor$ for
+sufficiently large $s$. Then $L^{-150L}\ge e^{-s/2}>\delta$.
+For the equivalent lower bound on Chow distance take
+$L=\lceil\log_2(8/\eps)\rceil$. Section~\ref{sec:lower} proves sharpness.
+Throughout the paper logarithms without subscripts are natural.
+\newpage
+
+\subsection{Integer weights and reconstruction}
+
+Let $W_\infty(n,\eps)$ be the maximum, over $n$-bit halfspaces, of the least
+maximum absolute variable weight in an integer-weight halfspace with
+disagreement probability at most $\eps$. We permit a real threshold in this
+definition. Define $W_2(n,\eps)$ in the same way using Euclidean norm
+and requiring the threshold to be integral and included in that norm.
+
+\begin{theorem}[Integer approximation]\label{thm:weights}
+For sufficiently large $n$ and sufficiently small $\eps$, put
+$M=\min(n,\log_2(1/\eps))$. There are absolute $c,C>0$ such that
+\[
+ \sqrt n\,2^{cM\log_2 M}\ \le\ W_\infty(n,\eps)
+ \ \le\ W_2(n,\eps)\ \le\ \sqrt n\,2^{CM\log_2 M}.
+\]
+More precisely, for $L\ge1000$ integral and error $8\cdot2^{-L}$,
+$W_2\le\sqrt{n+2}\, L^{125L}$.
+\end{theorem}
+
+The lower bound forces the $\sqrt n$ factor and the accuracy-dependent
+factor in the same example. A constant fraction of the variables can be
+used for a majority test. One more bit switches between this test on a
+particular restriction and a hard threshold on the remaining variables.
+The latter must then be represented with a margin on the scale forced by
+the former. We give the proof in Section~\ref{sec:joint}.
+
+\paragraph{Reconstruction from approximate parameters.}
+Combine Theorem~\ref{thm:finite} with the algorithm of De, Diakonikolas,
+Feldman and Servedio \cite[Theorem 10]{DDFS}. Given the Chow vector of an
+unknown $n$-bit halfspace to Euclidean error at most
+$\tau=L^{-150L}/12$, their algorithm, with probability at least $1-\rho$,
+gives a clipped affine function $g$ within Chow distance $6\tau$ of the target.
+Thresholding $g$ at zero gives disagreement probability at most $\dist(f,g)$,
+hence less than $8\cdot2^{-L}$. The running time in their model is
+$\widetilde O(n^2\tau^{-4})\log(1/\rho)$. Thus for error $\eps$ the dependence
+on $1/\eps$ is $\exp(O(\ell\log\ell))$. This deduction uses their algorithm
+as a black box. The proof of the weight upper bound below is direct.
+
+\subsection{Comparison and scope}
+
+De et al.\ \cite[Theorem 7 and Section 9]{DDFS} obtained sufficient Chow
+accuracy $\exp(-O(\ell^3))$ and asked for the optimal robustness bound.
+Their Section 7.2 already shows, from H{\aa}stad's threshold with large integer
+weights \cite{Hastad}, that the infimum of Chow distance at distance $\eps$ is at most
+$\exp(-\Omega(\ell\log\ell))$ for bounded competitors. So the order of the lower bound in
+Theorem~\ref{thm:order} is theirs. What Section~\ref{sec:lower} adds on that
+side is an explicit certificate, Boolean competitors and a statement for
+every small $\eps$. The new part of Theorem~\ref{thm:order} is the upper bound.
+Diakonikolas and Kane \cite[Section 1.3]{DK} discuss this gap in their
+study of polynomial thresholds. Theorem~\ref{thm:order} answers the
+degree-one question up to absolute factors in the exponent. It makes no
+claim about the optimal leading constant, higher degrees or the variant in
+which both functions must be halfspaces. The reconstruction problem with
+only Chow data also differs from learning with unrestricted access to
+labeled examples.
+In that setting Chandrasekaran, Klivans, Stavropoulos and Vasilyan
+\cite{CKSV} give a learner for halfspaces under the uniform law on the cube
+with agnostic noise of rate $\mathrm{opt}$ that runs in time polynomial in
+$n$ and $1/\eps$ with error $\mathrm{opt}^{\Omega(1)}+\eps$. Their method
+does not match Chow parameters, and they still quote the bound of
+\cite{DDFS} as the best one for Chow matching. Thus the estimate here
+answers the structural question of \cite[Section 9]{DDFS} and improves the
+running time of reconstruction from Chow data as stated above. It gives no
+lower bound on that running time, and it is not the route to the fastest
+known robust learner.
+
+Earlier approaches approximate a threshold by one with better
+anti-concentration, or restrict disagreements to affine subspaces
+\cite{OS,Goldberg,DDFS}. Here we preserve the values of a clipped score
+with error far smaller than the inverse norm of its new coefficients.
+The useful structure lies in an integer projection of dimension at most $L$.
+A direct bound on its entries raised to the $L$th power could cost
+$\exp(O(L^2))$. The next sections explain why a pair of determinants
+gives $\exp(O(L\log L))$ instead. The upper and lower bounds use only
+elementary finite arguments apart from the stated algorithmic application.
+
+\newpage
+\section{Compressing a threshold score}\label{sec:compression}
+
+Write $\clip_r(t)=\max(-r,\min(r,t))$, $\eta=2^{-L}$ and $K=2^{20L}$.
+Here and through Section~\ref{sec:deductions}, $L\ge1000$ is an integer.
+All vectors carry Euclidean norm. We use $n$ for the current number of signs.
+
+\begin{theorem}[Score compression]\label{thm:compress}
+If $a\in\R^n$ and $\Pr(|\langle a,X\rangle|\le1)\ge\eta$, there exists
+$b\in\R^n$ with $\|b\|_2\le L^{100L}$ and
+\[
+ \Pr\big(\clip_1(\langle b,X\rangle)\ne
+              \clip_1(\langle a,X\rangle)\big)\le L^{-1000L}.
+\]
+More precisely, there is an event of probability at least $1-L^{-1000L}$ on
+which the two clipped values agree and
+$\langle b,X\rangle=\langle a,X\rangle$ whenever
+$|\langle a,X\rangle|\le1$, including equality at the endpoints.
+\end{theorem}
+
+The input condition concerns the mass of one slab. No upper bound on the
+size of the original coefficients is assumed. The dimension may far exceed
+the inverse of the exceptional probability.
+
+\begin{lemma}[A clipped second moment]\label{lem:anti}
+Put $S=\langle a,X\rangle$ and $p=\Pr(|S|\le1)$. Then
+$p^2\sum_i\min(a_i^2,1)\le16$.
+\end{lemma}
+\begin{proof}
+Set $c_i=\clip_1(a_i)$ and $\varphi=\clip_2$. Flipping bit $i$ gives
+\[
+  2\E[c_i X_i\varphi(S)]=
+      \E[c_i X_i(\varphi(S)-\varphi(S-2a_iX_i))]\ \ge\ p\,c_i^2.
+\]
+The integrand is nonnegative by monotonicity. On $|S|\le1$ the clipped
+change has size at least $\min(2|a_i|,1)$, since $S$ is at least one unit
+from either clipping boundary. Sum over $i$ and use
+$\E\langle c,X\rangle^2=\|c\|_2^2$ and $|\varphi|\le2$ to obtain
+$p\|c\|_2^2\le4\|c\|_2$.
+\end{proof}
+
+\begin{lemma}[Reduction to an integer projection]\label{lem:projection}
+Under the hypothesis of Theorem~\ref{thm:compress} there is a decomposition
+\[
+   a=Bv+r,\qquad B\in\{-1,0,1\}^{n\times d},\quad d\le L ,
+\]
+where $B$ contains all $d$ standard basis rows, $\|r\|_2^2\le K$ and
+each column of $B$ has squared norm at most $K$.
+\end{lemma}
+\begin{proof}
+Choose an inclusion-maximal family of indices such that every nonzero
+combination of their coefficients with multipliers in $\{-1,0,1\}$ has
+absolute value greater than one. Write $v$ for the selected coefficients.
+The $2^d$ sums with multipliers in $\{-1,1\}$ are separated by more than
+two. Conditional on the remaining signs at most one such sum can place the
+score in $[-1,1]$. Thus $2^{-d}\ge\eta$.
+
+Use identity rows for the selected indices. For each remaining $|a_i|>1$,
+maximality gives a ternary combination of $v$ within one of $a_i$. For
+$|a_i|\le1$ use the zero row. Each contribution to the squared norm of
+$r$ or of any column of $B$ is at most $\min(a_i^2,1)$. Lemma~\ref{lem:anti}
+bounds the sum by $16/\eta^2\le K$.
+\end{proof}
+
+Set $Y=B^\top X$. Then $S=\langle r,X\rangle+\langle v,Y\rangle$.
+Our task is to change $v$ while controlling $\|Bv\|_2$ in the new
+representation. The integer structure of $Y$ will be used twice.
+
+\newpage
+\section{Counting frequencies and input values}\label{sec:count}
+
+\begin{lemma}[A determinant count]\label{lem:count}
+If a finite $A\subseteq\Z^d$ spans $\R^d$, some nonsingular matrix $H$
+with rows from $A$ satisfies $|A|\le3^d|\det H|$.
+\end{lemma}
+\begin{proof}
+Choose $H$ of maximal absolute determinant. In its row basis every element
+of $A$ has coordinates in $[-1,1]$, by replacing one row at a time.
+Two elements equal modulo the row lattice of $3H$ therefore coincide,
+since their coordinates differ by multiples of three of absolute value
+at most two. This lattice has index $|\det(3H)|$ in $\Z^d$.
+For completeness, integer row operations preserve the lattice and the
+absolute determinant. Euclidean elimination in successive columns reduces
+a nonsingular integer matrix to upper triangular form, and reducing the
+coordinates from left to right then gives exactly the product of the
+absolute diagonal entries as the number of residues.
+\end{proof}
+
+\begin{lemma}[Directions of small variance]\label{lem:frame}
+For $B$ as in Lemma~\ref{lem:projection}, there is a nonsingular real
+$d\times d$ matrix $V$ such that, writing $V_j$ for its rows,
+\[
+    \|B V_j^\top\|_2^2\le L^{10},\qquad
+    \Pr(Y=y)\le L^{10L}|\det V|\quad(y\in\Z^d).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $p=2^{10L}$, $G=\{0,\ldots,p-1\}^d$, and
+\[
+ \Phi(w)=\E e^{2\pi i\langle w,Y\rangle/p}
+      =\prod_{i=1}^n\cos(2\pi (Bw)_i/p),\qquad
+ F=\{w\in G:|\Phi(w)|\ge p^{-d}\}.
+\]
+Summing the finite geometric series in each coordinate yields
+\[
+ \Pr(Y=y)\le\Pr(Y\equiv y\bmod p)
+ =p^{-d}\sum_{w\in G}\Phi(w)e^{-2\pi i\langle w,y\rangle/p}
+ \le (|F|+1)/p^d .                                           \tag{1}
+\]
+The first inequality permits collisions modulo $p$.
+
+Partition each coordinate into $10L$ equal half-open intervals in $[0,p)$.
+For $w,w'$ in the same box of $F$, put $h=(w-w')/p$. Since
+$|(Bh)_i|\le d/(10L)\le1/10$, the corresponding phases $u,u'$ satisfy
+$u-u'=2\pi t$ with $|t|\le1/10$. The product-to-sum identity gives
+\[
+ |\cos u\cos u'|\le (1+\cos(2\pi t))/2
+    =1-\sin^2(\pi t)\le e^{-t^2}
+\]
+by concavity of sine on $[0,\pi/2]$. Thus
+$p^{-2d}\le|\Phi(w)\Phi(w')|\le e^{-\|Bh\|_2^2}$ and
+$\|Bh\|_2^2\le2d\log p\le L^{10}$.
+
+Take the set $A$ of differences from one fixed point in a largest occupied
+box, adjoining $0$ and all the standard basis vectors. We have
+$|F|+1\le 2(10L)^d |A|$. The extra vectors divided by $p$ satisfy the
+same squared norm bound since $p^2=K$. Apply Lemma~\ref{lem:count} and
+put $V=H/p$. Equation (1) gives at most $2(30L)^d|\det V|$ per atom,
+which suffices. Empty matrices have determinant one, so this also covers $d=0$.
+\end{proof}
+
+\newpage
+\section{Replacing the large coefficients}\label{sec:replace}
+
+For a finite spanning set $\mathcal S\subset\Z^d$, consider the following
+constraints on $u\in\R^d$. At $y\in\mathcal S$, require
+\[
+  \langle y,u\rangle
+  \begin{cases}
+     =\langle y,v\rangle & \text{if }|\langle y,v\rangle|\le K,\\
+     \ge K & \text{if }\langle y,v\rangle>K,\\
+     \le -K & \text{if }\langle y,v\rangle<-K .
+  \end{cases}                                                \tag{2}
+\]
+They are feasible at $u=v$. There is a feasible $u$ whose tight rows
+$A$ span $\R^d$, counting equality rows as tight. To see this, maximize
+the number of tight rows. If their span is proper, take a nonzero direction
+orthogonal to them. Some other row sees this direction, since $\mathcal S$
+spans. Choose its sign so this row moves toward equality, and move to the
+first new tight constraint. All previously tight constraints remain tight,
+a contradiction. In particular $|\langle y,u\rangle|\le K$ for $y\in A$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:compress}]
+Take $B,v,r,Y,V$ as above. Whenever $\|a'\|_2\le R$ and $R>0$,
+\[
+  \Pr(|\langle a',X\rangle|> R L^4)
+     \le 2\exp(1/2-L^4)\le L^{-2000L}.
+\]
+Indeed $\cosh t\le e^{t^2/2}$ by the power series, so the exponential
+moment of $\pm\langle a',X\rangle/R$ is at most $e^{1/2}$.
+For the last inequality use $\log L\le L$ and $L\ge1000$.
+
+Call $X$ good if
+$|\langle r,X\rangle|\le2^{10L} L^4$ and $|(VY)_j|\le L^9$ for all $j$.
+By Lemmas~\ref{lem:projection} and~\ref{lem:frame}, the failure probability
+is at most $(d+1)L^{-2000L}\le L^{-1000L}\le\eta/2$.
+Let $\mathcal S$ be the set of values of $Y$ at good inputs. It spans,
+since any nonzero linear functional on $Y$ has a nonzero coefficient on
+at least one sign by the identity rows of $B$. Pairing on this sign gives
+probability at most $1/2$ of vanishing.
+
+Take $u,A$ as in (2). On good inputs $|\langle r,X\rangle|+1\le K$.
+Thus whenever the original score has absolute value at most one on a good
+input, $Y$ belongs to $A$. Applying Lemma~\ref{lem:count} to $A$ gives
+a nonsingular matrix $H$ with tight rows and
+\[
+ \eta/2 \ \le\ \Pr(Y\in A)
+  \ \le\ |A|\,L^{10L}|\det V|
+  \ \le\ 3^d L^{10L} |\det H|\,|\det V| .
+\]
+This is the cancellation. A small determinant for $V$ forces many distinct
+tight rows, and hence a large determinant for $H$.
+
+Write $u=V^\top t$. In the system $(HV^\top)t=Hu$, every entry of
+$HV^\top$ has absolute value at most $L^9$, the right side is bounded
+entrywise by $K$, and $|\det(HV^\top)|\ge L^{-15L}$. Cramer's rule gives
+$|t_j|\le L^{15L}d!L^{9d}K\le L^{45L}$ since only one column is replaced.
+Therefore $\|Bu\|_2\le d L^{45L}L^5$ and $b=Bu+r$ satisfies the asserted
+norm bound. At each good input the score is unchanged in the first case
+of (2). In the other two cases both scores have the same sign and absolute
+value at least one, with the original absolute value strictly larger than one.
+\end{proof}
+
+\newpage
+\section{From scores to Chow distance and integer weights}\label{sec:deductions}
+
+\paragraph{A tie-free homogeneous representation.}
+Move the threshold slightly down, preserving every label, so that
+$\langle a,x\rangle-t$ is never zero. This is possible by finiteness,
+including for constant functions. With a fresh independent uniform sign $Z$
+pass to the functions
+\[
+  F(Z,X)=Z f(ZX)=\sgn(\langle a,X\rangle-tZ),\qquad G(Z,X)=Zg(ZX).
+\]
+Since $ZX$ is uniform for each value of $Z$, the distance is unchanged.
+The singleton coefficient of $F-G$ at $Z$ is $\E(f-g)$ and the other
+singleton coefficients equal their original values. It suffices to work
+on this enlarged cube using only the singleton coefficients.
+
+Write $U$ for the resulting vector of signs and rescale the strict
+homogeneous score by dividing by the smallest attained positive absolute
+value whose closed central interval has probability at least $\eta$.
+For the rescaled score $S=\langle a',U\rangle$ this gives
+\[
+ \Pr(|S|\le1)\ge\eta,\qquad \Pr(|S|<1)\le\eta,\qquad F=\sgn(S).
+\]
+The two different endpoint conventions allow an arbitrary atom on the
+boundary. Apply Theorem~\ref{thm:compress}, writing $S'=\langle b,U\rangle$
+and $p\le L^{-1000L}$ for the exceptional probability.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Put $D'=F-G$. Since $|G|\le1$, we have $D'F=|D'|$.
+Off the exceptional set, $D'S'\ge |D'|$ when $|S|\ge1$, and $D'S'\ge0$
+elsewhere. On the exceptional set the deficit is at most $2+2|S'|$.
+Cauchy--Schwarz gives
+\[
+ \|b\|_2 \ch(f,g)\ \ge\ \E[D'S']\
+ \ge\ \E|D'|-2\eta-2p-2\|b\|_2\sqrt p\ \ge\ \eta ,
+\]
+using $\E[(S')^2]=\|b\|_2^2$, $\E|D'|\ge8\eta$ and
+$L^{100L}\sqrt p\le\eta$. Now $\eta L^{-100L}\ge L^{-150L}$.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{thm:weights}]
+For $n$ original bits put $Q=\sqrt{n+2}\,2^L$ and take $w_i=\lfloor Qb_i\rfloor$.
+Then $\|w\|_2\le Q L^{100L}+\sqrt{n+1}\le\sqrt{n+2}\,L^{125L}$.
+The mean squared difference between $S'$ and $\langle w,U\rangle/Q$
+is at most $(n+1)/Q^2\le\eta^2$. Charge an error if its absolute value
+is at least one, if the input is exceptional, or if $|S|<1$. Otherwise
+the rounded score has the correct strict sign. This costs at most $3\eta$.
+Restrict to $Z=1$, multiplying the error by at most two and turning its
+weight into the negative of an integer threshold.
+
+For the exact cap use the signed rows $f(x)(1,x)$ and the feasible system
+requiring their scalar products with a coefficient vector to be at least one.
+They span $\R^{n+1}$. The tight-row argument preceding (2) gives $n+1$
+independent equalities. Multiply their solution by the absolute determinant.
+Cramer's rule and the row-norm determinant bound give integer entries at most
+$(n+1)^{(n+1)/2}$ in absolute value. Taking the better bound, with
+$L=\max(1000,\lceil\log_2(8/\eps)\rceil)$, proves the assertion.
+\end{proof}
+
+\newpage
+\input{lower}
+
+
+\newpage
+\section{Verification and dependencies}
+
+The accompanying Lean 4.28.0 development has separate statements that import
+only mathlib or the other statement file. The coordinates are functions to
+\texttt{Bool}, with \texttt{true} interpreted as $+1$. Every average in
+those statements is a sum divided by the cardinality of the entire cube.
+
+\begin{itemize}
+\item \texttt{ExpectedChow.lean} states Theorem~\ref{thm:finite} in squared
+form. The proof \texttt{Chow.main} includes the mean coordinate, ties and
+all bounded competitors. \texttt{Chow.compression} proves the stronger
+score assertion of Theorem~\ref{thm:compress}.
+\item \texttt{ExpectedConsequences.lean} states a matching finite lower
+bound against bounded real competitors. For each $m=2^k$, $k\ge1$,
+\texttt{Chow.lower} obtains distance at least $4/2^m$ and
+$2^{km}\ch^2\le16m\,2^{2m}$. It uses the multiset construction, choosing
+flip probability $(c_x+c_{-x})/C$ in the averaged function. It suffices
+to construct a linear separator positive on the required inputs. Its
+labels elsewhere are immaterial.
+\item The same statement file includes the finite integer upper bound
+of Theorem~\ref{thm:weights}. Its proof is
+\texttt{Chow.integer\_approximation}.
+\end{itemize}
+
+The asymptotic conversions, extension to Boolean competitors, all-dimension
+exact cap, selector argument for the joint weight lower bound and algorithmic
+application are paper arguments. Only the reconstruction corollary invokes
+a published algorithm. All main Lean declarations depend only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The Lean
+sources are public at \url{https://github.com/bartcortooms/math-papers}, in
+the directory \texttt{robust-chow}.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{AV}
+N. Alon and V. H. V\~u.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{Anti-Hadamard
+matrices, coin weighing, threshold gates and indecomposable hypergraphs}.
+\emph{Journal of Combinatorial Theory, Series A} 79 (1997).
+\bibitem{CKSV}
+G. Chandrasekaran, A. R. Klivans, K. Stavropoulos and A. Vasilyan.
+\href{https://arxiv.org/abs/2511.07244}{A fully polynomial-time algorithm for
+robustly learning halfspaces over the hypercube}. arXiv:2511.07244, 2025.
+\bibitem{DDFS}
+A. De, I. Diakonikolas, V. Feldman and R. A. Servedio.
+\href{https://www.cs.columbia.edu/~rocco/Public/chow-journal3b.pdf}{Nearly
+optimal solutions for the Chow parameters problem and low-weight approximation
+of halfspaces}. \emph{Journal of the ACM} 61 (2014). See Theorems 7 and 10
+and Sections 7.2 and 9.
+\bibitem{DK}
+I. Diakonikolas and D. M. Kane.
+\href{https://arxiv.org/abs/1811.03491}{Degree-$d$ Chow parameters robustly
+determine degree-$d$ PTFs (and algorithmic applications)}. STOC 2019.
+\bibitem{Goldberg}
+P. W. Goldberg.
+\href{https://www.cs.ox.ac.uk/people/paul.goldberg/papers/sidma42676.pdf}{A
+bound on the precision required to estimate a Boolean perceptron from its
+average satisfying assignment}. \emph{SIAM Journal on Discrete Mathematics}
+20 (2006).
+\bibitem{Hastad}
+J. H{\aa}stad.
+\href{https://www.csc.kth.se/~johanh/threshweights.pdf}{On the size of weights
+for threshold gates}. \emph{SIAM Journal on Discrete Mathematics} 7 (1994).
+\bibitem{OS}
+R. O'Donnell and R. A. Servedio.
+\href{https://www.cs.cmu.edu/~odonnell/papers/chow-params.pdf}{The Chow
+parameters problem}. \emph{SIAM Journal on Computing} 40 (2011).
+\bibitem{Servedio}
+R. A. Servedio.
+\href{https://doi.org/10.1007/s00037-007-0228-7}{Every linear threshold
+function has a low-weight approximator}. \emph{Computational Complexity}
+16 (2007).
+\end{thebibliography}
+\end{document}

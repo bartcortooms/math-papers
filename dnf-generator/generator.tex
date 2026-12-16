@@ -1,0 +1,1023 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={A short seed for DNFs and CNFs from small-bias distributions}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\HH}{H_{2w}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Err}{\mathrm{Err}}
+\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}{Corollary}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\ifdefined\reviewlayout\pagestyle{empty}\fi
+\begin{document}
+\noindent{\color{ink}\huge\bfseries A short seed for DNFs and CNFs\\[2pt]from small-bias distributions\par}
+\vspace{7pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
+\par\medskip
+\noindent
+For constant error, a width-$w$ decision list on fair bits is fooled by
+every distribution whose parities on at most $O(w\log^2(2w))$ coordinates
+have bias $\exp(-O(w\log^3(2w)))$, independently of the length of the list.
+The estimate controls the entire distribution of the first satisfied rule.
+Combined with a standard small-bias sampler over a field of characteristic
+two, it gives an explicit generator for $s$-term DNFs and $s$-clause CNFs on
+$n$ variables with error $1/10$ and seed length
+$O(\log n+\log s\,(\log\log s)^3)$. For polynomial size this is
+$O(\log n\,(\log\log n)^3)=o(\log^2n)$. The proof adapts the signed kernel
+of the bounded-independence argument for decision lists \cite{dl}.
+The finite statements are verified in Lean.
+
+\sectiontitle{1\quad Statements}
+We work on $n$ bits $x\in\{0,1\}^n$ and write $[n]$ for the set of
+coordinates. For $S\subseteq[n]$ put
+$\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$, and write $\chi_i=\chi_{\{i\}}$.
+Throughout, $Q$ is the uniform law on $\{0,1\}^n$. For $\eta\ge0$ and an
+integer $r\ge1$, a probability law $P$ on $\{0,1\}^n$ has \emph{bias at
+most $\eta$ through order $r$} if
+\[
+ |\E_P\chi_S|\le\eta\qquad\text{for all }S\text{ with }1\le|S|\le r .
+\]
+
+An ordered decision list consists of conjunctions of literals, followed
+by a default empty conjunction. We write $I(x)$ for the first satisfied
+index and $T(x)$ for the set of variables of that rule. We allow both
+signs, eliminate repeated literals and discard contradictory terms,
+retaining the original index labels. A list has width at most $w$ if each
+term uses at most $w$ distinct variables. The size of a DNF is its number
+of terms and the size of a CNF is its number of clauses. Write
+$H_m=\sum_{i=1}^m1/i$. All logs are base two except $\ln$. Total variation
+is the maximum difference in probability over events, and $I(P)$ denotes
+the distribution of $I(X)$ for $X\sim P$.
+
+\begin{thm}[local small bias fools decision lists]\label{main}
+Let $w\ge1$, let $d\ge400w\HH^2$ be an integer and put $D=2d+2w$.
+Let $0\le\eta\le1$. If $P$ has bias at most $\eta$ through order $2D$,
+then for every decision list of width at most $w$,
+\begin{equation}\label{mainbound}
+ \TV(I(P),I(Q))\ \le\ 2\sqrt2\exp\!\left(-\frac{d}{1024w}\right)
+   +4(2w+1)\,2^{3D}(128w)^D\sqrt\eta .
+\end{equation}
+\end{thm}
+We write $\Err(w,d,t)$ for the right side of \eqref{mainbound} with
+$t=\sqrt\eta$, that is,
+\begin{equation}\label{errdef}
+ \Err(w,d,t)=2\Bigl(\sqrt2\exp\!\left(-\frac{d}{1024w}\right)
+    +(2w+1)\,2^{3D}\,t\cdot2(128w)^D\Bigr),\qquad D=2d+2w .
+\end{equation}
+The bound does not depend on the number of rules or on $n$. Theorem
+\ref{main} is stated with the constants of the version that is verified
+in Lean. Its proof handles approximate orthogonality by shrinking Fourier
+coefficients. A second way to handle it, by transferring second moments
+of particular polynomials, gives different constants.
+
+\begin{thm}[grouped second-moment variant]\label{grouped}
+Let $w\ge1$, let $d\ge400w\HH^2$ be an integer, put $D=2d+2w$ and let
+$\eta\ge0$. If $P$ has bias at most $\eta$ through order $2D$, then for
+every decision list of width at most $w$,
+\begin{equation}\label{groupedbound}
+ \TV(I(P),I(Q))\ \le\ 2\sqrt2\exp\!\left(-\frac{d}{512w}\right)
+    +(2^{14}w)^D\sqrt\eta .
+\end{equation}
+\end{thm}
+Thus for error $0<\eps<1/2$ one can take
+\begin{equation}\label{choice}
+ d=\left\lceil\max\bigl\{400w\HH^2,\ 512w\ln(4\sqrt2/\eps)\bigr\}\right\rceil,
+ \qquad
+ \eta=\frac{\eps^2}{4(2^{14}w)^{2D}} ,
+\end{equation}
+which makes each of the two summands in \eqref{groupedbound} at most
+$\eps/2$. The sufficient order $2D$ is
+$O(w(\log^2(2w)+\log(1/\eps)))$, and the sufficient $\log(1/\eta)$ is at
+most this order times $O(\log(2w))$. Theorem~\ref{main} has the same
+asymptotic parameters.
+
+\begin{cor}[DNFs and CNFs of arbitrary width]\label{dnf}
+Let $w,d,D,\eta$ and $P$ be as in Theorem~\ref{main}. For every DNF $F$
+with $s$ terms of arbitrary widths, and for every CNF $F$ with $s$ clauses
+of arbitrary widths,
+\begin{equation}\label{dnfbound}
+ \bigl|\Pp_P[F=1]-\Pp_Q[F=1]\bigr|\ \le\ \Err(w,d,\sqrt\eta)+s\,(2^{-w}+\eta).
+\end{equation}
+\end{cor}
+
+\begin{cor}[size and error]\label{size}
+Consider a decision list with $s\ge2$ nondefault rules of arbitrary
+widths, and let $0<\eps<1/2$. Put $w=\lceil\log(8s/\eps)\rceil$, choose
+$d$ as in \eqref{choice} with $\eps/2$ in place of $\eps$, and let $\eta$
+be at most the corresponding value in \eqref{choice} and at most
+$\eps/(4s)$. If $P$ has bias at most $\eta$ through order $r=2D$, then
+$\TV(I(P),I(Q))\le\eps$. For fixed $\eps$ and $s\ge1/\eps$ this allows
+\[
+ r=O\bigl(\log(2s)(\log\log(4s))^2\bigr),\qquad
+ \log(1/\eta)=O\bigl(\log(2s)(\log\log(4s))^3\bigr).
+\]
+\end{cor}
+
+The generator uses the powers of one field element, masked by a second.
+For an integer $s\ge1$ define
+\begin{equation}\label{params}
+\begin{aligned}
+ w&=\lfloor\log s\rfloor+6,\qquad
+ d=\left\lceil400w(1+\ln(2w))^2+65536w\right\rceil,\qquad D=2d+2w,\\
+ \Gamma&=(2w+1)\,2^{3D}\cdot2(128w)^D,\qquad
+ N_s=512\,(1+s+2\Gamma).
+\end{aligned}
+\end{equation}
+
+\begin{thm}[generator]\label{gen}
+Let $n,s\ge1$ and let $N_s$ be given by \eqref{params}. Let $\F$ be a
+finite field of characteristic two and let $\psi\colon\F\to\mathbb R$
+satisfy $\psi(x+y)=\psi(x)\psi(y)$ for all $x,y$ and $\psi(a)=-1$ for some
+$a$. Suppose that
+\[
+ |\F|\ \ge\ n\,N_s^2 .
+\]
+Take independent uniform $u,v\in\F$ and set
+\begin{equation}\label{bits}
+ X_i=\one_{\{\psi(vu^i)=1\}},\qquad 0\le i<n .
+\end{equation}
+Then for every DNF $F$ with $s$ terms on the variables $x_0,\ldots,x_{n-1}$,
+\[
+ \bigl|\Pp[F(X)=1]-\Pp_Q[F=1]\bigr|\ \le\ \frac1{10}.
+\]
+The same bound holds for every DNF with at most $s$ terms and every CNF
+with at most $s$ clauses.
+\end{thm}
+Such a $\psi$ takes values in $\{1,-1\}$ and is a nontrivial additive
+character of $\F$. Here $u^0=1$ also for $u=0$. The next statement
+expresses the seed in bits. For $n,s\ge1$, with $w$ as in \eqref{params},
+put
+\begin{equation}\label{halfseed}
+\begin{aligned}
+ m&=\lfloor\log(2w)\rfloor+1,\qquad
+ D'=2\bigl(400w(1+m)^2+65536w\bigr)+2w,\\
+ C&=w+m+3D'+1+(7+m)D',\qquad
+ b_0=\lfloor\log n\rfloor+1+2(11+C).
+\end{aligned}
+\end{equation}
+
+\begin{thm}[binary seed]\label{seed}
+Let $n,s\ge1$ and let $b\ge b_0$ with $b_0$ as in \eqref{halfseed}.
+Let $\F$ be a field of characteristic two and let
+$e\colon\{0,1\}^b\to\F$ be a bijection under which addition is
+coordinatewise exclusive or, that is,
+$e^{-1}(x+y)=e^{-1}(x)\oplus e^{-1}(y)$ for all $x,y\in\F$. Fix a
+coordinate $j$. For $u,v\in\{0,1\}^b$ let the output bit $X_i$,
+$0\le i<n$, be the complement of coordinate $j$ of
+$e^{-1}\bigl(e(v)\,e(u)^i\bigr)$. Then for independent uniform
+$u,v\in\{0,1\}^b$ and every DNF $F$ with $s$ terms,
+\[
+ \bigl|\Pp[F(X)=1]-\Pp_Q[F=1]\bigr|\ \le\ \frac1{10}.
+\]
+\end{thm}
+
+\begin{cor}[seed length]\label{seedlen}
+For all $n,s\ge1$ there is a generator
+$G_{n,s}\colon\{0,1\}^{2b}\to\{0,1\}^n$ with
+\[
+ 2b=O\bigl(\log(2n)+\log(2s)(\log\log(4s))^3\bigr),
+\]
+computable in time polynomial in $n$ and $b$, such that every DNF with at
+most $s$ terms and every CNF with at most $s$ clauses on $n$ variables
+has absolute acceptance error at most $1/10$ under $G_{n,s}$ applied to a
+uniform seed. For each specified polynomial bound on $s$ the seed length
+is $O(\log n\,(\log\log n)^3)=o(\log^2n)$ and the running time is
+polynomial in $n$.
+\end{cor}
+
+Open Problem 5.2 in the survey of Hatami and Hoza \cite{hh} reads:
+``Design an explicit PRG for polynomial-size CNFs and DNFs on $n$
+variables with error $0.1$ and seed length $o(\log^2 n)$.'' Their
+Definition 1.4 calls a generator with $n$ output bits explicit if it can
+be computed in time polynomial in $n$. Corollary~\ref{seedlen} meets this
+problem under that definition. The survey gives the best earlier seed length
+for CNFs and DNFs of size $m$ as $\tilde O(\log(m/\eps)\log m)$, from
+\cite{detl} and \cite{tal}. The field threshold in Theorem~\ref{gen}
+is chosen to simplify verification. The constants are far too large for
+practical use.
+
+Sections 2 and 3 prepare the Fourier estimates and the kernel. Section 4
+proves Theorem~\ref{main} and Section 5 proves Theorem~\ref{grouped}.
+Section 6 records pointwise sandwiching polynomials. Section 7 treats
+size and error, Section 8 the generator. Section 9 compares with earlier
+work and Section 10 describes what Lean checks.
+
+\sectiontitle{2\quad Two estimates from one restriction}
+For $f\colon\{0,1\}^n\to\mathbb R$ write
+$\widehat f(S)=\E_Qf\chi_S$. The characters are orthonormal under $Q$,
+since $\chi_S\chi_{S'}=\chi_{S\triangle S'}$ and a nonempty parity has
+mean zero by averaging over one of its bits. There are as many characters
+as inputs, so $f=\sum_S\widehat f(S)\chi_S$ and
+$\E_Qf^2=\sum_S\widehat f(S)^2$. The \emph{Fourier norm} of $f$ is
+$\sum_S|\widehat f(S)|$.
+
+Fix a decision list of width at most $w$ with index set $\mathcal I$.
+A \emph{labelling} is a family of reals $c=(c_i)_{i\in\mathcal I}$ with
+$|c_i|\le1$. We write $c(x)=c_{I(x)}$, and for $V\subseteq[n]$ we put
+\[
+ g_{c,V}(x)=c(x)\,\one_{\{V\subseteq T(x)\}} .
+\]
+Let $f_i=\one_{\{I=i\}}$ be the winner indicators and
+$E(S)=\sum_{i\in\mathcal I}|\widehat f_i(S)|$. For integers $d\ge1$ and
+$D\ge0$ we need the following estimates, in which
+\[
+ \beta=\sqrt2\exp\!\left(-\frac{d}{512w}\right).
+\]
+\begin{lem}\label{two}
+For every labelling $c$ and every $0\le v\le w$,
+\begin{equation}\label{tail}
+ \sum_{|V|=v}\ \sum_{|S|>d}|\widehat g_{c,V}(S)|^2\ \le\ \beta^2\binom wv .
+\end{equation}
+Moreover
+\begin{equation}\label{ell1}
+ \sum_{|S|\le D}E(S)\le2(128w)^D,\qquad
+ \sum_{V}\ \sum_{|S|\le D}|\widehat g_{c,V}(S)|\ \le\ 2^{w+2}(128w)^D .
+\end{equation}
+\end{lem}
+The restriction and the tree below follow \cite[Section 3]{dl}, specialized
+to fair bits.
+
+\paragraph{The restriction.}
+Set $\rho=1/(128w)$. Leave each bit live independently with probability
+$\rho$, and otherwise fix it to an independent fair bit. A restriction $R$
+thus consists of a live set $\Lambda\subseteq[n]$ and values
+$z\in\{0,1\}^{[n]\setminus\Lambda}$. For a function $f$ on $\{0,1\}^n$ we
+write $f|_R$ for the resulting function of the live bits.
+
+\paragraph{One tree for the whole index.}
+Given $R$, compute the winner by a decision tree on the live bits. Find
+the first term with no false literal among the bits fixed so far. If all
+its bits are fixed, return its index. It is the first satisfied rule,
+since each earlier term has a false literal. Otherwise query all its live
+bits as one batch, even if an early answer refutes the term, fix them to
+the answers and continue. Let $L=L(R)$ be the maximum number of queries
+on a path. We claim
+\begin{equation}\label{moment}
+ \E_R\,2^L\le2 .
+\end{equation}
+Suppose $L\ge t\ge1$. Choose a longest path by a fixed tie-breaking rule
+and take whole batches along it up to the first total $\ell\ge t$ of
+queries. Let $R'$ be the restriction obtained from $R$ by fixing each of
+these $\ell$ live bits to the value satisfying its literal in the term
+that caused the query. For each of the $\ell$ queries record its position
+within its term, an end-of-batch flag and its actual answer on the path.
+There are at most $(4w)^\ell$ records.
+
+The pair of $R'$ and the record determines $R$. To decode, find the first
+term all of whose literals are fixed true in $R'$. This is the term of the
+first batch: its live bits were set to satisfy it, and every earlier term
+has a false literal fixed already in $R$. The record gives the positions
+of the first batch. Set these bits to their recorded answers. Now find
+again the first term whose literals are all fixed true. It is the term of
+the second batch. Indeed, at that step of the tree every earlier term was
+refuted by a bit fixed in $R$ or by an answer of the first batch, and
+these values are now in place, while the remaining changed bits belong to
+later batches and were live at that step. Changes made later cannot undo
+a refutation by a fixed value. Repeat for each batch. Finally restore all
+recorded positions to live bits. This recovers $R$.
+
+For each changed bit, the probability of being live is $\rho$ and the
+probability of being fixed to the prescribed value is $(1-\rho)/2$. The
+ratio of the probability of $R$ to that of $R'$ is therefore
+$(2\rho/(1-\rho))^\ell$. Summing over the possible $R'$ and records,
+\[
+ \Pr[L\ge t]\le\sum_{\ell\ge t}
+       \left(\frac{8w\rho}{1-\rho}\right)^\ell\le\sum_{\ell\ge t}8^{-\ell}
+       =\frac87\,8^{-t},
+\]
+because $8w\rho=1/16$ and $1-\rho\ge1/2$. Since
+$2^L=1+\sum_{t=1}^{L}2^{t-1}$,
+\[
+ \E_R2^L=1+\sum_{t\ge1}2^{t-1}\Pr[L\ge t]
+   \le1+\frac47\sum_{t\ge1}4^{-t}=1+\frac4{21}\le2 .
+\]
+This proves \eqref{moment}.
+
+\paragraph{Coefficients after restriction.}
+Fix the live set $\Lambda$. Splitting each $B\subseteq[n]$ as $B=S\cup J$
+with $S\subseteq\Lambda$ and $J\subseteq[n]\setminus\Lambda$ gives, for
+$S\subseteq\Lambda$,
+\begin{equation}\label{restrict}
+ \widehat{f|_R}(S)=\sum_{J\subseteq[n]\setminus\Lambda}
+       \widehat f(S\cup J)\,\chi_J(z),
+\end{equation}
+where the coefficient on the left is taken with respect to uniform live
+bits. Averaging the square over the fair bits $z$ gives
+$\sum_J\widehat f(S\cup J)^2$ by orthogonality. A set $B$ meets $\Lambda$
+in exactly $S\subseteq B$ with probability
+$\rho^{|S|}(1-\rho)^{|B|-|S|}$. Averaging over $\Lambda$ therefore gives
+\begin{equation}\label{transfer}
+ \E_R\sum_{S\subseteq\Lambda}2^{|S|}\,|\widehat{f|_R}(S)|^2
+  =\sum_B|\widehat f(B)|^2\sum_{S\subseteq B}(2\rho)^{|S|}(1-\rho)^{|B|-|S|}
+  =\sum_B(1+\rho)^{|B|}\,|\widehat f(B)|^2 .
+\end{equation}
+
+\paragraph{Proof of \eqref{tail}.}
+The value $g_{c,V}(x)$ is determined by $I(x)$. After the restriction,
+$I$ is computed by the tree, so each restricted $g_{c,V}$ is a sum over
+leaves of constants times path indicators and has degree at most $L$.
+Hence the left side of \eqref{transfer} for $f=g_{c,V}$ is at most
+$\E_R\,2^L\,\E(g_{c,V}|_R)^2$ by Parseval on the live bits. For every
+input,
+\[
+ \sum_{|V|=v}g_{c,V}(x)^2=c(x)^2\binom{|T(x)|}{v}\le\binom wv .
+\]
+Summing \eqref{transfer} over these $V$ and using \eqref{moment}, the left
+side is at most $2\binom wv$. On the right side every $B$ with $|B|>d$
+has weight at least $(1+\rho)^d\ge\exp(\rho d/2)$, since
+$\ln(1+\rho)\ge\rho/2$. Therefore the left side of \eqref{tail} is at
+most $2\exp(-d/(256w))\binom wv=\beta^2\binom wv$.
+
+\paragraph{Proof of \eqref{ell1}.}
+Average \eqref{restrict} over $z$ without squaring. Only $J=\varnothing$
+survives, so $\widehat f_i(S)$ is the mean of $\widehat{f_i|_R}(S)$
+conditional on $S\subseteq\Lambda$. This event has probability
+$\rho^{|S|}$. Hence
+\begin{equation}\label{first}
+ \sum_S\rho^{|S|}E(S)
+ \le\E_R\sum_i\sum_{S\subseteq\Lambda}|\widehat{f_i|_R}(S)|
+ \le\E_R\,2^L\le2 .
+\end{equation}
+For the middle inequality, each leaf of the tree belongs to a single
+index. Its path indicator is a product of factors $(1\pm\chi_k)/2$ over
+the distinct queried bits $k$, so it has Fourier norm one. The tree has
+at most $2^L$ leaves. Since $\rho^D\le\rho^{|S|}$ for $|S|\le D$,
+\eqref{first} gives $\rho^D\sum_{|S|\le D}E(S)\le2$, which is the first
+part of \eqref{ell1}. For the second part,
+$g_{c,V}=\sum_ic_i\one_{\{V\subseteq T_i\}}f_i$, where $T_i$ is the
+variable set of rule $i$. Each $f_i$ enters at most $2^w$ of the
+$g_{c,V}$, with multipliers of magnitude at most one. Thus
+$|\widehat g_{c,V}(S)|\le E(S)$ for every $V$, and
+\[
+ \sum_V\sum_{|S|\le D}|\widehat g_{c,V}(S)|\le2^w\sum_{|S|\le D}E(S)
+ \le2^{w+1}(128w)^D\le2^{w+2}(128w)^D .
+\]
+This proves Lemma~\ref{two}. \hfill$\square$
+
+\sectiontitle{3\quad The kernel and the grouping of its terms}
+From here on $w\ge1$, $d\ge400w\HH^2$ is an integer and $D=2d+2w$.
+
+\paragraph{A cutoff with bounded differences.}
+As in \cite[Section 2]{dl}, take independent $U_r$ uniform on
+$\{0,\ldots,L_r-1\}$ with
+\[
+ L_r=\left\lceil\frac{d}{r\HH}\right\rceil\quad(1\le r\le2w),
+ \qquad
+ \phi(j)=\Pr\left[d+\sum_{r=1}^{2w}U_r\ge j\right]\quad(j\in\mathbb Z).
+\]
+Then $\phi=1$ through $d$ and $\phi=0$ above $2d$, since
+$\sum_r(L_r-1)\le\sum_rd/(r\HH)=d$. Write
+$\Delta f(j)=f(j-1)-f(j)$. For $0\le h\le2w$,
+\begin{equation}\label{diff}
+ \|\Delta^h\phi\|_\infty\le\alpha_h:=\prod_{r=1}^h\frac{2}{L_r}
+             \le\left(\frac{2\HH}{d}\right)^hh!,
+ \qquad\alpha_h\le2^h .
+\end{equation}
+Indeed, $\phi$ is the step function $\one_{\{j\le d\}}$ convolved with the
+uniform laws. Apply one difference to each of the first $h$ laws. Each
+resulting signed measure has absolute mass $2/L_r$ by telescoping. The
+last two bounds use $L_r\ge d/(r\HH)$ and $L_r\ge1$. Since $\phi$ is
+constant through $d$,
+\begin{equation}\label{vanish}
+ (\Delta^h\phi)(q)=0\qquad\text{for }h\ge1\text{ and }q\le d .
+\end{equation}
+
+\paragraph{A signed kernel.}
+For $x,y\in\{0,1\}^n$ put $W=T(x)\cup T(y)$ and define
+\begin{align*}
+ K(x,y)&=\sum_{S\subseteq[n]}\phi(|S\setminus W|)\chi_S(x)\chi_S(y)\\
+ &=\prod_{i\in W}(1+\chi_i(x)\chi_i(y))
+      \sum_{B\subseteq[n]\setminus W}\phi(|B|)\chi_B(x)\chi_B(y).
+\end{align*}
+The second line sums first over $S\cap W$. If $x_i\ne y_i$ for some
+$i\in W$, the factor at $i$ vanishes. Thus $K(x,y)\ne0$ forces agreement
+throughout $W$. Then each input satisfies the other's winning rule, so
+$I(x)=I(y)$. Fix a set $A$ of indices and put $a(x)=\one_{\{I(x)\in A\}}$.
+Take independent $X\sim P$ and $Y\sim Q$. Consequently
+\begin{equation}\label{equal}
+               \E[a(X)K(X,Y)]=\E[a(Y)K(X,Y)] ,
+\end{equation}
+and also, for every fixed $x$,
+\begin{equation}\label{pointwise}
+               a(x)\,\E[K(x,Y)]=\E[a(Y)K(x,Y)] .
+\end{equation}
+
+\paragraph{Expansion by marks.}
+On either side of \eqref{equal} write the extra factor as $b(X)c(Y)$,
+where $(b,c)$ is $(a,1)$ or $(1,a)$. Both are labellings pulled back
+along $I$. The empty set $S$ contributes $\E b(X)\,\E c(Y)$, which is
+$\E_Pa$ on the left side and $\E_Qa$ on the right side. For nonempty $S$
+write $q=|S|$. Since $|S\cap W|\le2w$ and $\phi$ vanishes above $2d$, the
+terms with $q>D$ vanish. The shift identity
+$(1+\Delta)^k\phi(q)=\phi(q-k)$ gives
+\[
+ \phi(|S\setminus W|)
+  =\sum_{M\subseteq S}(\Delta^{|M|}\phi)(q)\,\one_{\{M\subseteq W\}} .
+\]
+We call $M$ the set of marks. At each mark, membership in the union is
+$\mu+\nu-\mu\nu$, where $\mu,\nu$ indicate membership in $T(x)$ and
+$T(y)$. Expanding the product over the marks gives disjoint sets
+$M_1,M_2,M_3$ partitioning $M$, assigned respectively to $x$, to $y$ and
+to both. Set
+\[
+ i=|M_1|,\quad j=|M_2|,\quad\ell=|M_3|,\quad h=i+j+\ell,\qquad
+ U=M_1\cup M_3,\quad V=M_2\cup M_3 .
+\]
+The resulting term is
+$(-1)^\ell(\Delta^h\phi)(q)\one_{\{U\subseteq T(x)\}}\one_{\{V\subseteq T(y)\}}$.
+It vanishes unless $|U|\le w$ and $|V|\le w$, so we may assume
+$h\le2w$. The pair $(U,V)$ determines the partition, with $M_3=U\cap V$.
+By independence of $X$ and $Y$, the contribution of $S$ and the marks to
+either side of \eqref{equal} is
+\begin{equation}\label{term}
+ (-1)^\ell(\Delta^h\phi)(q)\ \E_P[g_{b,U}\chi_S]\ \widehat g_{c,V}(S),
+ \qquad U,V\subseteq S .
+\end{equation}
+For a fixed triple $(i,j,\ell)$, averaging over $Y$ first collects all
+terms with nonempty support as
+\begin{equation}\label{poly}
+ \E_P\sum_{|U|=i+\ell}g_{b,U}\,p_U,\qquad
+ p_U=\sum_{\substack{1\le|S|\le D\\ U\subseteq S}}\kappa_{U,S}\chi_S,
+\end{equation}
+\begin{equation}\label{kappa}
+ \kappa_{U,S}=(-1)^\ell(\Delta^h\phi)(|S|)
+  \sum_{\substack{V\subseteq S,\ |V|=j+\ell\\ |U\cap V|=\ell}}
+     \widehat g_{c,V}(S) .
+\end{equation}
+Put $\kappa_{U,S}=0$ if $U\not\subseteq S$. The coefficients depend on the
+triple and on $c$, which we suppress. They come from the uniform side
+only. In \cite{dl} the triple $h=0$ contributes nothing above the empty
+set. Under local bias it must be retained.
+
+\paragraph{The second moment of the coefficients.}
+Fix a triple with $h\ge1$. By \eqref{vanish} the coefficients
+\eqref{kappa} vanish for $|S|\le d$. For fixed $U,S$ there are at most
+$\binom{i+\ell}\ell\binom Dj$ choices of $V$. For fixed $V,S$ there are at
+most $\binom{j+\ell}\ell\binom Di$ choices of $U$. Cauchy--Schwarz in
+\eqref{kappa}, followed by \eqref{diff} and \eqref{tail}, gives
+\[
+ \sum_{U,S}\kappa_{U,S}^2\le
+ \alpha_h^2\binom{i+\ell}\ell\binom Dj
+  \binom{j+\ell}\ell\binom Di\,\beta^2\binom w{j+\ell}.
+\]
+Impossible binomial coefficients are zero. Multiply by $\binom w{i+\ell}$
+and bound each falling factorial by the corresponding power:
+$\binom w{i+\ell}\binom{i+\ell}\ell\le w^{i+\ell}/(i!\,\ell!)$,
+$\binom w{j+\ell}\binom{j+\ell}\ell\le w^{j+\ell}/(j!\,\ell!)$ and
+$\binom Di\binom Dj\le D^{i+j}/(i!\,j!)$. Taking square roots,
+\begin{equation}\label{triple}
+ \binom w{i+\ell}^{1/2}\Bigl(\sum_{U,S}\kappa_{U,S}^2\Bigr)^{1/2}
+ \le\alpha_h\,\beta\,
+   \frac{(\sqrt{Dw})^{i+j}w^\ell}{i!\,j!\,\ell!}.
+\end{equation}
+Sum over triples with fixed $h$ by the multinomial identity and apply
+\eqref{diff}. The $h!$ from the differences cancels the factorial. Then
+sum over $h\ge1$:
+\begin{equation}\label{geometric}
+ \sum_{h\ge1}\ \sum_{i+j+\ell=h}\alpha_h\,\beta\,
+   \frac{(\sqrt{Dw})^{i+j}w^\ell}{i!\,j!\,\ell!}
+ \le\beta\sum_{h=1}^{2w}
+   \left(\frac{2\HH}{d}\bigl(2\sqrt{Dw}+w\bigr)\right)^h\le\beta .
+\end{equation}
+Here $D\le3d$, and $d\ge400w\HH^2$ bounds the ratio by
+$4\sqrt3/20+2/400<1/2$.
+
+\sectiontitle{4\quad Soft thresholding: proof of Theorem~\ref{main}}
+Write $t=\sqrt\eta\le1$ and
+$\beta_0=\sqrt2\exp(-d/(1024w))$, which is at least $\beta$. We bound
+the absolute contribution of all nonempty supports on each side of
+\eqref{equal} by
+\begin{equation}\label{side}
+ \beta_0+(2w+1)\,2^{3D}\,t\cdot2(128w)^D .
+\end{equation}
+Subtracting the empty terms in \eqref{equal} then gives
+$|\E_Pa-\E_Qa|\le\Err(w,d,t)$ for every set $A$ of indices, which is
+\eqref{mainbound}.
+
+\begin{lem}[soft thresholding]\label{soft}
+Let $t\ge0$ and let $z_s$ be real functions indexed by a finite set, with
+$|\E_Pz_sz_r-\one_{\{s=r\}}|\le t^2$ for all $s,r$. Let $g$ be a real
+function with $\E_Pg^2\le1$. Shrink each correlation $u_s=\E_Pgz_s$ to
+\[
+ v_s=\operatorname{sgn}(u_s)\max(|u_s|-t,0).
+\]
+Then $|u_s-v_s|\le t$ for every $s$ and $\sum_sv_s^2\le\E_Pg^2$.
+\end{lem}
+\begin{proof}
+The first claim is immediate. Let $\mu=\E_Pg^2$, $B=\sum_sv_s^2$,
+$N=\sum_s|v_s|$, $y=tN$ and $f=\sum_sv_sz_s$. The Gram bound gives
+\[
+ \E_Pf^2=\sum_{s,r}v_sv_r\E_Pz_sz_r\le B+t^2N^2=B+y^2 .
+\]
+If $v_s\ne0$ then $u_s=v_s+t\operatorname{sgn}(v_s)$, so
+$v_su_s=v_s^2+t|v_s|$ in all cases and $\E_Pgf=\sum_sv_su_s=B+y$.
+Expanding,
+\begin{align*}
+ 0\le\E_P\bigl((1+y)g-f\bigr)^2
+ &\le(1+y)^2\mu-2(1+y)(B+y)+B+y^2\\
+ &=(1+2y)(\mu-B)+y^2(\mu-1)-2y\ \le\ (1+2y)(\mu-B).
+\end{align*}
+Since $1+2y>0$, this gives $B\le\mu$.
+\end{proof}
+
+\paragraph{Shrinking the coefficients on the side of $P$.}
+Fix one side of \eqref{equal}, with its pair $(b,c)$. For
+$U\subseteq S$ and $1\le|S|\le D$ let $u_{U,S}=\E_P[g_{b,U}\chi_S]$ be
+the raw coefficient in \eqref{term}, and let $v_{U,S}$ be its shrunk
+value under the scalar rule of Lemma~\ref{soft}. Apply the lemma to each
+$g=g_{b,U}$ with the functions $z_S=\chi_S$, $d<|S|\le D$. The Gram
+hypothesis holds by local bias: for distinct $S,S'$ in this range,
+$\E_P\chi_S\chi_{S'}=\E_P\chi_{S\triangle S'}$ and
+$1\le|S\triangle S'|\le2D$, while $\E_P\chi_S^2=1$. Summing the
+conclusion over marks of a fixed size $k$ and using
+$\sum_{|U|=k}g_{b,U}^2\le\binom wk$ pointwise,
+\begin{equation}\label{budget}
+ \sum_{|U|=k}\ \sum_{d<|S|\le D}v_{U,S}^2\le\binom wk .
+\end{equation}
+
+\paragraph{The main part.}
+Replace $u_{U,S}$ by $v_{U,S}$ in every term \eqref{term}. For a triple
+with $h\ge1$ only $d<|S|\le D$ occurs, by \eqref{vanish}, and the
+replaced sum is $\sum_{|U|=i+\ell}\sum_Sv_{U,S}\kappa_{U,S}$.
+Cauchy--Schwarz over $U,S$ with \eqref{budget} bounds it by the left side
+of \eqref{triple}. By \eqref{geometric}, summing over triples costs at
+most $\beta\le\beta_0$. For $h=0$ we have $U=V=\varnothing$ and the
+replaced product is $\phi(|S|)\,v_{\varnothing,S}\,\widehat c(S)$. It
+vanishes for nonempty $S$: if $c=1$ the uniform coefficient
+$\widehat c(S)$ is zero, and if $b=1$ the raw coefficient
+$u_{\varnothing,S}=\E_P\chi_S$ has magnitude at most $t^2\le t$, so it
+shrinks to zero.
+
+\paragraph{The cost of the replacements.}
+Each replacement changes a raw coefficient by at most $t$. By
+Lemma~\ref{two}, every $|\widehat g_{c,V}(S)|\le E(S)$ and
+$\sum_{|S|\le D}E(S)\le2(128w)^D$. At fixed $h$ and $S$ there are at most
+$4^D$ pairs of subsets $U,V\subseteq S$, and
+$|(\Delta^h\phi)(|S|)|\le2^h\le2^D$ by \eqref{diff}. Summing over $S$ and
+$0\le h\le2w$, the replacements cost at most
+\[
+ (2w+1)\cdot4^D\cdot2^D\cdot t\cdot2(128w)^D ,
+\]
+which is the second term of \eqref{side}. This proves
+Theorem~\ref{main}. \hfill$\square$
+
+\smallskip
+The proof gives \eqref{mainbound} with $512$ in place of $1024$. We
+state the weaker constant because it is the one in the Lean statement.
+
+\sectiontitle{5\quad Transferring second moments: proof of Theorem~\ref{grouped}}
+We again bound the nonempty supports on each side of \eqref{equal},
+now using the form \eqref{poly}.
+
+\paragraph{Transferring just these polynomials.}
+By Cauchy--Schwarz over $X$ and $U$, and the pointwise bound
+$\sum_{|U|=i+\ell}g_{b,U}^2\le\binom w{i+\ell}$, the absolute value of
+each triple \eqref{poly} is at most
+\begin{equation}\label{cs}
+ \binom w{i+\ell}^{1/2}
+ \left[\Bigl(\sum_{U,S}\kappa_{U,S}^2\Bigr)^{1/2}
+       +\sqrt\eta\sum_{U,S}|\kappa_{U,S}|\right].
+\end{equation}
+Indeed, expand $\E_P\sum_Up_U^2$. The diagonal is
+$\sum_{U,S}\kappa_{U,S}^2$. Distinct supports $S,S'$ of size at most $D$
+have a nonempty symmetric difference of size at most $2D$, so the
+off-diagonal has magnitude at most
+\[
+ \eta\sum_U\Bigl(\sum_S|\kappa_{U,S}|\Bigr)^2
+ \le\eta\Bigl(\sum_{U,S}|\kappa_{U,S}|\Bigr)^2 .
+\]
+Take square roots and use the triangle inequality. This step uses no
+bound on a sum of squares of Fourier coefficients computed under $P$.
+
+\paragraph{The terms without $\eta$.}
+For $h\ge1$, \eqref{triple} and \eqref{geometric} show that the first
+term of \eqref{cs}, summed over all triples, costs at most $\beta$. For
+$h=0$, if $c=1$ the coefficients
+$\kappa_{\varnothing,S}=\phi(|S|)\widehat c(S)$ are zero for nonempty $S$.
+Otherwise $b=1$ and $g_{b,\varnothing}=1$, so the triple equals
+$\E_Pp_\varnothing$. Bound it directly by
+$\sqrt\eta\sum_S|\kappa_{\varnothing,S}|$, using the bias assumption and
+$|\E_P\chi_S|\le1$, which together give $|\E_P\chi_S|\le\sqrt\eta$. This
+removes the first term of \eqref{cs} also in that case.
+
+\paragraph{The bias term.}
+For any fixed $S$ and $V$ there are at most $2^D$ choices of
+$U\subseteq S$. By \eqref{diff}, $|\Delta^h\phi|\le2^h$. As
+$h\le2w\le D$, \eqref{ell1} gives
+\begin{equation}\label{kappa1}
+ \sum_{U,S}|\kappa_{U,S}|
+ \le2^{h+D}\sum_V\sum_{|S|\le D}|\widehat g_{c,V}(S)|
+ \le2^{2D+w+2}(128w)^D .
+\end{equation}
+There are at most $(2w+1)^3$ triples per side, and
+$\binom w{i+\ell}^{1/2}\le2^w$. The total multiplier of $\sqrt\eta$
+across both sides is therefore at most
+\[
+ 2(2w+1)^3\,2^w\,2^{2D+w+2}(128w)^D
+ \le2^{9D+8w+3}w^D\le(2^{14}w)^D ,
+\]
+since $2w+1\le2^{2w}$ and $D\ge2w+2$. Subtract the empty terms in
+\eqref{equal}, bound the other contributions as above and take the
+supremum over sets $A$. This gives
+$\TV(I(P),I(Q))\le2\beta+(2^{14}w)^D\sqrt\eta$, which is
+\eqref{groupedbound}. \hfill$\square$
+
+\smallskip
+For the parameters after Theorem~\ref{grouped}, the choice \eqref{choice}
+gives $2\beta\le\eps/2$ and $(2^{14}w)^D\sqrt\eta=\eps/2$. Since
+$\HH\le1+\ln(2w)$, the order $2D$ is
+$O(w(\log^2(2w)+\log(1/\eps)))$ and
+$\log(1/\eta)=2D\log(2^{14}w)+2\log(2/\eps)$.
+
+\sectiontitle{6\quad Explicit sandwiching polynomials}
+The same calculation gives pointwise sandwiches of small Fourier norm.
+
+\begin{prop}\label{sandwich}
+Let $A$ be a set of indices and $a=\one_{\{I\in A\}}$. Put
+\[
+ p=\sum_{|S|\le D}\phi(|S|)\,\widehat a(S)\,\chi_S .
+\]
+There is a polynomial $M\ge0$ of degree at most $2D$ such that
+\[
+ p-M\le a\le p+M\quad\text{pointwise},\qquad\E_QM\le2\beta ,
+\]
+and the Fourier norms of $p$ and $M$ are $\exp(O(D\log(2w)))$.
+\end{prop}
+\begin{proof}
+Use \eqref{pointwise}: hold $X=x$ fixed and average only over $Y$. Expand
+both sides by marks as in Section 3, without averaging $\chi_S(x)$. The
+terms with $h=0$ on the two sides are $a(x)$ and $p(x)$ respectively,
+including the empty term. On the left only $S=\varnothing$ survives,
+because the side of $Y$ carries the constant function. Index the
+remaining triples on both sides by $\tau$, distinguishing the sides. With
+$i,j,\ell,h$ and $p_U$ belonging to $\tau$, the pointwise contribution of
+$\tau$ is $\sum_{|U|=i+\ell}g_{b,U}(x)p_U(x)$. Let
+\[
+ G_\tau=\binom w{i+\ell}\sum_{|U|=i+\ell}p_U^2,\qquad
+ e_\tau=\beta\left(\frac{2\HH}{d}\right)^hh!\,
+   \frac{(\sqrt{Dw})^{i+j}w^\ell}{i!\,j!\,\ell!}.
+\]
+The contribution of $\tau$ has magnitude at most $\sqrt{G_\tau}$ by
+Cauchy--Schwarz over $U$. By Parseval,
+$\E_QG_\tau=\binom w{i+\ell}\sum_{U,S}\kappa_{U,S}^2$, so
+\eqref{triple} and \eqref{diff} give $\E_QG_\tau\le e_\tau^2$, and
+\eqref{geometric} on each side gives $\sum_\tau e_\tau\le2\beta$. Since
+$\sqrt{G}\le(G+e^2)/(2e)$ for $e>0$,
+\[
+ |a-p|\le\sum_\tau\sqrt{G_\tau}\le M,\qquad
+ M=\sum_\tau\frac{G_\tau+e_\tau^2}{2e_\tau},\qquad
+ \E_QM\le\sum_\tau e_\tau\le2\beta .
+\]
+Each $p_U$ has degree at most $D$, so $M$ has degree at most $2D$.
+
+The Fourier norm is submultiplicative because products of characters are
+characters. By \eqref{kappa1} for the triple $h=0$ with $c=a$, the norm of
+$p$ is at most $1+2^{2D+w+2}(128w)^D$, allowing one for the constant
+term. By \eqref{kappa1} again, the sum over $U$ of the norms of the $p_U$
+of each triple is at most $2^{2D+w+2}(128w)^D$, and the norm of
+$\sum_Up_U^2$ is at most the square of this sum. For the denominators,
+$e_\tau\ge\beta(2w/d)^{2w}$ since $h\le2w$, $\sqrt{Dw}\ge w$, $\HH\ge1$
+and $2w/d\le1$. Now $2w\ln(d/(2w))\le d$ and
+$1/\beta\le\exp(d/(512w))$, so $1/e_\tau\le e^{2d}$. The binomial
+prefactor in $G_\tau$ is at most $2^w$, the number of triples is at most
+$2(2w+1)^3$ and $e_\tau\le2\beta$. Altogether the norm of $M$ is
+$\exp(O(D\log(2w)))$.
+\end{proof}
+
+\sectiontitle{7\quad The dependence on size and error}
+A conjunction of $k$ literals on distinct variables is a product of $k$
+factors $(1\pm\chi_i)/2$. It has Fourier norm one and constant coefficient
+$2^{-k}$. If $P$ has bias at most $\eta$ through order $k$, the
+conjunction therefore has probability $2^{-k}$ under $Q$ and
+\begin{equation}\label{conj}
+ \text{probability at most }2^{-k}+\eta\text{ under }P .
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{dnf}]
+Let $F$ be a DNF with $s$ terms. Drop contradictory terms. Shorten every
+term of width greater than $w$ to $w$ of its literals, and let $F'$ be
+the resulting DNF of width at most $w$. Since $w\le2D$, by \eqref{conj}
+each shortened term has probability at most $2^{-w}+\eta$ under $P$ and
+$2^{-w}$ under $Q$. Shortening increases acceptance pointwise, and
+$F'=1\ne F$ requires a shortened term to hold. So $\Pp_P[F'=1]-\Pp_P[F=1]$
+lies in $[0,s(2^{-w}+\eta)]$ and $\Pp_Q[F'=1]-\Pp_Q[F=1]$ lies in
+$[0,s2^{-w}]$. The change in the difference of the two acceptance
+probabilities is thus at most $s(2^{-w}+\eta)$ in absolute value. Order
+the terms of $F'$ as a decision list with an empty default. The event
+that the default is missed is $F'=1$, so Theorem~\ref{main} bounds
+$|\Pp_P[F'=1]-\Pp_Q[F'=1]|$ by $\Err(w,d,\sqrt\eta)$. This proves
+\eqref{dnfbound} for DNFs. If $F$ is a CNF with $s$ clauses, complement
+the answer and each literal. This writes $1-F$ as a DNF with $s$ terms in
+the same variables, and the acceptance error is unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{size}]
+Discard all rules wider than $w$, keeping the index labels, and let $I'$
+be the first satisfied index of the surviving list. The two winners differ
+only when a removed rule is satisfied. This requires a fixed $w$-literal
+conjunction for one of at most $s$ rules. By \eqref{conj},
+\[
+ \TV(I(P),I'(P))\le s(2^{-w}+\eta),\qquad\TV(I(Q),I'(Q))\le s2^{-w}.
+\]
+The two changes cost at most $2s2^{-w}+s\eta\le\eps/4+\eps/4$ in total.
+Theorem~\ref{grouped} with the parameters \eqref{choice} at error
+$\eps/2$ gives $\TV(I'(P),I'(Q))\le\eps/2$, because a smaller $\eta$ only
+decreases \eqref{groupedbound}. The triangle inequality gives the claim.
+If $\eps\ge1/s$ then $w=O(\log(2s))$. For fixed $\eps$ the discussion after
+Theorem~\ref{grouped} then gives the stated $r$ and, together with
+$\log(4s/\eps)=O(\log(2s))$, the stated $\log(1/\eta)$.
+\end{proof}
+The deletion argument does not use $\eps\ge1/s$. For $\eps<1/s$ it
+applies with the displayed $w$, which is then $O(\log(1/\eps))$.
+
+\sectiontitle{8\quad The generator}
+\paragraph{Full bias from two field elements.}
+The ingredients of the following sampler are standard, see
+\cite[Sections 2.1--2.2]{hh}.
+\begin{lem}\label{sampler}
+Let $\F$ be a finite field of characteristic two and let
+$\psi\colon\F\to\mathbb R$ satisfy $\psi(x+y)=\psi(x)\psi(y)$ and
+$\psi(a)=-1$ for some $a$. Then $\psi$ takes values in $\{1,-1\}$, and
+for every $n\ge1$ and nonempty $S\subseteq\{0,\ldots,n-1\}$, with
+independent uniform $u,v\in\F$,
+\[
+ \Bigl|\E\prod_{i\in S}\psi(vu^i)\Bigr|\le\frac n{|\F|}.
+\]
+\end{lem}
+\begin{proof}
+From $\psi(a)=\psi(a)\psi(0)$ we get $\psi(0)=1$, and then
+$\psi(x)^2=\psi(x+x)=\psi(0)=1$. Translating by $a$ gives
+$\sum_v\psi(v)=\sum_v\psi(v+a)=-\sum_v\psi(v)$, so $\psi$ has mean zero.
+The product equals $\psi(v\,\pi_S(u))$ with $\pi_S(u)=\sum_{i\in S}u^i$,
+a nonzero polynomial in $u$ of degree less than $n$. For $u$ outside its
+roots, multiplying by $\pi_S(u)$ permutes the field, so the mean over $v$
+is zero. There are at most $n-1$ roots, and for each the product has
+magnitude one.
+\end{proof}
+For the bits \eqref{bits} one has $\chi_i(X)=-\psi(vu^i)$. So the law
+of $X$ has bias at most $n/|\F|$ on every nonempty parity, the sign
+$(-1)^{|S|}$ being fixed. Corollary~\ref{dnf} then gives the following
+direct comparison.
+\begin{prop}\label{direct}
+Let $\F,\psi$ be as in Lemma~\ref{sampler} and let $X$ be given by
+\eqref{bits}. Let $w\ge1$, let $d\ge400w\HH^2$ be an integer and let
+$0\le t\le1$ with $n/|\F|\le t^2$. Then for every DNF $F$ with $s$ terms
+on $n$ variables,
+\[
+ \bigl|\Pp[F(X)=1]-\Pp_Q[F=1]\bigr|\le\Err(w,d,t)+s\,(2^{-w}+t^2).
+\]
+\end{prop}
+
+\begin{proof}[Proof of Theorem~\ref{gen}]
+Use the parameters \eqref{params} and let $t=1/N_s\le1$. The hypothesis
+gives $n/|\F|\le t^2$. Since $\HH\le1+\ln(2w)$ by integration,
+$d\ge400w\HH^2$ and Proposition~\ref{direct} applies. By \eqref{errdef}
+the error is at most
+\[
+ 2\sqrt2\exp\!\left(-\frac d{1024w}\right)+2\Gamma t+s\,(2^{-w}+t^2)
+ \ \le\ \frac1{16}+\frac1{32}+\frac1{512}\ <\ \frac1{10}.
+\]
+Here $d/(1024w)\ge64$. Also $s<2^{w-5}$, so $s2^{-w}<1/32$. Finally
+$2\Gamma t+st^2\le(2\Gamma+s)/N_s<1/512$.
+
+A DNF with fewer than $s$ terms and at least one term is padded to $s$
+terms by repetition, and contradictory terms are dropped first. The empty
+DNF is constant. A CNF is handled by complementing the answer and each
+literal, as in the proof of Corollary~\ref{dnf}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{seed}]
+We first show $nN_s^2\le2^{b_0}$ for the parameters \eqref{params} and
+\eqref{halfseed}. Since $\ln(2w)\le\log(2w)<m$, we have
+$d\le400w(1+m)^2+65536w$ and so $D\le D'$. Since $2w+1\le2^m$ and
+$128w\le2^{7+m}$,
+\[
+ \Gamma\le2^{m+3D'+1+(7+m)D'}\le2^C .
+\]
+Also $s\le2^w\le2^C$, so $N_s\le512\cdot4\cdot2^C=2^{11+C}$. With
+$n\le2^{\lfloor\log n\rfloor+1}$ this gives $nN_s^2\le2^{b_0}\le2^b=|\F|$.
+
+Let $\lambda(x)$ be coordinate $j$ of $e^{-1}(x)$. By the hypothesis on
+$e$ it is additive modulo two, so $\psi=(-1)^\lambda$ satisfies
+$\psi(x+y)=\psi(x)\psi(y)$. Since $e$ is a bijection, some $a$ has
+$\lambda(a)=1$, that is, $\psi(a)=-1$. The complement of coordinate $j$ of
+$e^{-1}(x)$ equals $\one_{\{\psi(x)=1\}}$, and $e(u),e(v)$ are independent
+and uniform on $\F$. The output is therefore the vector \eqref{bits}, and
+Theorem~\ref{gen} applies.
+\end{proof}
+
+\paragraph{Constructing the field.}
+Fields of characteristic two whose degree is a power of two can be built
+uniformly by a quadratic tower. Start from the field of two elements.
+Given a field $\F'$ of $2^k$ elements, represented by $k$ bits with
+coordinatewise exclusive or as addition, the map $\theta\mapsto\theta^2+\theta$
+is linear over the field of two elements and its kernel has two elements.
+Its image is therefore a proper subspace, and Gaussian elimination finds
+a $c$ outside the image. Then $Z^2+Z+c$ has no root in $\F'$ and is
+irreducible. Adjoin a root to double the degree. Arithmetic uses the
+two-component representation, with a constant number of operations over
+the preceding field per addition or multiplication, and addition remains
+coordinatewise exclusive or. The number of doublings is logarithmic in
+the desired degree, so the representation and its arithmetic are computed
+in time polynomial in the degree.
+
+\begin{proof}[Proof of Corollary~\ref{seedlen}]
+Let $b$ be the smallest power of two that is at least $b_0$. The tower
+gives a representation $e$ of the field of $2^b$ elements as required in
+Theorem~\ref{seed}. Use two $b$-bit strings as the encodings of $u$ and
+$v$, fix a coordinate $j$, and output the complement of bit $j$ of
+$vu^i$ at position $i$. The seed uses exactly $2b$ uniform bits.
+Theorem~\ref{seed} gives the error bound for DNFs with $s$ terms, and the
+reductions in the proof of Theorem~\ref{gen} extend it to DNFs with at
+most $s$ terms and CNFs with at most $s$ clauses. The parameters
+\eqref{halfseed} are integers computed from $n$ and $s$. The field
+representation, the seed length and the $n$ output bits can all be
+computed in time polynomial in $n$ and $b$, since the binary length of $s$
+is at most $b$.
+
+For the length, $m=O(\log(2w))$ gives $D'=O(w\log^2(2w))$ and hence
+$C=O(w\log^3(2w))$. Since $w=O(\log(2s))$ and $b<2b_0$,
+\[
+ 2b=O\bigl(\log(2n)+\log(2s)(\log\log(4s))^3\bigr).
+\]
+For each specified polynomial size bound this is
+$O(\log n\,(\log\log n)^3)=o(\log^2n)$ as $n$ grows.
+\end{proof}
+
+\paragraph{One family for all polynomial bounds.}
+A single family that eventually covers every polynomial size bound can use
+$s=n^{\lceil\log\log(4n)\rceil}$. Its seed length is still
+$O(\log n\,(\log\log n)^4)$. An integer implementation can replace that
+exponent by the binary digit count of the binary digit count of $4n$. The
+extra iterated logarithm is unnecessary when the size bound is specified.
+
+\paragraph{Sampling local bias.}
+Theorems \ref{main} and \ref{grouped} need small bias only through order
+$r=2D$. For completeness, here is the standard sampling argument for
+local bias. Let $n,r\ge1$ and $0<\eta<1/2$. Choose a field of
+characteristic two of degree $\alpha$ containing $n$ distinct points
+$z_1,\ldots,z_n$, where $\alpha$ is $\lceil\log(2n)\rceil$ rounded up to a
+power of two. Expand $(1,z_i,\ldots,z_i^{r-1})$ in a binary basis as a
+binary vector $\nu_i$ of length $k=\alpha r$. Every nonempty sum of at
+most $r$ distinct vectors $\nu_i$ is nonzero, by the Vandermonde
+determinant on the first as many rows as there are points in the sum.
+
+Choose another field $\F$ of characteristic two of degree $b$, where $b$
+is $\lceil\log(k/\eta)\rceil$ rounded up to a power of two. Take
+independent uniform $u,v\in\F$ and form $Y_j=\lambda(vu^j)$ for
+$0\le j<k$, with $\lambda$ any nonzero binary linear functional on $\F$.
+Output the $n$ bits $\langle\nu_i,Y\rangle$ over the field of two
+elements. For a tested parity, the relevant sum of the $\nu_i$ gives a
+nonzero polynomial in $u$ of degree less than $k$. Unless it vanishes at
+$u$, the parity is fair over $v$. The exceptional probability is at most
+$(k-1)/2^b\le\eta$. The output therefore has bias at most $\eta$ through
+order $r$, and the seed length is
+\[
+ 2b=O\bigl(\log(2r)+\log\log(4n)+\log(1/\eta)\bigr).
+\]
+With the tower construction the running time is polynomial in $n$, $r$
+and $\log(1/\eta)$, for dyadic parameters. To avoid real rounding one may
+replace $\HH$ by $1+\lceil\log(2w)\rceil$, replace the natural logarithm
+in the choice \eqref{choice} of $d$ by $\lceil\log(8/\eps)\rceil$, and
+round $\eta$ down to a power of two. With Corollary~\ref{size} at error
+$0.1$, for any specified polynomial size bound enlarged to at least $10$,
+this again yields a polynomial-time generator with seed length
+$O(\log n\,(\log\log n)^3)$. The event of a nondefault winner gives a
+DNF, and complementation gives CNFs. In this regime one can even use
+full bias by outputting $Y$ directly with $k=n$ in the second field
+construction. That is the sampler of Theorem~\ref{gen}.
+
+\sectiontitle{9\quad Comparison with earlier work}
+De, Etesami, Trevisan and Tulsiani \cite[Theorems 4.1--4.2]{detl} give
+width and size bounds for DNFs under full bias. Gopalan, Meka and
+Reingold \cite[Section 3]{gmr} already use local bias and obtain a
+width-only DNF generator, with a quadratic dependence on width up to
+logarithms for constant error. Tal \cite[Theorem C.5 and its proof]{tal}
+gives a sufficient log inverse bias of order
+$\log s\log(s/\eps)\log\log s$ for unrestricted DNFs. The fixed-error
+rate in Corollaries \ref{size} and \ref{seedlen} improves these
+particular bounds.
+
+Alekseev et al.\ \cite[Theorem 1]{agg} show constant distinguishing
+advantage for a DNF of width $O(\log^3n)$ against a law with
+inverse-polynomial relative error on local patterns through polynomial
+order. Such an error bound $\delta$ implies parity bias at most $\delta$
+on the tested supports, by summing absolute pattern errors. At $w$ of
+order $\log^3n$ our fixed-error theorem requires much smaller bias,
+$\exp(-\Theta(w\log^3(2w)))$.
+
+Gajulapalli and Saraogi \cite[Theorem 4.10 and Remark 4.13(iii)]{gs} give
+a first-hit sample family for a list filtered using the sampled
+partition. Their remark exhibits a DNF distinguishing its unfiltered
+assignments. Our generator evaluates the original list on the sampled
+bits. The standard ingredients of the sampler also appear in
+\cite[Sections 2.1--2.2]{hh}.
+
+We compare only with the cited statements. No specialist has confirmed
+that the results here are new, and these comparisons make no assertion of
+priority.
+
+\sectiontitle{10\quad What Lean checks}
+Five Lean files state the finite conclusions and collectively import
+only mathlib. Their names are \texttt{ExpectedBias}, \texttt{ExpectedSampler},
+\texttt{ExpectedGenerator}, \texttt{ExpectedTenth} and
+\texttt{ExpectedSeed}, with the extension \texttt{lean}. A term is represented by a set of coordinates and a
+prescribed bit at each coordinate, so no term is contradictory. The
+parameter $t$ of the Lean statements is the square root of the bias
+budget: the hypothesis is $|\E_P\chi_S|\le t^2$ for nonempty $S$ of size
+at most $2D$, with $0\le t\le1$. The Lean parity uses the sign $+1$ for
+the bit value one, which changes $\E_P\chi_S$ by the fixed sign
+$(-1)^{|S|}$. No switching, Fourier or fooling bound is a hypothesis of
+any of the statements below.
+
+\paragraph{First satisfied rule.}
+\texttt{SmallBias.winners} proves Theorem~\ref{main}: for every set $A$
+of indices, the probabilities that the first satisfied index lies in $A$
+differ by at most $\Err(w,d,t)$ as defined in \eqref{errdef}. It suffices
+that the rules cover the cube. An empty last rule ensures this. The
+underlying statement permits any real labelling of the indices in
+$[-1,1]$. The proof uses soft thresholding as in Section 4.
+
+\paragraph{DNFs of arbitrary width.}
+\texttt{SmallBias.dnfs} proves the DNF case of Corollary~\ref{dnf} with
+the bound \eqref{dnfbound}, for $s$ terms of arbitrary widths.
+
+\paragraph{The sampler and the generator.}
+Lemma~\ref{sampler} is \texttt{Sampler.full\_bias}. From the DNF
+statement, \texttt{SmallBias.with\_sampler} derives
+Proposition~\ref{direct}. The declaration \texttt{SmallBias.tenth} proves the displayed bound of
+Theorem~\ref{gen} for every DNF with exactly $s$ terms. Its inputs are a
+field with its cardinality hypothesis and a character presented by the
+addition law and an element with value $-1$. It quantifies over the
+prescriptions of every term and compares the seed average directly with a
+uniform input average. \texttt{SmallBias.binarySeed} proves
+Theorem~\ref{seed}, given $b\ge b_0$ and an additive binary encoding of a
+field of characteristic two. Its average is over two strings of $b$ bits.
+The proof derives the field threshold and constructs the character. The
+Lean statements use the integer logarithm with value zero at zero, and
+also allow $n=0$ and $s=0$.
+
+\paragraph{Paper arguments.}
+The following are not formalized: the construction of the encoded fields
+in polynomial time and the running time of the generator; the padding of
+shorter DNFs and the reduction from CNFs; the asymptotic simplification of
+the seed length in Corollary~\ref{seedlen} and the single family for all
+polynomial bounds; Theorem~\ref{grouped}, the grouped second-moment
+variant, with Corollary~\ref{size}; the sandwiching polynomials of
+Proposition~\ref{sandwich}; and the sampler for local bias in Section 8.
+These are arguments for fair reference bits.
+
+The development consists of 38 modules and was checked with Lean 4.28.0
+against mathlib at the matching release tag. The declarations named above
+depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{dnf-generator}.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{agg} Y. Alekseev et al.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2025.29}{Generalised Linial--Nisan conjecture is false for DNFs}.
+CCC 2025, LIPIcs 339, article 29, Theorem 1.
+\bibitem{dl} B. Cortooms.
+\emph{Bounded independence for decision lists and DNFs}.
+Manuscript, 2026. \url{https://github.com/bartcortooms/math-papers}.
+\bibitem{detl} A. De, O. Etesami, L. Trevisan and M. Tulsiani.
+\href{https://www.ias.edu/sites/default/files/math/De_Etesami_Trevisan_Tulsiani.pdf}{Improved pseudorandom generators for depth 2 circuits}.
+APPROX-RANDOM 2010, Theorems 4.1--4.2.
+\bibitem{gs} K. Gajulapalli and S. Saraogi.
+\href{https://hexagonmath.org/pdf/2612.02266v1}{Polynomial-time deterministic approximate counting and improved Fourier concentration for DNFs}.
+Hexagon 2612.02266v1, 15 December 2026, Theorem 4.10 and Remark 4.13(iii).
+\bibitem{gmr} P. Gopalan, R. Meka and O. Reingold.
+\href{https://eccc.weizmann.ac.il/report/2012/060/revision/2/download/}{DNF sparsification and a faster deterministic counting algorithm}.
+ECCC TR12-060, revision 2, Section 3. See also CCC 2012.
+\bibitem{hh} P. Hatami and W. Hoza.
+\href{https://doi.org/10.1561/0400000109}{Paradigms for unconditional pseudorandom generators}.
+Foundations and Trends in Theoretical Computer Science 16 (2024), no. 1--2,
+1--210. Definition 1.4, Sections 2.1--2.2 and Open Problem 5.2.
+\bibitem{tal} A. Tal.
+\href{https://eccc.weizmann.ac.il/report/2014/174/revision/2/download/}{Tight bounds on the Fourier spectrum of AC$^0$}.
+ECCC TR14-174, revision 2, Theorem C.5. See also CCC 2017.
+\end{thebibliography}
+\endgroup
+\end{document}
