@@ -111,6 +111,29 @@ the linear bound for every $1<p<\infty$ and every $K$-convex target space.
 It remains open for $p>2$ outside the cases here and for general targets.
 For $1<p<2$ the note \cite{hi} gives counterexamples on the cube.
 
+\paragraph{Earlier use of odd powers.}
+The idea of bounding $L^p$ quantities at $p=2m$, $m$ odd, through the
+quadratic energy of the polynomial $f^m$ is not new. For product measures
+on continuous spaces it is used by Kosov \cite{kosov}. On the cube it
+appears in the manuscript \cite{ivh}, dated 10 December 2026, which we
+learned of after the first version of this paper: its Theorem~H proves,
+for $g$ of degree at most $k$ on $\{-1,1\}^n$ and $p=2m$ with $m$ odd,
+\[
+ \sum_{i=1}^n\|D_ig\|_p^p\le\min\{mk,n\}\,\|g\|_p^p,
+ \qquad
+ \|Dg\|_p\le n^{1-1/p}\min\{mk,n\}^{1/p}\|g\|_p ,
+\]
+where $D_i=I-E_i$, from the pointwise inequality
+$|a^m-b^m|\ge2^{1-m}|a-b|^m$ for real $a,b$. The first bound does not
+depend on the dimension; the second, on the operator $D$, does. The same
+manuscript states that the linear inequality $\|Dg\|_p\le C_pk\|g\|_p$
+is open for $p>2$ and notes the obstruction at opposite values for even
+$m$. What is new here is the estimate on $D$ without dependence on $n$.
+It comes from the edge inequality of Lemma~\ref{edge}, which controls the
+pairing of $Df$ with $J(f)$, together with the resolvent argument of
+Section~5, and from the treatment of even $m$ and of general product
+spaces.
+
 \paragraph{The idea.}
 Put $J(u)=|u|^{p-2}u$, so that $\ip{J(f)}{f}=\|f\|_p^p$. The proof turns
 an edge difference of $J(f)$ into the quadratic energy of a polynomial in
@@ -615,6 +638,11 @@ November 2026. Theorems 1--2 and the Hamming cube paragraph.
 \emph{A covariance proof of Gaussian Markov--Bernstein inequalities for $p\ge2$}.
 \href{https://paatai.github.io/sharp-markov-bernstein-gauss.pdf}{Online note},
 September 2026. Theorem 1.
+\bibitem{ivh} P. Ivanisvili (curator).
+\emph{The heat smoothing conjecture on the Hamming cube: equivalent forms,
+top tails, odd powers and narrow spectra}.
+\href{https://github.com/paatai/nazarov-problems/blob/c6395bbc31eeda0ffa0325e56030f984892564c2/paper/heat-smoothing-real/main.tex}{Online manuscript},
+version of 10 December 2026. Theorem H and its proof.
 \bibitem{kosov} E. Kosov.
 \emph{Dimension-free Markov--Bernstein inequalities for product measures}.
 \href{https://arxiv.org/abs/2606.13575}{arXiv:2606.13575}, 2026.
