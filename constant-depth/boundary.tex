@@ -1,0 +1,444 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bounded independence for constant-depth circuits via a single Fourier layer}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\AC}{\mathsf{AC}^0}
+\newcommand{\wt}{\mathcal W}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Bounded independence for constant-depth circuits\\via a single Fourier layer}
+\author{Bart Cortooms\\{\small ORCID 0009-0008-6990-7790}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F$ be an unbounded-fan-in Boolean circuit of fixed depth $d$
+and $m$ gates. We show that matching a product distribution through
+order $O_d(\log^{d-1}(2m)\log(2m/\eps))$ suffices for error $\eps$.
+This reaches the first target in the remark after Corollary 12 of
+Harsha and Srinivasan (RANDOM 2016). It matches the order of the
+parity-block example at inverse-polynomial error. For constant error
+a factor of $\log m$ remains. Our proof gives mean-square approximation
+by the ordinary Fourier truncation under the matching distribution
+itself. The main step is to commute multiplication through Fourier
+projection, gate by gate. At an input literal only one Fourier layer
+remains. Tal's Fourier tail bound pays for every path. A separate
+argument handles arbitrarily many literals and unequal biases together.
+\end{abstract}
+
+\section{Statement and scope}
+Let $Q$ be a product law on $n$ bits, with $\Pr_Q[x_i=1]=p_i$.
+A law $P$ matches $Q$ through order $r$ if the two projections agree
+on every set of at most $r$ bits. Ordinary $r$-wise uniformity is the
+case $p_i=1/2$. Allow unbounded AND and OR gates and free negation.
+Depth counts AND and OR gates along a longest path. Size counts these
+gates, allowing arbitrary sharing and any number of input literals.
+A circuit may use constants. Take $m\ge2$ and $d\ge1$ as upper bounds.
+All logarithms in this paper are natural unless indicated.
+
+Write $\Pi_k$ for orthogonal projection in $L_2(Q)$ onto polynomials
+of degree at most $k$. Substitute deterministic bits first.
+For $0<\eps<1/2$ the following holds.
+\begin{thm}\label{main}
+There is an absolute constant $C$ such that for any $F$ as above
+one can take
+\[
+  k=\left\lceil C^d\log^{d-1}(2m)\log(2m/\eps)\right\rceil .
+\]
+If $P$ matches $Q$ through order $2k+1$, then
+\[
+       \|F-\Pi_k F\|_{L_2(P)}\le\eps,\qquad
+       |\E_P F-\E_Q F|\le\eps .
+\]
+Moreover $F$ has pointwise sandwiching polynomials of degree at most
+$2k+1$ with expected gap at most $2\eps$ under $Q$.
+\end{thm}
+The degree does not depend on $n$. The mean follows from
+$\E_P\Pi_k F=\E_Q\Pi_k F=\E_Q F$. For deterministic coordinates the
+conclusion about sandwiching on the whole cube uses a small additional
+device described at the end of Section~\ref{bias}.
+
+\paragraph{Comparison.}
+Braverman \cite{brav} proved polylogarithmic independence sufficient
+for $\AC$. Tal \cite{tal} proved the Fourier estimate used here and
+gave $O(\log(2m)\log(2m/\eps))$ independence for depth two.
+Harsha and Srinivasan \cite[remark after Corollary 12]{hs} give
+$(\log m)^{3d+O(1)}\log(1/\eps)$, report a personal communication
+giving $2.5d+O(1)$ in the exponent, and ask about $d+O(1)$ and
+$d-1$. Theorem~\ref{main} gives the first of these targets for
+fixed depth, and the second when $\eps\le1/m$. Our main comparison
+is for $d\ge3$. The theorem quantifies over \emph{every} matching law.
+The near-optimal seed length of Lyu \cite{lyu} concerns a particular
+generator. The companion decision-list paper \cite{dl} has a stronger
+constant-error bound at depth two. Its signed kernel suggested the
+cancellation below. We use no theorem of that paper.
+
+\paragraph{Guide.}
+For the uniform case, Sections 2--3 suffice, even when literals are
+free. The only analytic input is Tal's theorem. For general product
+laws with the number of literal occurrences counted in formula size,
+use also the first lemma of Section~\ref{bias}. The rest of that section
+removes the dependence on literal count for general biases.
+
+\section{A finite transfer theorem}
+Assume $0<p_i<1$. Set
+\[
+ \sigma_i=\sqrt{p_i(1-p_i)},\quad \xi_i(x)=(x_i-p_i)/\sigma_i,\quad
+ \xi_S=\prod_{i\in S}\xi_i,\quad \widehat b(S)=\E_Q b\,\xi_S .
+\]
+The characters form an orthonormal basis by independence and counting.
+Thus $\Pi_k b=\sum_{|S|\le k}\widehat b(S)\xi_S$.
+Use $\wt_{=k}(b)$ for $\sum_{|S|=k}\widehat b(S)^2$,
+and similarly for $\wt_{\ge k}$. Let
+\[
+          D(f,b)= f\,\Pi_k b-\Pi_k(fb).
+\]
+In particular $D(F,1)=F-\Pi_k F$. We use the identities
+\begin{equation}\label{rec}
+ D(1-f,b)=-D(f,b),\qquad
+ D(fg,b)= fD(g,b)+D(f,gb).
+\end{equation}
+They hold for all real functions by linearity. On expanding a formula,
+each leaf receives as its second argument a product of the sibling
+functions on one side of its path. All factors multiplying its error
+are bounded by one. Implement OR by negation and AND.
+
+\begin{lem}[One layer]\label{leaf}
+Define $R_i b=\sum_{|S|=k,\,i\notin S}\widehat b(S)\xi_S$.
+Then for the literal $x_i$,
+\begin{equation}\label{boundary}
+                  D(x_i,b)=x_i R_i b-R_i(x_i b).
+\end{equation}
+In particular under any $P$ matching through order $2k$,
+\[
+ \|D(x_i,b)\|_{L_2(P)}
+ \le \sqrt{\wt_{=k}(b)}+\sqrt{\wt_{=k}(x_i b)} .
+\]
+\end{lem}
+\begin{proof}
+The projection kernel is $K_k(x,y)=\sum_{|S|\le k}\xi_S(x)\xi_S(y)$.
+In $(x_i-y_i)K_k(x,y)$ pair each $S$ omitting $i$ and of size below
+$k$ with $S\cup\{i\}$. If $x_i\ne y_i$ the two terms cancel since
+$\xi_i(x)\xi_i(y)=-1$. If they agree the prefactor is zero. Exactly the
+sets in $R_i$ remain. Multiply by $b(y)$ and average $y$ under $Q$.
+Each $R_i$ polynomial has the same second moment under $P$ and $Q$,
+and $|x_i|\le1$.
+\end{proof}
+
+\begin{thm}[Formula transfer]\label{finite}
+Let a formula of depth at most $d\ge1$ have at most $M$ variable
+occurrences. Suppose every depth at most $d$ formula $G$ on these
+variables with at most $M$ occurrences satisfies
+$\wt_{=k}(G)\le\delta^2$, where $\delta\ge0$. For every $P$ matching
+$Q$ through order $2k$,
+\[
+    \|F-\Pi_k F\|_{L_2(P)}\le2M\delta,\qquad
+    |\E_P F-\E_Q F|\le2M\delta .
+\]
+\end{thm}
+\begin{proof}
+Expand \eqref{rec}, associating the children at each gate in a fixed
+order. At a leaf the multiplier $b$ is a conjunction of signed sibling
+subformulas of depth at most $d-1$, taken from pairwise disjoint parts
+of the formula. Thus $b$ and $x_i b$ both have depth at most $d$ and
+at most $M$ variable occurrences. Consecutive conjunctions can be
+flattened. Sum Lemma~\ref{leaf} by the triangle inequality. The mean
+bound follows as in Theorem~\ref{main}.
+\end{proof}
+
+For later use the same proof gives a pointwise nonnegative polynomial
+majorant for $(F-\Pi_k F)^2$ of degree $2k$ and $Q$-mean at most
+$(2M\delta)^2$. At each leaf majorize $D(x_i,b)^2$ by
+$2(R_i b)^2+2(R_i(x_i b))^2$, then multiply the sum of majorants
+by $M$ using Cauchy--Schwarz.
+
+\section{Uniform bits and circuits}
+\paragraph{External input.}
+We use Tal's theorem \cite[Theorem 3.9]{tal}. For a Boolean circuit $G$
+of depth at most $d$ and at most $s\ge2$ gates on fair bits,
+\begin{equation}\label{tal}
+ \wt_{\ge j}(G)\le 2\exp(-j/T),\qquad
+                   T=C_0^d\log^{d-1}(2s),\quad j\ge1 ,
+\end{equation}
+with an absolute $C_0\ge2$. The positive-degree bound also holds for
+$0,1$ outputs by rescaling. Negations can be pushed to the inputs by
+keeping both polarities of each gate. Tal's formulation counts gates
+and measures depth by longest paths. We apply it directly, without
+padding literal wires. In what follows use $s=2m+2$ in $T$, allowing
+both polarities and an extra output gate. If a function
+uses fewer than two gates, it is constant or a signed conjunction
+or disjunction. With $t$ distinct literals its nonconstant spectral
+mass is at most $2^{-t}$ and its degree is at most $t$, which
+suffices for \eqref{tal}.
+
+\paragraph{Cost of sharing.}
+Unroll the circuit into a formula only to enumerate paths.
+For any one path the second argument at a literal can still be
+computed with sharing. It is an AND of outputs of signed proper
+subcircuits of the original circuit and literals, hence of depth at
+most $d$ and within the preceding gate bound. The same holds after
+multiplication by the leaf bit. There are at most $(m+1)^d$ sequences
+of internal gates ending at a direct literal input, since a sequence
+has length at most $d$. Delete duplicate arguments of each gate.
+Complementary arguments simplify an entire gate to a constant.
+Thus a fixed sequence leading to its last gate leaves only a choice
+among that gate's distinct direct literals.
+
+\paragraph{Summing the literals.}
+Write each AND as a product and each OR as one minus a product of
+complements. Within each product put direct literals last.
+For one fixed internal sequence, the multiplier at a direct literal
+with $t$ later literals includes those $t$ as mandatory signed bits.
+Hence both functions in Lemma~\ref{leaf} have squared $Q$-norm at most
+$2^{-t}$. The layer weight is at most
+\[
+      \min(2^{-t},2e^{-k/T})\le 2^{-t/2}\sqrt{2}\,e^{-k/(2T)}.
+\]
+There is one such literal for each $t$. Lemma~\ref{leaf} and the
+geometric series give
+\begin{equation}\label{fair}
+      \|F-\Pi_k F\|_{L_2(P)}
+         \le 16(m+1)^d e^{-k/(4T)} .
+\end{equation}
+This proves the uniform claim, even with order $2k$. For the
+sandwich assertion, combine the leaf majorants with weights
+proportional to $2^{-t/4}$, using the following rule.
+If $|\sum_i a_i|$ is to be bounded, $a_i^2\le H_i$ and
+$\E_Q H_i\le c_i^2$ with $c_i>0$, then
+\begin{equation}\label{major}
+           \left(\sum_i a_i\right)^2
+            \le \left(\sum_i c_i\right)\sum_i H_i/c_i .
+\end{equation}
+The right side has mean at most $(\sum_i c_i)^2$. Taking $c_i=2\cdot2^{1/4}2^{-t/4}e^{-k/(4T)}$ for each leaf,
+$\sqrt{\E_Q H}$ for the combined majorant $H$ satisfies the same
+bound as in \eqref{fair}. The final conversion is given below.
+
+\section{Arbitrary biases with no charge for literals}\label{bias}
+\begin{lem}\label{biased}
+For the same circuits as in \eqref{tal} and any product $Q$ with
+interior biases,
+\[
+              \wt_{\ge j}(G)\le4e^{-j/L},\qquad L=2T,\quad j\ge1 .
+\]
+\end{lem}
+\begin{proof}
+For each $i$ independently take two independent Bernoulli-$p_i$
+values. Choose between them with a fresh fair bit. With the two
+values fixed, $G$ on the fair bits is a restriction with possible
+literal flips. The substituted $\xi_i$ has a constant and a linear
+coefficient, the half-sum and half-difference of two independent
+centered unit-variance samples. Both have mean zero and expected
+square $1/2$. Distinct original supports have zero expected cross
+term on any common resulting support, by a half-sum at a position in
+the symmetric difference. Thus a squared coefficient on $S$ distributes
+in expectation among fair levels according to $\mathrm{Bin}(|S|,1/2)$.
+For $|S|\ge j$ at least half the mass lands at levels $\ge\lceil j/2\rceil$.
+Apply \eqref{tal} at that threshold and average.
+\end{proof}
+
+For the rest of the proof put $a=1/(8L)$ and
+$\|g\|_{[t]}^2=\sum_S e^{t|S|}\widehat g(S)^2$.
+Lemma~\ref{biased} and summation by parts give
+\begin{equation}\label{expnorm}
+ \|G\|_{[4a]}^2
+ \le 1+4\sum_{j\ge1}(e^{j/(2L)}-e^{(j-1)/(2L)})e^{-j/L}\le5 .
+\end{equation}
+This holds for all the sibling conjunctions above.
+
+\paragraph{Grouping literals.}
+Fix an internal sequence as in Section 3. Each direct literal in
+the final product requires a particular bit value. Let $r_i$ be
+the probability of violating this requirement and $Z_i$ the indicator
+of violation. From the last literal backwards take blocks until their
+total $r_i$ reaches one, then start a fresh block. Each block has
+total at most two and only the last formed block can fall short of one.
+For a block with $u$ complete blocks after it, let $B$ be the common
+multiplier from ancestors and all later blocks. It is a Boolean
+sibling conjunction with $\E_Q B^2\le e^{-u}$, because it requires
+all the later literals on distinct bits. Cauchy--Schwarz and
+\eqref{expnorm} give
+\begin{equation}\label{B}
+                 \|B\|_{[2a]}^2\le\sqrt5\,e^{-u/2}.
+\end{equation}
+The multiplier at $i$ is $b_i=B C_i$ where $C_i$ requires the
+later literals of this same block. No independence of $B$ from the
+block is needed.
+
+\paragraph{An operator bound.}
+Multiplication by $C_i$ has squared operator norm at most
+$\exp(2(e^a-1))\le e$ in $\|\cdot\|_{[a]}$.
+Indeed, for a single required value of probability $1-r$, its
+indicator operator in $L_2(Q)$ is projection onto the normalized
+indicator of the value. In the basis $1,\xi$ that unit vector has
+squared coordinates $1-r,r$. Conjugate the rank-one projector by
+$\mathrm{diag}(1,e^{a/2})$. Its squared operator norm is
+\[
+           (1-r+re^a)(1-r+re^{-a})\le e^{r(e^a-1)} .
+\]
+Tensor with the identity on the other coordinates and multiply the
+bounds on the block.
+
+Let $\partial_i g$ have coefficients
+$\widehat{\partial_i g}(S)=\widehat g(S\cup\{i\})$ for $i\notin S$,
+zero otherwise. It is the coefficient of $\xi_i$ when the other bits
+are held fixed. Since $C_i$ omits $i$,
+$\partial_i b_i=C_i\partial_i B$. Put
+\[
+    U_i=R_i b_i,\qquad V_i=R_i(\partial_i b_i),\qquad
+    J=e\, e^{-ak}\|B\|_{[2a]}^2 .
+\]
+The operator bound gives
+\begin{equation}\label{uv}
+   \|U_i\|_{L_2(Q)}^2\le J,\qquad
+   \sum_{i\text{ in block}}\|V_i\|_{L_2(Q)}^2\le J/a .
+\end{equation}
+For the latter use
+$\sum_i\|\partial_i B\|_{[a]}^2
+ =\sum_S |S|e^{a(|S|-1)}\widehat B(S)^2
+ \le a^{-1}\|B\|_{[2a]}^2$.
+This is the step that avoids a cost proportional to the number of bits.
+
+\paragraph{One polynomial for the block.}
+By \eqref{boundary}, $D(x_i,b_i)=(x_i-p_i)U_i-\sigma_i V_i$.
+The coefficient multiplying this defect in the expansion has absolute
+value at most one, and vanishes unless all earlier literals of this
+block are satisfied. Therefore at most one term with $Z_i=1$ can
+have nonzero coefficient. Since $|x_i-p_i|\le Z_i+r_i$ and
+$\sigma_i^2\le r_i$, the square of the entire block contribution is
+pointwise bounded by
+\[
+ H_u=3\left(\sum_i Z_i U_i^2
+              +2\sum_i r_i U_i^2 +2\sum_i V_i^2\right).
+\]
+Here and below the sums within a block are over its literals only.
+For the first sum use the first violation property. For the other
+two use Cauchy--Schwarz and $\sum_i r_i\le2$. This polynomial has
+degree at most $2k+1$. As $U_i$ omits bit $i$, its square is
+independent of $Z_i$ under $Q$. By \eqref{uv},
+\[
+         \E_Q H_u\le 3(6+2/a)J\le 24J/a .
+\]
+In particular its square-root cost is at most
+$40\sqrt L\,e^{-k/(16L)}e^{-u/4}$, by \eqref{B} and $a=1/(8L)$.
+
+\paragraph{Conclusion.}
+Apply \eqref{major} across all blocks and all internal sequences.
+The resulting nonnegative polynomial $H$ has degree at most $2k+1$ and
+\[
+ (F-\Pi_k F)^2\le H,\qquad
+ \sqrt{\E_Q H}\le 200\sqrt L\,(m+1)^d e^{-k/(16L)} .
+\]
+If there are no contributions use zero. Matching gives
+$\E_P H=\E_Q H$. It suffices to take
+$k\ge16L\log(200\sqrt L\,(m+1)^d/\eps)$, which is covered by
+Theorem~\ref{main} upon increasing $C$. Indeed
+$L\le C_1^d\log^{d-1}(2m)$ and the logarithmic factor is at most
+$C_2 d\log(2m/\eps)$ for absolute constants $C_1,C_2$.
+The argument also applies if $k>n$, in which case projection is exact.
+
+Use the sandwiching polynomials
+$\Pi_k F\pm(H+\eps^2)/(2\eps)$, by the elementary square inequality.
+If some coordinates are deterministic, carry out the proof on the
+remaining cube, treating the resulting polynomials as independent of
+the fixed coordinates. Increase the upper polynomial and decrease
+the lower by the sum of the indicators of disagreement with the
+fixed coordinates. This sum has mean zero and is at least one off
+the support, which suffices since the target is Boolean.
+This finishes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{A robustness consequence.}
+The proof gives another criterion for interior biases. Suppose
+a probability law $P$ satisfies, for some $\eta\ge0$,
+\[
+      \E_P g^2\le(1+\eta)\E_Q g^2
+       \qquad\text{for every polynomial $g$ of degree at most $k+1$.}
+\]
+Then the same choice of $k$ gives
+\[
+  \|F-\Pi_k F\|_{L_2(P)}\le\eps\sqrt{1+\eta},\qquad
+  |\E_P F-\E_Q F|\le \eps\sqrt{1+\eta}+\sqrt{\eta}/2 .
+\]
+Indeed $H$ is a sum of squares of degree at most $k+1$ polynomials
+on the cube, since $Z_iU_i^2=(Z_iU_i)^2$. Apply the hypothesis
+to each square. For $h=\Pi_k F-\E_Q F$ apply it also to $g=h+t$
+for all real $t$. Then
+$(\E_P h+t)^2\le(1+\eta)(\E_Q h^2+t^2)$, implying
+$(\E_P h)^2\le\eta\,\E_Q h^2\le\eta/4$ by taking the discriminant
+(or comparing linear terms when $\eta=0$).
+This criterion controls a whole quadratic form. Small additive errors
+in individual marginal probabilities would require a separate argument.
+
+\section{What is tight}
+For fixed $d\ge2$ and $0<c<1$ the order in Theorem~\ref{main} is
+necessary in the range $2^{-m^c}\le\eps\le1/m$ for all large $m$.
+Here is the parity-block argument, included to specify the range.
+
+Parity on $t$ bits, with either output polarity and either prescribed
+top gate, has a depth-$d$ circuit of size at most
+$\exp(O_d(t^{1/(d-1)}))$. For $d=2$ use a truth table. For larger $d$
+split the bits into $\lceil t^{1/(d-1)}\rceil$ nearly equal groups.
+If the top is OR, enumerate the accepting patterns of group parities
+by a DNF, using depth-$(d-1)$ circuits rooted at AND for the group
+tests and merging their roots with the pattern AND. Dualize for an
+AND root. This gives the bound by induction.
+
+Take $\ell=\lceil\log_2(1/\eps)\rceil-1$ and the OR of $\ell$ disjoint
+parities, using OR roots so no depth is added. Choose
+$t=\lfloor c_d\log^{d-1}(m/\ell)\rfloor$ with $c_d>0$ sufficiently
+small to fit within $m$ gates. Under independent fair bits the miss
+probability is $2^{-\ell}>\eps$. Conditioning on odd total parity
+kills every miss and preserves every proper marginal. Thus order at
+least $\ell t$ is necessary, as claimed. At fixed error this gives
+only $\Omega_d(\log^{d-1}m)$.
+
+\section*{Verification and dependencies}
+The readable Lean statement \texttt{ExpectedAC.lean} and proof
+\texttt{Boundary.transfer} verify Theorem~\ref{finite} for interior
+product biases and $k\ge1$, including the two conclusions, with the
+single-layer bound as an explicit hypothesis. The formula syntax
+uses negation and binary groupings of conjunction, counting a chain
+of adjacent conjunctions as one unbounded gate. It permits repetitions
+and charges one per variable occurrence. The proof uses local
+orthogonality from the companion decision-list library. It does not
+assume a fooling result. The application of Tal's theorem, the
+path count for circuits, the estimates for uncharged literals,
+the sandwich construction and the lower bound are paper arguments.
+External review and confirmation of priority remain outstanding.
+
+The formal proof was checked with Lean 4.28.0 against mathlib at the
+matching release tag. \texttt{Boundary.transfer} depends only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{constant-depth}.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begin{thebibliography}{9}
+\bibitem{brav} M.~Braverman.
+\href{https://doi.org/10.1145/1754399.1754401}{Polylogarithmic independence fools AC$^0$ circuits}.
+JACM, 2010.
+\bibitem{hs} P.~Harsha and S.~Srinivasan.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2016.32}{On polynomial approximations to AC$^0$}.
+RANDOM 2016, Corollary 12 and following remark.
+\bibitem{tal} A.~Tal.
+\href{https://eccc.weizmann.ac.il/report/2014/174/revision/2/download/}{Tight bounds on the Fourier spectrum of AC$^0$}.
+ECCC TR14-174, revision 2, Theorem 3.9. See also CCC 2017.
+\bibitem{lyu} X.~Lyu.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2022.34}{Improved pseudorandom generators for AC$^0$ circuits}.
+CCC 2022, Theorem 1.
+\bibitem{dl} B.~Cortooms. \emph{Bounded independence for decision lists and DNFs}.
+Manuscript in preparation, 2026, Sections 2--4.
+\end{thebibliography}
+\end{document}

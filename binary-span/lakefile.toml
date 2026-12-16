@@ -1,0 +1,74 @@
+name = "sharp_span"
+version = "0.1.0"
+defaultTargets = ["QuestionOne", "Pruning", "AllLengths", "FormulaLengths", "JointSpan", "SpanLink"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "QuestionOne"
+roots = ["SharpSpan", "ProductSpread", "Hitting", "Sunflowers", "QuestionOne"]
+
+[[lean_lib]]
+name = "Pruning"
+roots = ["PruningAffine", "PruningDegree", "Pruning"]
+
+[[lean_lib]]
+name = "AllLengths"
+roots = [
+  "CoreTransfer",
+  "GatePruning",
+  "Circuit",
+  "Separation",
+  "ShortEstimates",
+  "ShortCount",
+  "NegativeTest",
+  "UniformMap",
+  "HardSpan",
+  "Intersect",
+  "PinSpan",
+  "Embedding",
+  "AllLengths"
+]
+
+[[lean_lib]]
+name = "FormulaLengths"
+roots = [
+  "Dyadic",
+  "Comparison",
+  "Protocol",
+  "Orthogonal",
+  "Compression",
+  "LeafCount",
+  "Kernel",
+  "FormulaGap",
+  "Balance",
+  "Formula",
+  "FormulaPositive",
+  "FormulaNegative",
+  "FormulaCount",
+  "FormulaPair",
+  "FormulaBudget",
+  "Conditioning",
+  "FormulaHard",
+  "FormulaLengths"
+]
+
+[[lean_lib]]
+name = "JointSpan"
+roots = [
+  "BinaryTower",
+  "BinaryGreedy",
+  "EvaluationCode",
+  "IntersectingCode",
+  "SelectorRestriction",
+  "CircuitPower",
+  "PowerSpan",
+  "JointSpan"
+]
+
+[[lean_lib]]
+name = "SpanLink"
+roots = ["ExpectedSpan", "SpanLink"]

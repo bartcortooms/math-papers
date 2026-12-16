@@ -1,0 +1,51 @@
+For an $n$-bit word, $n\ge4$, put
+\[
+  \ell(n)=2^{1+\lfloor\log\lfloor\log n\rfloor\rfloor},\qquad
+  g=\lceil n/\ell(n)\rceil .
+\]
+Thus $4\le\ell(n)\le n$, $2g\le n<2^{\ell(n)}$ and
+$\ell(n)\le2\log n$. Use the following binary fields. Start with
+$\F_2$ and $c=1$. At each doubling adjoin $v$ with $v^2=v+c$
+and replace $c$ by $cv$. Indeed, $c$ is initially outside the image
+of $z\mapsto z^2+z$, so the quadratic is irreducible. The coefficient
+of $v$ in $(x+yv)^2+(x+yv)$ is $y^2+y$, proving the invariant
+at the next step. Represent $x+yv$ by the bits of $x$ followed by
+those of $y$, least significant bit first.
+
+Zero-pad the input to $g$ symbols over $\F_{2^{\ell(n)}}$. Read
+them as polynomial coefficients in ascending order. Output the
+evaluations at the first $2g$ points in binary order. Each nonzero
+input has at most $g-1$ zero evaluations. Thus any two nonzero
+words have a common nonzero position. The map is binary linear,
+and $2g\ell(n)\le4n$. Apply this step first at $n=m$ and then
+to each resulting symbol. The new symbols have $b=\ell(\ell(m))$
+bits.
+
+Use the same $8b$ binary linear tests on each final symbol. Start
+with all $4^b$ ordered pairs of $b$-bit words. For each test take
+the first row in binary order whose two dot products are both one
+on enough pairs to leave at most three quarters of the old list.
+In counting survivors always discard pairs containing a zero word,
+including in the first test. Such a row exists by averaging. A
+uniform row hits any pair of nonzero words with probability at
+least $1/4$, with equality for distinct words. Since
+$4^b(3/4)^{8b}<1$, no pair survives. Concatenation preserves a
+common nonzero position through both evaluation stages and gives
+a common one in the last stage. Thus $C$ is intersecting, with
+$h\le4\cdot4\cdot8m=128m$. For dyadic $m$ both symbol widths
+divide the respective input lengths, giving $h=32m$.
+
+\paragraph{Access to entries.}
+An entry of $C$ takes $O(\log m)$ workspace and
+$(\log m)^{O(1)}$ bit operations. To compute it, encode a unit
+vector. Its first polynomial is a monomial, so repeated squaring
+suffices at the requested point. The second polynomial has only
+$O(\log m)$ coefficients. For an $\ell$-bit multiplication, compute
+the at most six half-size products in succession, using the identity
+$v^2=v+c$. The space recurrence is $S(\ell)\le S(\ell/2)+O(\ell)$
+and time is polynomial in $\ell$. To choose the inner rows store
+only the previous rows, using $O(b^2)$ bits. Count survivors by
+scanning pairs and recomputing their status. The search costs
+$8^b\,b^{O(1)}$ operations, polynomial in $\log m$ since
+$b=O(\log\log m)$. These resource bounds concern this evaluation
+algorithm. A literal list of all surviving pairs would use more space.

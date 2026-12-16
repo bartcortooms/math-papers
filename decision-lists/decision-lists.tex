@@ -1,0 +1,378 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Bounded independence for decision lists and DNFs}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\HH}{H_{2w}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\ifdefined\reviewlayout\pagestyle{empty}\fi
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Bounded independence for\\[2pt]decision lists and DNFs\par}
+\vspace{7pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
+\par\medskip
+\noindent
+How many coordinates have to look independent before a list of conjunctions
+behaves as it would under fully independent bits? We prove a bound
+within a factor $O(\log^2(2w))$ of linear in the width $w$ at fixed error.
+It controls the entire distribution of the first satisfied rule. The main
+step replaces the single witness in the binary span argument \cite{span}
+by the union of two witnesses, with a gradual cutoff in Fourier degree.
+
+\sectiontitle{1\quad Statements}
+An ordered decision list consists of conjunctions of literals, followed
+by a default empty conjunction. We write $I(x)$ for the first satisfied
+index and $T(x)$ for the set of variables of that rule. Each term uses
+at most $w$ distinct variables. We allow both signs, eliminate repetitions
+and discard contradictory terms, retaining the original index labels.
+
+Let $Q$ be any product law on $n$ bits with biases $p_i$. A law $P$ matches
+$Q$ through order $k$ if their marginals agree on every set of at most
+$k$ coordinates. Write $H_m=\sum_{i=1}^m1/i$. All logs are base two except
+$\ln$. Total variation is the maximum difference in probability over events.
+
+\begin{thm}\label{main}
+Let $w\ge1$ and let $d\ge400w H_{2w}^2$ be an integer.
+If $P$ matches $Q$ through order $4d+4w$, then for every such list,
+\[
+ \TV(I(P),I(Q))\ \le\ 2\sqrt{2}\exp(-d/(1024w)).
+\]
+In particular $O(w(\log^2(2w)+\log(1/\eps)))$-wise independence
+suffices at error $0<\eps<1/2$, independently of the number of rules.
+\end{thm}
+Here $I(P)$ denotes the distribution of $I(X)$ for $X\sim P$.
+Taking the event that the default rule is missed gives the DNF bound.
+Relabelling the indices by arbitrary outputs also preserves the estimate.
+
+\begin{cor}\label{size}
+For fair bits and $s\ge2$ nondefault rules of arbitrary widths, a sufficient
+order of independence for error $\eps$ is
+\[
+ O\!\left(\log(2s)\left[(\log\log(4s))^2+\log(1/\eps)\right]\right).
+\]
+\end{cor}
+For fixed error this improves the $O(\log^2 s)$ sufficient order for DNFs
+in the Bazzi--Razborov--Tal analysis \cite{bazzi,tal}. Section 5 uses Tal's
+bound directly in the small-error range. We require exact local independence.
+Section 6 describes the finite statements verified in Lean.
+
+\newpage
+\sectiontitle{2\quad Keeping both witnesses intact}
+Fix any set of indices $A$ and put $a(x)=\one_{I(x)\in A}$. Take independent
+$X\sim P$ and $Y\sim Q$. Substitute deterministic coordinates first.
+For $0<p_i<1$ define
+\[
+ \xi_i(x)=\frac{x_i-p_i}{\sqrt{p_i(1-p_i)}},\qquad
+ \xi_S(x)=\prod_{i\in S}\xi_i(x),\qquad
+ \widehat f_R(S)=\E_{x\sim R} f(x)\xi_S(x).
+\]
+For $D=2d+2w$, the functions $\xi_S$, $|S|\le D$, are orthonormal
+under either law. Each inner product uses at most $2D$ coordinates.
+Under $Q$ all the characters together form an orthonormal basis.
+
+\paragraph{A cutoff with bounded differences.}
+Take independent $U_i$ uniform on $\{0,\ldots,L_i-1\}$ with
+\[
+ L_i=\left\lceil\frac{d}{i\HH}\right\rceil\quad(1\le i\le2w),
+ \qquad
+ \phi(j)=\Pr\left[d+\sum_{i=1}^{2w} U_i\ge j\right]\quad(j\in\mathbb Z).
+\]
+Then $\phi=1$ through $d$ and $\phi=0$ above $2d$ since
+$\sum_i(L_i-1)\le d$. Write $\Delta f(j)=f(j-1)-f(j)$. For $0\le h\le2w$,
+\begin{equation}\label{diff}
+ \|\Delta^h\phi\|_\infty\le\prod_{i=1}^h\frac{2}{L_i}
+             \le (2\HH/d)^h h!.
+\end{equation}
+Indeed, $\phi$ is a step function convolved with the uniform laws.
+Move one difference onto each of the first $h$ laws. Each resulting
+signed measure has absolute mass $2/L_i$ by telescoping.
+
+\paragraph{A signed kernel.}
+Put $W=T(x)\cup T(y)$ and define
+\begin{align}
+ K(x,y)&=\sum_{S\subseteq[n]}\phi(|S\setminus W|)\xi_S(x)\xi_S(y)\label{kernel}\\
+ &=\prod_{i\in W}(1+\xi_i(x)\xi_i(y))
+      \sum_{B\subseteq[n]\setminus W}\phi(|B|)\xi_B(x)\xi_B(y).\notag
+\end{align}
+If $x_i\ne y_i$ the factor at $i$ vanishes. Agreement throughout $W$
+makes each input satisfy the other's winning rule, so $I(x)=I(y)$.
+Consequently
+\begin{equation}\label{equal}
+               \E [a(X)K(X,Y)]=\E [a(Y)K(X,Y)] .
+\end{equation}
+This equality uses no positivity. The kernel can take negative values.
+In either expectation the empty set contributes the marginal probability
+we seek. Every $0<|S|\le d$ contributes zero, since the cutoff is one and
+the side without $a$ has mean-zero character. Terms above $D$ vanish.
+The remaining indices $d<|S|\le D$ will cost exponentially little, even
+though the witnesses can depend on all the input bits.
+
+\newpage
+\sectiontitle{3\quad A common Fourier tail estimate}
+Let $b$ be either $1$ or $a$, and put $g_{b,H}(x)=b(x)\one_{H\subseteq T(x)}$.
+For any $0\le h\le w$, Bessel's inequality gives
+\begin{equation}\label{bessel}
+ \sum_{|H|=h}\sum_{|S|\le D}|\widehat g_{b,H;P}(S)|^2
+       \le \E_P\left[b^2\binom{|T|}{h}\right]\le\binom wh ,
+\end{equation}
+where the final subscript after the comma or semicolon specifies the law.
+For the product side we claim the stronger estimate
+\begin{equation}\label{tail}
+ \sum_{|H|=h}\sum_{|S|>d}|\widehat g_{b,H;Q}(S)|^2
+     \le \beta^2\binom wh,\qquad
+ \beta=\sqrt{2}\exp(-d/(1024w)).
+\end{equation}
+
+\paragraph{A restriction that allows unequal biases.}
+Set $\rho=1/(128w)$ and $r_i=2\rho\min(p_i,1-p_i)$. Independently at
+each $i$, leave a star with probability $r_i$, fix to one with probability
+$p_i-r_i/2$, and fix to zero otherwise. Filling stars with independent
+fair bits recovers $Q$. The ratio of star mass to either fixed mass
+is at most $2\rho/(1-\rho)$.
+
+\paragraph{One tree for the whole index.}
+Find the first term with no fixed false literal. If it has no stars,
+return its index. Otherwise query all its stars as a batch, even if an
+early answer refutes it. Repeat with the new fixed values. Write $L$
+for the maximum number of queries along a path. We have $\E 2^L\le2$.
+Indeed, when $L\ge t\ge1$, pick a longest path with fixed tie breaking
+and take whole batches up to the first total $\ell\ge t$.
+Change these stars to the values satisfying their respective terms.
+For each query store the position within the term, a batch-end bit and
+the actual path answer. There are at most $(4w)^\ell$ records.
+To decode, locate the first fully satisfied term. All earlier terms
+were already refuted by fixed values. Read the indicated positions,
+restore their path answers and continue. Future changes cannot undo
+a previous fixed refutation. Finally restore all recorded positions to
+stars. Thus the original restriction is recovered. Comparing probabilities,
+\[
+ \Pr[L\ge t]\le\sum_{\ell\ge t}
+       \left(\frac{8w\rho}{1-\rho}\right)^\ell\le\sum_{\ell\ge t}8^{-\ell}.
+\]
+Summing $1+\sum_{t\ge1}2^{t-1}\Pr[L\ge t]$ proves the moment bound.
+
+\paragraph{Transferring the spectrum.}
+After restriction, each $\xi_i$ has a constant coefficient of mean zero
+and a fair linear coefficient with expected square
+$\tau_i=r_i/(4p_i(1-p_i))\ge\rho/2$, taken as zero when fixed.
+The expected square of the constant coefficient is $1-\tau_i$.
+Independent restrictions therefore give, for every $g$,
+\[
+ \E_{\rm res}\sum_R 2^{|R|}|\widehat{g|_{\rm res}}(R)|^2
+   = \sum_S|\widehat g_Q(S)|^2\prod_{i\in S}(1+\tau_i).
+\]
+Cross terms from distinct original supports vanish at a coordinate
+in their symmetric difference, whose constant coefficient has mean zero.
+The restricted coefficients use fair bits. Each restricted $g_{b,H}$ has
+degree at most $L$ by expanding tree paths. Summing the left side over
+$H$ gives at most $\E[2^L]\binom wh$ by Parseval. Since
+$\ln(1+\rho/2)\ge\rho/4$, this proves \eqref{tail}.
+
+\newpage
+\sectiontitle{4\quad The cost of the high degrees}
+Consider either expectation in \eqref{equal}. Write $b(X)c(Y)$ for
+the extra multiplier, so $(b,c)$ is $(a,1)$ or $(1,a)$.
+For $j=|S|$ the shift identity $(1+\Delta)^m\phi(j)=\phi(j-m)$
+gives
+\[
+ \phi(|S\setminus W|)
+  =\sum_{H\subseteq S,\ |H|\le 2w}
+       (\Delta^{|H|}\phi)(j)\one_{H\subseteq W}.
+\]
+On each coordinate of $H$, membership in the union is $u+v-uv$,
+where $u,v$ indicate membership in $T(X),T(Y)$. Expanding gives ordered
+disjoint subsets $I,J,B$ partitioning $H$, according to which of the three
+summands is chosen. Put $i=|I|$, $j'=|J|$, $\ell=|B|$ and $h=i+j'+\ell$.
+Independence of $X,Y$ yields the signed contribution
+\[
+ (-1)^\ell(\Delta^h\phi)(|S|)\,
+   \widehat g_{b,I\cup B;P}(S)\,
+   \widehat g_{c,J\cup B;Q}(S).
+\]
+For $h=0$ it vanishes on the high levels too, since one side carries
+the constant function. For $h\ge1$ we bound the absolute sum.
+
+\paragraph{Counting the repetitions.}
+Fix $i,j',\ell$. Sum over $d<|S|\le D$ and all such disjoint subsets
+of $S$. At fixed $S$ and $I\cup B$ there are $\binom{i+\ell}{\ell}$
+choices of $B$ and at most $\binom D{j'}$ choices of $J$.
+Thus the sum of squares of the first Fourier factor is bounded by
+\[
+ \binom{i+\ell}{\ell}\binom D{j'}\binom w{i+\ell}
+ \quad\text{by \eqref{bessel}.}
+\]
+The corresponding second sum is at most
+$\binom{j'+\ell}{\ell}\binom D i\binom w{j'+\ell}\beta^2$
+by \eqref{tail}. Impossible binomial coefficients are zero.
+By Cauchy--Schwarz and $\binom ur\le u^r/r!$, the sum of absolute
+products of the two Fourier factors is at most
+\[
+ \beta\,\frac{(\sqrt{Dw})^{i+j'}w^\ell}{i!\,j'!\,\ell!}.
+\]
+Sum over triples totalling $h$ and apply \eqref{diff}. The $h!$ from
+the differences cancels the factorial in the multinomial identity.
+The combined error in each expectation is at most
+\[
+ \beta\sum_{h=1}^{2w}
+   \left(\frac{2\HH}{d}(2\sqrt{Dw}+w)\right)^h
+ \le\beta .
+\]
+In fact $D\le3d$ and $d\ge400w\HH^2$ make the ratio less than $1/2$.
+By \eqref{equal}, $|\E_P a-\E_Q a|\le 2\beta$ for every set $A$.
+This proves Theorem~\ref{main}. Taking also $d\ge1024w\ln(3/\eps)$
+suffices for the error statement. \hfill$\square$
+
+\newpage
+\sectiontitle{5\quad The dependence on size and error}
+\begin{proof}[Proof of Corollary~\ref{size}]
+Suppose first that $\eps\ge 1/s$. Remove all terms wider than
+$w=\lceil\log(4s/\eps)\rceil=O(\log(2s))$, keeping the original
+indices of surviving rules. For either law a removed term can fire
+only if a fixed set of $w$ of its literals is satisfied. This costs
+$2^{-w}$ when $k\ge w$. Each list therefore changes its winning index
+with probability at most $\eps/4$. Apply Theorem~\ref{main} with
+error $\eps/2$ to the surviving list.
+
+If $\eps<1/s$, use Tal's DNF estimate \cite[Section 4.2]{tal} with
+error $\eps/(2s)$ on each prefix disjunction of the original list.
+Each such disjunction tests $I\le j$ for its last index $j$.
+The probability of each nondefault winner is a difference of two
+consecutive prefix probabilities. The default has just the last
+prefix error. Taking half the sum of absolute errors gives at most
+$\eps$. The sufficient order is
+$O(\log(2s)\log(2s^2/\eps))=O(\log(2s)\log(1/\eps))$ in this range.
+\end{proof}
+
+\paragraph{A necessary term.}
+Take $\ell$ disjoint blocks of $w$ fair bits and accept if any block
+has odd parity. This is a DNF with $\ell 2^{w-1}$ terms of width $w$.
+Uniform bits conditioned on odd total parity are $(w\ell-1)$-wise
+uniform, since any proper subset has equally many odd and even
+completions. This law always accepts, whereas product bits miss with
+probability $2^{-\ell}$. Taking $\ell=\lceil\log(1/\eps)\rceil-1$
+shows that $\Omega(w\log(1/\eps))$ independence is necessary.
+For fixed error the remaining gap is a factor $O(\log^2(2w))$.
+The harmonic sum in \eqref{diff} is where that loss enters.
+
+\paragraph{Relation to the span papers.}
+The signed expression \eqref{kernel} preserves the two winning terms
+on the same pair. The earlier product-to-limited-independence argument
+preserves a single term under a change of bias. Its spread hypothesis
+allows independence additive in width and log inverse error. The parity
+example precludes that order for general decision lists. The argument
+here uses neither a span matrix nor any circuit lower bound. For related
+uses of the winning index see \cite{lwz,agg}. In particular the local
+couplings of \cite{agg} are probability laws, whereas \eqref{kernel}
+has signed entries and only the tested expectations are controlled.
+
+\paragraph{Short certificates under the reference law.}
+Consider a finite ordered list of certificates of either sign for a Boolean
+event, with at least one valid certificate on each input. A certificate
+prescribes values of named bits that force the specified outcome. Order the
+list by increasing length with fixed tie breaking. Let $J$ be the first
+valid certificate, including its identity. If $Q$ gives probability at most
+$\gamma$ to $|J|>w$, apply Theorem~\ref{main} with error $\eps$ to the list
+cut off at $w$, using a single default for longer certificates.
+The truncated indices can be coupled to agree except on mass $\eps$.
+Extend the coupling conditionally on the indices. The only other possible
+disagreement is on a common default, of mass at most $\gamma$. Thus
+\[
+               \TV(J(P),J(Q))\le\eps+\gamma.
+\]
+The same argument works jointly for finitely many lists. Use all tuples
+of short rules in lexicographic order, taking their conjunctions. The
+widths add. The default then means that at least one list overflowed.
+
+\newpage
+\sectiontitle{6\quad What Lean verifies}
+The file \texttt{ExpectedDL.lean} states the finite conclusions using only
+mathlib. It represents a term by a set of coordinates and a prescribed bit
+at each coordinate. Matching every pattern on the empty set also imposes
+total mass one. The proofs in \texttt{DLLink.lean} give the following checks.
+
+\paragraph{First satisfied rule.}
+\texttt{DLCheck.listResult} proves the displayed estimate of
+Theorem~\ref{main} for every set of indices, with $0\le p_i\le1$.
+It suffices that the rules cover the cube. An empty last rule ensures this.
+The underlying \texttt{DL.first\_rule\_all} permits any real labelling of the
+indices in $[-1,1]$. Applying it to $2\one_A-1$ even halves the stated
+total variation bound.
+
+\paragraph{DNFs of arbitrary width.}
+For fair bits, \texttt{DLCheck.directDNF} bounds the absolute acceptance
+error for $s$ terms by
+\[
+ 2\sqrt{2}\exp(-d/(1024w))+s\,2^{-w}
+\]
+under the numerical hypotheses of Theorem~\ref{main}. Deleting wide
+terms decreases both probabilities, each by an amount in $[0,s2^{-w}]$.
+The difference of the two decreases therefore costs only $s2^{-w}$.
+For $s\ge1$, \texttt{DLCheck.dnfResult} gives error at most $1/8$ using
+order $4d+4w$ with
+\[
+ w=\lfloor\log s\rfloor+6,\qquad
+ d=\left\lceil400w(1+\ln(2w))^2+65536w\right\rceil .
+\]
+These explicit parameters give the fixed-error order in
+Corollary~\ref{size} directly, without invoking Tal's theorem.
+
+\paragraph{How the counting proof differs.}
+Lean groups the marks $U=I\cup B$ and $V=J\cup B$ in Section 4 by
+$h=|U\cup V|$. Weight the first squared coefficient by $z^{|U|-|V|}$
+and the second by the reciprocal, for $z=10\HH$. At fixed $S,U$ with
+$i=|U|\le h$, summing the first weight over $V$ costs at most
+\[
+ (z+1)^i\frac{(D/z)^{h-i}}{(h-i)!}.
+\]
+Indeed, choose $V\cap U$ freely and $h-i$ further marks outside $U$.
+Summing against $\binom wi$ bounds the cost by
+$(D/z+w(z+1))^h/h!$. Exchanging the marks treats the other side.
+Thus \eqref{diff} again yields a geometric ratio at most $1/2$.
+
+The small-error argument using Tal, the parity lower bound and the
+certificate applications in Section 5 remain paper arguments.
+
+The development was checked with Lean 4.28.0 against mathlib at the
+matching release tag. The declarations named above depend only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{decision-lists}.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{agg} Y. Alekseev et al.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2025.29}{Generalised Linial--Nisan conjecture is false for DNFs}.
+CCC 2025, Theorem 3 and Section 3.1.
+\bibitem{bazzi} L. Bazzi.
+\href{https://doi.org/10.1137/070691954}{Polylogarithmic independence can fool DNF formulas}.
+SIAM J. Comput. 38 (2009).
+\bibitem{span} B.~Cortooms. \emph{Limited independence and a square-root lower bound for monotone real circuits}.
+Manuscript in preparation, 2026, Section 2, equations (1)--(2).
+\bibitem{lwz} S. Lovett, K. Wu and J. Zhang.
+\href{https://eccc.weizmann.ac.il/report/2019/137/}{Decision list compression by mild random restrictions}.
+\bibitem{tal} A. Tal.
+\href{https://eccc.weizmann.ac.il/report/2014/174/revision/2/download/}{Tight bounds on the Fourier spectrum of AC$^0$}.
+ECCC TR14-174, revision 2, Sections 1 and 4.2. See also CCC 2017.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,792 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Limited independence and a square-root lower bound for monotone real circuits},pdfdisplaydoctitle=true}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\MC}{\operatorname{MC}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Limited independence and a square-root lower bound\\for monotone real circuits}
+\author{Bart Cortooms\\{\small ORCID 0009-0008-6990-7790}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a $2^{\Omega(\sqrt N)}$ gate lower bound for an explicit total
+monotone function in uniform $\mathsf{NC}^2$ on $N$ input bits, even for binary
+monotone real gates. Each bit enables one vector in a fixed binary span
+program. Short representations of the target replace bases as positive
+inputs. An intersecting code realizes a family of random matrices by
+restrictions at linear cost. A sparse version gives a Cutting Planes
+lower bound measured in the total number of variables. Even on a
+balanced distribution sampled in polynomial time, circuits of
+size at most $2^{c\sqrt N}$ have accuracy at most
+$1/2+2^{-c\sqrt N}$ for a fixed $c>0$.
+
+We prove the bound conjectured after Question~1 of Cavalar, Fabris,
+Mukhopadhyay, Srinivasan and Yehudayoff, which is posed for $t$-wise
+independent distributions.
+A monotone DNF of width $w$ with more than
+$\max\{1,(12288q^{-1}\log(w/\delta))^w\}$ distinct terms contains a
+nontrivial robust sunflower at bias $q$ and error $\delta$ under
+$O(w+\log(1/\delta))$-wise independence. A witness polynomial keeps
+one satisfied term intact. Lean verifies the finite probability bounds,
+the deterministic encoder and the circuit bound for a specified
+matrix at every sufficiently large length.
+\end{abstract}
+
+\section{Statements and context}
+All logarithms are base two unless written $\ln$. A monotone real gate
+is any coordinatewise nondecreasing function of two real arguments.
+Constants and inputs are free. We count gates, with arbitrary sharing
+and depth. For prediction we allow a free final threshold. Exact
+computation requires the Boolean answer on the whole cube. The model
+includes ordinary AND and OR circuits by taking minimum and maximum.
+For a fixed binary matrix $M$ and a target $v$, write
+\[
+  f_{M,v}(X)=[v\in\Span_{\F_2}\{M_j:j\in X\}].
+\]
+
+\begin{thm}\label{main}
+For every sufficiently large $N$ there are logspace-constructible $M,v$
+with $N$ columns and at most $N$ rows, $v\ne0$, for which every monotone
+real circuit computing $f_{M,v}$ has $2^{\Omega(\sqrt N)}$ gates.
+More precisely, there are $A=\Theta(\sqrt N)$ and fixed laws on positive
+and negative inputs such that every binary monotone real circuit of
+at most $2^A$ gates with thresholded output $G$ satisfies
+\[
+  \Pr_+[G=1]\ \le\ \Pr_-[G=1]^4+2^{-A}.
+\]
+There are also polynomial-time samplers using $O(N)$ fair bits for
+positive and negative inputs such that on their equal mixture the
+same circuits have accuracy at most $1/2+2^{-A-1}$.
+\end{thm}
+The formal proof gives explicit constants. For every $N\ge2^{59}$
+the matrix is specified by $N$ alone and every exact circuit has more
+than $2^{\lfloor\sqrt N/2^{31}\rfloor}$ gates. This is nontrivial
+from $N=2^{62}$ on. The distributional statement holds there with
+$A=2^{\lfloor(\lfloor\log N\rfloor-43)/2\rfloor}/256$.
+
+This is a linear-size binary monotone span program with one column
+per input. Inclusion preserves acceptance and Gaussian elimination
+decides the total function in polynomial time. Section~\ref{cp}
+gives a proof complexity consequence. Section~\ref{scope} records
+the stronger uniform $\mathsf{NC}^2$ upper bound.
+
+\paragraph{Prior work.}
+The separation of span programs from monotone circuits has precedents
+in lifting \cite{gkrs}. Cavalar, Fabris, Mukhopadhyay, Srinivasan and
+Yehudayoff \cite[Theorem 1.5 and Section 4]{cf} use random binary
+functionals and obtain the exponent $n^{1/3-o(1)}$ for a full-rank
+predicate in uniform $\mathsf{NC}^2$, for monotone Boolean circuits. See also
+de Rezende and Vinyals \cite{dv} for a bound in $\mathsf P$.
+Cavalar, Kumar and Rossman \cite{ckr} reach the half power up to
+logarithmic factors for an explicit function in $\mathsf{NP}$.
+The subsequent paper \cite[Section 1.3]{rad} predicts a near-square-root
+bound in $\mathsf P$ from better derandomized sunflowers.
+Our analysis uses the spread approach of Rao \cite{rao}.
+The precise comparisons below concern mathematical statements.
+Correlation bounds under problem-specific distributions have a long
+history, including for clique \cite[Section 1]{rossman}. Our two laws
+are highly correlated within a sample. We give no uniform-input
+correlation bound and make no claim of priority.
+
+\paragraph{Spread and hitting.}
+A random set $Z$ is $r$-spread through order $a$ if
+$\Pr[S\subseteq Z]\le r^{-|S|}$ whenever $|S|\le a$. Without a
+qualification we require this for all $S$. A family has width $w$
+if its members have size at most $w$. A set hits it if it contains
+a member. In particular every set hits a family containing the empty set.
+
+\begin{thm}[Hitting with limited independence]\label{hit}
+Let $w\ge1$ be an integer, $0<q,\delta<1$, and put
+\[
+ r=\frac{4096}q\log(4w/\delta),\qquad
+ b=\max\{w,\lceil\tfrac12\log(1/\delta)\rceil\}.
+\]
+Suppose a family $\mathcal T$ of width $w$ on a finite ground set
+supports an $r$-spread probability law. If $Y$ has $2(w+b)$-wise
+independent membership bits of mean $q$, then
+$\Pr[Y\text{ misses }\mathcal T]<\delta$.
+\end{thm}
+Theorem 2.3 of \cite{rad} allows local mixtures of nearby product
+laws. For equal-width, uniformly weighted terms, its stated error
+is $\exp(-\Omega(\min\{t/w,rq/w\}))$ at independence order $t$.
+For $t,rq$ proportional to $w$ this guarantees a constant error.
+Under exact independence, Theorem~\ref{hit} gives exponentially
+small error for suitable constants. The local-mixture case at
+these parameters remains open here.
+
+\begin{cor}[Robust sunflowers]\label{sun}
+With the parameters of Theorem~\ref{hit}, a monotone DNF of width
+at most $w$ with more than $r^w$ distinct terms has a subfamily
+of at least two terms which accepts with probability greater than
+$1-\delta$ on $Y$ after forcing its common variables to one.
+The same conclusion holds when the number of terms exceeds
+\[
+           \max\{1,(12288q^{-1}\log(w/\delta))^w\}.
+\]
+\end{cor}
+This is the sunflower condition of \cite[Definition 2.10]{rad}.
+We exclude the trivial one-term case and allow the subfamily to
+have more than two terms. Forcing the intersection leaves the
+law outside it unchanged.
+
+\begin{proof}
+Choose a uniform term $T$ among the $M$ distinct terms. Choose a set
+$S$ of largest size with $\Pr[S\subseteq T]\ge r^{-|S|}$.
+The empty set qualifies. If $M>r^w$, the number of terms containing
+$S$ is at least $M r^{-|S|}>1$ since $|S|\le w$.
+Conditional on $S\subseteq T$, the residual $T\setminus S$ is
+$r$-spread. For nonempty $A$ disjoint from $S$, divide the strict
+upper bound for $S\cup A$ by the lower bound for $S$. A set meeting
+$S$ cannot occur in a residual. No element is common to all residuals
+since $r>1$. Thus the intersection of the chosen terms is exactly $S$.
+Apply Theorem~\ref{hit} to the residuals, including the case in which
+one residual is empty.
+
+\paragraph{Why width one needs a separate estimate.}
+For $w/\delta\ge2$ we have $\log(4w/\delta)\le3\log(w/\delta)$.
+Otherwise $w=1$ and $\delta>1/2$. Here $\log(1/\delta)$ tends to
+zero as $\delta$ tends to one, so the second statement needs its own
+argument. An empty term gives immediate acceptance. Otherwise let
+$Z$ count the selected bits among the $M$ singleton terms. With
+$m=Mq$, pairwise independence gives $\E Z=m$ and $\E Z^2\le m+m^2$.
+Hence
+\[
+ \Pr[Z=0]\le\frac{\E(1+m-Z)^2}{(1+m)^2}\le\frac1{1+m}.
+\]
+The assumed bound gives $m>12288\log(1/\delta)>(1-\delta)/\delta$
+since $(1-\delta)/\delta\le2(1-\delta)\le2\ln(1/\delta)$. The
+whole family works.
+\end{proof}
+
+\paragraph{Overview.}
+The proof has three separate steps. We transfer a product hitting
+estimate by an orthogonal expansion. We then approximate each real
+gate by a maximum of scores on short terms. A triangular rank argument
+bounds the number of terms needed to estimate the chance of any increase.
+Finally we count short solutions of a linear system simultaneously
+under all small containment constraints. Their size is $O(\sqrt N)$
+even though the system has order $\sqrt N\log N$ rows. A single fixed
+span program contains the required system as a restriction.
+
+\section{From product samples to limited independence}
+\begin{lem}\label{prod}
+For the family and parameters in Theorem~\ref{hit}, a product sample
+$U$ of density $p=q/64$ misses with probability $\varepsilon\le\delta/8$.
+\end{lem}
+\begin{proof}
+We use the encoding argument behind the spread lemma, as quoted in
+\cite[Lemma 3]{rao}. See also \cite{spread}. We can retry a
+width reduction after an unusually large loss. The state needs only
+the sampled set $C$ and a width cap $s$.
+
+\paragraph{One round.}
+Keep the original term masses throughout. A label $L\in\mathcal T$
+is live at $(C,s)$ if some $T\in\mathcal T$ has
+$T\setminus C\subseteq L$ and $|T\setminus C|\le s$.
+Take a fresh product sample $W$ of density $\gamma$ with
+$\gamma r\ge64$. Let $D(W)$ be the mass live at $(C,s)$ but no
+longer live at $(C\cup W,\lfloor s/2\rfloor)$. We claim
+\[
+                        \E D(W)\le 4^{-s}/8.
+\]
+
+For each lost label, choose a smallest $F\subseteq L$ such that
+$W\cup F$ contains some $T\setminus C$ of size at most $s$.
+Liveness makes this possible. Minimality gives $F\cap W=\varnothing$,
+and loss implies $|F|>s/2$. Given only $V=W\cup F$, take the first
+residual $T'\setminus C\subseteq V$ of size at most $s$ in a fixed
+ordering. It contains $F$, since otherwise a proper subset of $F$
+would suffice. Thus for each $V$ there are at most $2^s$ possible
+sets $F$, and each fixes $W=V\setminus F$.
+
+For a fixed pair $(V,F)$ all corresponding labels contain $F$,
+so their total mass is at most $r^{-|F|}$. Writing $\pi_\gamma$ for
+the product law, their contribution is at most
+\[
+ \pi_\gamma(V\setminus F)r^{-|F|}
+ \le\pi_\gamma(V)(\gamma r)^{-|F|}
+ \le\pi_\gamma(V)8^{-(s+1)}.
+\]
+The last step uses $2|F|\ge s+1$. Sum over the at most $2^s$ choices
+and then over $V$ to prove the claim.
+
+\paragraph{Retries.}
+Require the mass of nonlive labels to be strictly below $2^{-s}$.
+For $s>0$ always add $W$ to $C$. If $D(W)<2^{-s}$ halve the cap,
+rounding down. This preserves the requirement since
+$2\cdot2^{-s}\le2^{-\lfloor s/2\rfloor}$. Otherwise keep $s$,
+which also works since liveness at fixed cap only increases.
+The probability of keeping $s$ is at most $2^{-s}/8$ by Markov.
+
+Put $a_s=(1-2^{-s})/8$. Whenever $s<2^d$ and the requirement holds,
+the probability of missing after $d+e$ rounds is at most $a_s2^{-e}$
+for integers $d,e\ge0$. Induct on the total number of rounds. At
+$s=0$ some label is live, so $C$ already contains a term. Otherwise
+$d\ge1$. On halving, use the induction bound
+$a_{\lfloor s/2\rfloor}2^{-e}$. On keeping the cap, use $1$ if
+$e=0$ and $a_s2^{1-e}$ otherwise, both at most $2^{-e}$.
+Fresh samples justify these bounds for each possible history.
+Combining them suffices since
+\[
+                a_s-a_{\lfloor s/2\rfloor}\ge2^{-s}/8.
+\]
+
+Initially all labels are live at $(\varnothing,w)$. Take
+$d=\lfloor\log w\rfloor+1$ and $e=\lceil\log(1/\delta)\rceil$.
+Then $d+e\le\log(4w/\delta)$, so $\gamma=p/(d+e)$ suffices.
+The union of rounds has independent coordinates of bias at most
+$p$, and can be enlarged to a product sample of bias $p$. Its miss
+bound is at most $a_w2^{-e}\le\delta/8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hit}]
+Write $Y_i=[i\in Y]$. On the two separate probability spaces put
+\[
+ z_i=Y_i/q-1,\qquad \eta_i=\frac{[i\in U]-p}{1-p},\qquad
+ \sigma^2=\frac{1-q}q,\quad v=\frac p{1-p},\quad
+ \theta=\sigma^2 v=\frac{1-q}{64-q}\le2^{-6}.
+\]
+Products are indexed by sets, e.g.\ $z_S=\prod_{i\in S}z_i$.
+The $\eta_i$ are independent, centered, of second moment $v$, and
+equal one on selected points. The $z_i$ have mean zero and second
+moment $\sigma^2$. Products $z_S$ through degree $b+w$ are orthogonal,
+since two such sets involve at most $2(b+w)$ coordinates.
+
+Let $G$ be the event that $U$ hits the family and on $G$ choose the
+first witness $T\subseteq U$ in a fixed order on $\mathcal T$. On a
+ground set $[m]$ define
+\begin{equation}\label{poly}
+ F(z)=\E_U\left[\ind_G
+    \prod_{i\in T}(1+z_i)
+    \sum_{\substack{B\subseteq[m]\setminus T\\ |B|\le b}}\eta_B z_B
+ \right]=\sum_{|S|\le b+w} f_S z_S .
+\end{equation}
+The integrand is zero on failure. Since $1+z_i=Y_i/q$, the intact
+witness factor makes $F$ zero on every miss by $Y$. Each monomial
+has only one possible split between $T$ and its complement. Since
+$\eta_i=1$ on $T$,
+\begin{equation}\label{coeff}
+ f_S=\E_U[\ind_G\,\eta_S\,\ind_{|S\setminus T|\le b}].
+\end{equation}
+In particular $f_\varnothing=1-\varepsilon$. For $1\le j=|S|\le b$
+we have $f_S=-\E_U[\ind_{G^c}\eta_S]$. Using orthonormality of
+$\eta_S/v^{|S|/2}$ and Bessel's inequality gives
+\[
+   \sum_{|S|=j} f_S^2\le \varepsilon v^j .
+\]
+
+For $j>b$, expand the threshold on $|S\cap T|$ by binomial inversion,
+\[
+ \ind_{|S\cap T|\ge j-b}=\sum_{H\subseteq S}c_{|H|}\ind_{H\subseteq T},
+ \qquad
+ c_h=\sum_{i=0}^h(-1)^{h-i}\binom hi\ind_{i\ge j-b}.
+\]
+Indeed, summing over $H\subseteq S\cap T$ cancels all indices $i$
+except $|S\cap T|$. Put $g_H=\ind_G\ind_{H\subseteq T}$, zero on
+failure. We have $|c_h|\le 2^h$ and $g_H=0$ for $|H|>w$.
+Crucially we retain the \emph{whole} product $\eta_S$ in
+\eqref{coeff}, even for coordinates forced to one by $g_H$.
+Cauchy--Schwarz over at most $2^j$ subsets followed by Bessel's
+inequality for each fixed $H$ now yields
+\begin{align*}
+ \sum_{|S|=j} f_S^2
+ &\le 2^{j+2w}\sum_{|H|\le w}
+       \sum_{\substack{S\supseteq H\\|S|=j}}
+       \E_U[g_H\eta_S]^2\\
+ &\le 2^{j+2w}v^j\sum_H\E_U[g_H^2]
+ \le 2^{j+3w}v^j .
+\end{align*}
+The last sum counts the subsets of the selected witness on success.
+The choice of that witness may depend on all coordinates of $U$.
+
+Using orthogonality under $Y$ once, we obtain
+\begin{align*}
+ \Pr[Y\text{ misses }\mathcal T]
+ &\le \E_Y[(1-F)^2]
+  =\varepsilon^2+\sum_{j=1}^{b+w}\sigma^{2j}\sum_{|S|=j}f_S^2\\
+ &\le \varepsilon\sum_{j\ge0}2^{-j}+\sum_{j>b}4^{-j}
+  \le 2\varepsilon+2\cdot4^{-(b+1)}\le3\delta/4<\delta.
+\end{align*}
+Here $w\le b$ gives $2^{j+3w}\theta^j\le4^{-j}$ for $j>b$,
+while $4^{-b}\le\delta$ and $\varepsilon\le\delta/8$.
+\end{proof}
+
+\paragraph{Scope of the formal proof.}
+The accompanying Lean declarations \texttt{SharpSpan.hitting},
+\texttt{SharpSpan.sunflower} and \texttt{SharpSpan.question\_one}
+prove the finite statements above, including the product estimate.
+The formal proof pairs monomials directly in $1-F$ on a miss.
+A random bit vector on any probability space can be replaced by its
+finite distribution. We describe the scope of the circuit verification
+at the end of the paper.
+
+\section{Approximating real gates}\label{arity}
+A scored term $(S,c)$ offers the real value $c$ on inputs containing
+$S$. A list represents the maximum of the available offers. We always
+include an empty term, so this maximum exists. The width is the largest
+size of a term. All lists are finite and used only in the analysis.
+
+\begin{lem}[Keeping the highest score]\label{prune}
+Let $Y$ be an affine binary image of a uniform seed. For positive
+integers $t,b$, a list of width at most $t$ has a sublist of at most
+$2^{16(t+b+1)}$ entries whose winners agree with the original winners
+except with probability at most $2^{-b}$. An empty sublist has no winner.
+\end{lem}
+\begin{proof}
+Order all entries by decreasing score, breaking ties once. A seed's
+winner is the first available entry. Put $h=16(t+b+1)$ and keep
+entries with winning probability greater than $2^{-h}$. This keeps
+at most $2^h$ entries. Take a uniform affine map $D$ from $\F_2^h$
+to the seed space. Its values at distinct arguments are pairwise
+independent and uniform, since the two arguments with an appended one
+are linearly independent.
+
+For an omitted entry of winning probability $p$, let $Z$ count the
+arguments where it wins after this substitution. Then
+\[
+  \E Z=2^h p,\qquad \E Z^2=2^h p+2^h(2^h-1)p^2\le2\E Z.
+\]
+Thus $\Pr[Z>0]\ge 2^{h-1}p$, by $4Z-Z^2\le4\ind_{Z>0}$.
+If the omitted mass exceeds $2^{-b}$, the expected number of distinct
+omitted winners exceeds $2^{h-b-1}$. Fix a map attaining at least
+this many and choose one argument per distinct omitted winner.
+In priority order, evaluating the winning terms on these arguments
+gives a triangular matrix over $\F_2$ with diagonal ones.
+Indeed a higher-priority term is absent wherever a later entry wins.
+Each term indicator is a product of at most $t$ affine functions of
+the argument, so its multilinear degree is at most $t$. No such
+assertion is needed about the event of winning. The rank is at most
+\[
+  \sum_{j=0}^t\binom hj\le(eh/t)^t\le(16e)^{h/16}<2^{h/2},
+\]
+contradicting $h-b-1>h/2$. This proves the lemma.
+\end{proof}
+
+\begin{thm}[Separation]\label{sep}
+Let $L\ge256$ be a power of two. Take $k=2$ or a larger power of
+two with $k\le L/256$. Put
+\[
+ A=\frac{L}{256}\quad(k=2),\qquad
+ A=\frac{L}{256k}\quad(k>2),\qquad
+ t=\frac{L}{32k},\quad w=kt=L/32 .
+\]
+Let $X$ be $R$-spread through order $w$, $R\ge2^{26}L$.
+Let $Y$ be an affine image of a uniform binary seed with $2L$-wise
+independent fair bits. A circuit of at most $2^A$ nondecreasing real
+gates of arity at most $k$ with Boolean output, accepting $X$ almost
+surely, accepts $Y$ with probability greater than $1/2$.
+For $k=2$ and any threshold, let $p,q$ be the acceptance probabilities
+on $X,Y$ respectively. Without the perfect acceptance assumption,
+$p\le q^4+(13/32)2^{-A}$.
+\end{thm}
+\begin{proof}
+Put $r=2^{22}L$ and $\xi=2^{-L}$. Every $r$-spread law of width
+$w$ has support missed by $Y$ with probability at most $\xi$ by
+Theorem~\ref{hit}. Indeed $b=L/2$ there,
+$2(w+b)\le2L$ and $2^{13}\log(4w/\xi)\le r$.
+
+Use lists of width $t$ as approximators. Inputs have the two offers
+$(\varnothing,0),(\{i\},1)$ and a constant has just its empty offer.
+At a gate $g$, take every tuple of child terms and give their union
+the score obtained by applying $g$ to their scores. This raw list $H$
+has width at most $w$. Its value is exactly $g$ of the children's
+approximations, since a tuple of their individual maxima attains the
+upper bound from monotonicity.
+
+\paragraph{A short offer with a controlled error.}
+We first prove a claim for any list $H$ of width at most $w$.
+Call $(S,c)$ safe for $H$ if
+\[
+ \Pr[S\subseteq Y,\ H(Y)<c]\le\xi.
+\]
+For an integer $s\ge0$, let $E$ be any event on $X$ of probability
+greater than $16^{-(s+1)}$. We claim that some $x\in E$ of positive
+mass admits a safe offer $(S,H(x))$ with $S\subseteq x$, $|S|\le s$
+and $\Pr[E]\le16^{-|S|}$.
+
+For each $x$ choose a term $Z(x)$ attaining $H(x)$. Choose $S$
+maximizing $r^{|S|}\Pr[E,\ S\subseteq Z(X)]$. Its objective is at
+least $\Pr[E]$ by comparison with the empty set. Thus $|S|\le w$,
+and spread bounds the objective by $(r/R)^{|S|}\le16^{-|S|}$.
+This gives $|S|\le s$. Condition on $E$ and $S\subseteq Z(X)$.
+The residual $Z(X)\setminus S$ is $r$-spread, by comparison with
+$S\cup T$ for each $T$ disjoint from $S$. Take $x$ minimizing $H(x)$
+on the conditional support. If $Y$ contains $S$ and hits any residual,
+it contains the corresponding winning term and $H(Y)\ge H(x)$.
+The error event is contained in the \emph{unconditional} miss event
+for this residual family. This proves the claim even for $S=\varnothing$.
+
+\paragraph{Decreasing the width.}
+For each $|S|\le t$ offer the largest score in the range of $H$
+that is safe on $S$. The minimum score $H(\varnothing)$ always works.
+Let $K$ be the resulting list. If $\Pr[K(X)<H(X)]>16^{-(t+1)}$,
+apply the claim to this event with $s=t$. At the resulting $x$,
+the list offers at least $H(x)$, a contradiction. Thus the local
+probability of a decrease is at most $16^{-(t+1)}\le2^{-A-4}$.
+
+\paragraph{Bounding an increase on $Y$.}
+Apply Lemma~\ref{prune} to $K$ with $b=A+4$, only for analysis.
+If $K(Y)>H(Y)$ and its winner was kept, the error event for that
+safe offer occurs. Summing over the retained entries bounds the
+chance of an increase by
+\[
+  2^{-A-4}+2^{16(t+A+5)}\xi\le2^{-A-3}.
+\]
+Indeed $16t+17A+84\le L$ since $t\le L/64$, $A\le L/256$,
+and $L\ge256$. All entries remain in the lists passed to later gates.
+
+\paragraph{Output.}
+Outside all local losses on $X$, induction in gate order puts
+the approximations at least as high as the circuit values. Outside
+all local increases on $Y$ it puts them at most as high. The same
+exceptional sets cover all signals, so each gate is charged once
+regardless of fan-out. The output list scores at least one on $X$
+with probability at least $15/16$. Apply the claim to that list
+and event with $s=0$. The safe offer has empty core and score at
+least one, so the list scores below one on $Y$ with probability at
+most $\xi$. The circuit therefore accepts $Y$ with probability at
+least $1-\xi-1/8>1/2$.
+
+\paragraph{The fourth power.}
+For binary gates $t=4A$, $L=256A$ and $A\ge1$. Repeat the
+increase estimate with $b=2A+5$ instead of $A+4$ and put
+$\gamma=2^{-A}/32$. Both $16^{-(t+1)}$ and $2^{16(t+b+1)}\xi$
+are at most $2^{-b}$ since $4(t+1)\ge b$ and
+$16(t+b+1)+b=98A+101\le L$. Thus the total exceptional
+probabilities are at most $\gamma$ on $X$ and $2\gamma$ on $Y$.
+
+Fix a threshold and let $E$ be the event that the output list meets
+it on $X$. Then $p\le\Pr[E]+\gamma$. If $\Pr[E]\le16^{-(t+1)}$
+this gives $p\le2\gamma$. Otherwise apply the safe-offer claim
+with $s=t$. The resulting core $S$ satisfies
+$\Pr[E]\le16^{-|S|}$ and its offer meets the threshold. On $Y$
+it occurs with probability $z=2^{-|S|}$ by local independence.
+Whenever it occurs the list meets the threshold except on mass
+at most $\xi$. Hence
+\[
+    z\le q+2\gamma+\xi\le q+3\gamma,\qquad
+    p\le z^4+\gamma\le q^4+13\gamma .
+\]
+The last step uses $z,q\in[0,1]$ and the derivative bound four.
+This is a one-sided estimate. The two distributions can have very
+different Hamming weights.
+\end{proof}
+
+\section{Short representations of a target}
+From now on take
+\begin{equation}\label{parameters}
+ m=2^{34}L^2,\qquad d=4L\log m,\qquad a=32L ,
+\end{equation}
+where $L\ge256$ is a power of two. In particular $a\le\sqrt m$,
+$d\le m$, and all parameters are integers. The next step uses a
+random matrix only to prove the existence of a restriction.
+
+\begin{lem}\label{short}
+Suppose a random binary $d$-by-$m$ matrix $A$ has the property
+that $Ax$ is uniform for every fixed $x\ne0$. Some realization
+and some nonzero $u\in\F_2^d$ satisfy both of the following.
+\begin{enumerate}
+ \item Every set of at most $2L$ columns is independent even after
+adjoining $u$.
+ \item A uniform $a$-set $X$ with $A\ind_X=u$ exists and is
+ $m/(4a)$-spread through order $2L$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Draw $u$ uniformly and independently. The probability of a dependency
+of size at most $2L$ is at most $(2L+1)m^{2L}2^{-d}$ by a union
+bound. For distinct $a$-sets with indicators $x,x'$, the two events
+of mapping to $u$ are pairwise independent, since
+\[
+ \Pr[Ax=Ax'=u]=2^{-d}\Pr[A(x+x')=0]=2^{-2d}.
+\]
+This argument uses the random target. It makes no assumption that
+the two images themselves are independent.
+
+For each fixed $S$ with $s=|S|\le2L$, let $Z_S$ count the $a$-sets
+containing $S$ that map to $u$. Its variance is at most its mean
+\[
+ \mu_S=\binom{m-s}{a-s}2^{-d}
+   \ge(m/a)^{a-s}m^{-4L}\ge m^{11L}.
+\]
+Here $(m-s)/(a-s)\ge m/a$ and $a-s\ge30L$. By Chebyshev and a
+union bound, the probability of any deviation greater than half the
+mean is at most $4(2L+1)m^{-9L}$. We also exclude any sum of at most $2L$ columns equal to $u$,
+including the empty sum, at cost at most $(2L+1)m^{-2L}$.
+Thus the total failure probability is at most
+$2(2L+1)m^{-2L}+4(2L+1)m^{-9L}\le m^{1-2L}$.
+Fix a successful pair. Then $Z_\varnothing>0$ and for $s\ge1$
+\[
+ \Pr[S\subseteq X]=Z_S/Z_\varnothing
+ \le 3\binom{m-s}{a-s}\big/\binom ma
+ \le 3(a/m)^s\le(4a/m)^s .
+\]
+\end{proof}
+
+For this realization take a uniform $\lambda\in\F_2^d$ subject to
+$\lambda^{\mathsf T}u=1$ and put $Y=\{j:\lambda^{\mathsf T}A_j=0\}$.
+Solving for one pivot bit makes $Y$ an affine image of uniform bits.
+Independence of any at most $2L$ columns together with $u$ gives
+$2L$-wise independent fair bits. Now every $X$ is positive and
+every $Y$ is negative. As $m/(4a)=2^{27}L$, Theorem~\ref{sep}
+gives the fourth-power estimate on this pair and a gate count
+exceeding $2^{L/256}$ in the binary model and $2^{L/(256k)}$
+for the stated larger arities.
+
+\paragraph{Where the logarithm went.}
+Independence requires $d\ge\log\binom mL$, since sums of distinct
+$L$-sets are distinct. A basis of size $d$ cannot have singleton
+spread greater than $m/d$. Short solutions have size $a$ of order $L$
+and need only span one target. The construction respects the same
+dimension bound while avoiding the cost of a basis. It gives no
+corresponding improvement for the full-rank predicate.
+
+\section{A fixed explicit span program}
+Call a binary linear map $C:\F_2^m\to\F_2^h$ intersecting if for
+any two nonzero inputs, including equal ones, their images have a
+common one. Write $B^{\mathsf T}$ for the first $d$ columns of $C$.
+
+\begin{lem}\label{embed}
+For any such map, let $M$ have the following $m+2h+2d$ columns,
+in three blocks of rows of sizes $h,d,d$. The target is
+$\tau=(0,0,\mathbf 1_d)$.
+\[
+ \begin{array}{lll}
+  (C_j,0,0)           & 1\le j\le m, &\\
+  (e_i,b B_i,0)       & 1\le i\le h, & b\in\{0,1\},\\
+  (0,b e_j,e_j)       & 1\le j\le d, & b\in\{0,1\}.
+ \end{array}
+\]
+Every monotone real circuit for $f_{M,\tau}$ has more than $2^{L/256}$
+binary gates, or more than $2^{L/(256k)}$ gates of arity at most $k$
+for the larger arities in Theorem~\ref{sep}.
+\end{lem}
+\begin{proof}
+For uniform $s\in\F_2^h$ consider $A_s=B\operatorname{diag}(s)C$.
+For any $x\ne0$ and $y\ne0$ the linear form
+\[
+             y^{\mathsf T}A_s x
+             =\sum_i s_i(B^{\mathsf T}y)_i(Cx)_i
+\]
+is nonzero as a form in $s$, by intersecting the images of $x$ and
+the zero-padded $y$. Thus $s\mapsto A_s x$ has rank $d$ and is
+uniform for uniform $s$. Apply Lemma~\ref{short}.
+
+Fix the resulting $s,u$. Leave the first $m$ inputs free. In each
+pair of the second group enable only the column with $b=s_i$, and
+in each pair of the third group only that with $b=u_j$.
+For any attempted representation, let $x$ be the coefficients of
+the data columns, supported on selected inputs. The last row block
+forces all enabled third-group coefficients to be one. The first
+block forces the second-group coefficients to equal $Cx$. The middle
+block is then exactly $A_s x=u$. Conversely any such $x$ completes a
+representation. This restriction is $f_{A_s,u}$, and pinning inputs
+costs no gates. All other input patterns have their ordinary span
+meaning, including those enabling both columns of a pair.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\input{encoder}
+
+\paragraph{One matrix for both bounds.}
+To specify the unpinned family, set $m_*=2^{\lfloor\log N\rfloor-9}$
+and $d_*=m_*/32$ for $N\ge2^{25}$. Use the construction of
+Lemma~\ref{embed} with these larger dimensions and the encoder on
+$m_*$ bits. List the data columns in order, then the middle pairs,
+then the last pairs, zero before one in each pair. The length is
+at most $259m_*\le N$. Append zero columns to reach $N$.
+Below the construction range use OR, realized by one row of ones.
+The companion formula proof uses this same family.
+
+For $N\ge2^{59}$ take the largest dyadic $L\ge256$ such that
+$512m\le N$ in \eqref{parameters}. Then $m_*$ is $m$ or $2m$,
+$N<2048m$ and $d\le m/32\le d_*$. Turn off data columns past $m$.
+For each $j>d$ enable both columns of the last pair. They span
+the two coordinate directions in the middle and last blocks at $j$.
+Project away exactly those directions. A target lies in the span
+if and only if its projection does, since the enabled columns span
+the kernel. The projected test is that of Lemma~\ref{embed}, with
+$C$ restricted to its first $m$ columns, still intersecting.
+This proves the fixed-law assertion with $A=L/256$ by applying
+Theorem~\ref{sep} on a good restriction. In particular every exact
+circuit needs more than $2^A$ gates.
+
+\paragraph{Efficient sampling without finding a good restriction.}
+Keep the preceding pins. Draw a uniform seed $s$ and a uniform
+$a$-subset $X$ of the $m$ data columns, independently. Set
+$u=A_s\ind_X$ and pin the remaining pairs to $s,u$ as in
+Lemma~\ref{embed}. For a positive example output these pins with
+data $X$. For a negative example replace the data by $Y$ from the
+preceding section, drawing the functional independently given $s,u$.
+If $u=0$ output the full $N$-bit zero vector for the negative example.
+All labels are correct even for a bad restriction.
+
+Under independent uniform $s,u$, Lemma~\ref{short} bounds the
+probability of a bad restriction by $m^{1-2L}$. Planting the
+representation weights each $(s,u)$ by $Z_\varnothing/\mu_\varnothing$.
+Its mean absolute difference from one is at most
+$\mu_\varnothing^{-1/2}\le m^{-11L/2}$ by the variance bound.
+Given a good pair, the positive law is uniform on the fiber
+and the negative law is the affine test. Since $q^4\le q$,
+the conditional acceptance gap is at most $13\gamma$, with
+$\gamma=2^{-A}/32$.
+
+To use a fixed number of fair bits, draw $2a$ independent indices
+using $\log m$ bits each. Use the first $a$ distinct indices,
+filling any shortage in index order. Conditional on no shortage
+the subset is exactly uniform by symmetry. A shortage requires at
+least $a$ repeated draws, each of conditional probability at most
+$2a/m$. Its probability is bounded by
+$\binom{2a}a(2a/m)^a\le(8a/m)^a\le2^{-2L}$.
+Thus the unconditional acceptance gap is at most
+\[
+  13\gamma + m^{1-2L}+m^{-11L/2}+2^{-2L}\le 2^{-A}.
+\]
+Equal mixing gives the asserted accuracy. The whole sampler takes
+polynomial time and at most $1+h+2a\log m+d$ bits.
+\end{proof}
+
+\paragraph{Why the two assertions differ.}
+The fourth power applies before averaging over the restriction.
+It fails for the sampler. A single input testing the one-selector of
+a seed bit has positive acceptance $1/2$ and negative acceptance
+at most $1/2$. For $A\ge2$ that contradicts a fourth-power bound
+with error $2^{-A}$. The sampled acceptance gap is one-sided as well.
+
+\paragraph{What Lean checks.}
+The declaration \texttt{SharpSpan.Joint.combined} proves the
+finite bounds for a single matrix specified by $N$ alone, for
+$N\ge2^{59}$. Lean checks the tower, all greedy choices, the
+column ordering and padding, the selector projection and the
+fixed-law fourth-power estimate with error $2^{-A}$. In particular
+the gate count exceeds $2^{\lfloor\sqrt N/2^{31}\rfloor}$.
+The same declaration includes the companion distributional formula
+and depth bounds, on a separate pair of laws. Resource bounds for the
+generator and span algorithm, the efficient sampler, the sharper
+constant $13/32$ in Theorem~\ref{sep}, the larger arities there and
+the proof complexity applications have paper proofs here. The
+Cutting Planes bound of Theorem~\ref{cpresult} starts at $n=2^{109}$
+variables.
+
+The formal development was checked with Lean 4.28.0 against mathlib
+at the matching release tag. Its main declarations depend only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. A separate statement file restates the
+conclusions using only mathlib definitions. The Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{binary-span}.
+
+\newpage
+\input{cutting}
+
+
+\section{Scope and limitations}\label{scope}
+\paragraph{Parallel upper bound.}
+On input $X$, form the system
+$M\operatorname{diag}(\ind_X)z=v$ over $\F_2$. It is feasible exactly
+when the enabled columns span the target. Entry access in Section~5
+makes this a deterministic logspace reduction. Binary feasibility
+is in parity logspace $\oplus\mathsf L$
+\cite{bdhm,deb}, so the same holds for our predicate.
+In particular it lies in logspace-uniform $\mathsf{NC}^2$.
+Indeed, pad accepting paths to a common polynomial length by
+deterministic steps. Repeated squaring of the configuration transition
+matrix over $\F_2$ counts them modulo two in depth $O(\log^2 N)$.
+
+\paragraph{The square-root scale.}
+Unrestricted negations are outside the circuit result.
+There is a simple obstruction to improving the exponent by adjusting the
+spread parameters alone. Suppose the positive sets all have size $a$,
+and use the same local deletion budget
+$B\le(t+1)\log(R/r)$ with $t<a$. Then $aR\le m$ by summing
+singleton marginals. A uniform singleton chosen from a fixed set of
+$\lceil r\rceil$ coordinates is $r$-spread. If the negative test is
+fair and independent through this many bits, a universal miss bound
+$2^{-B}$ requires $B\le\lceil r\rceil$. For the same conclusion
+up to constants without that much independence, suppose $\lceil r\rceil
+\le m/8$. With probability at least $1/3$ at least $m/4$ bits are zero,
+by the mean. Averaging the fixed set uniformly, all its bits are then
+zero with conditional probability at least $8^{-\lceil r\rceil}$.
+Thus $B=O(r)$ for $r\ge1$, and $B^2=O(m)$ since
+$(r/R)\log(R/r)$ is bounded. If $\lceil r\rceil>m/8$ then
+$B\le (m/R)\log(R/r)=O(1)$ for large $m$.
+This bounds a particular proof strategy. It gives no circuit upper bound.
+
+The accompanying \texttt{check.py} tests the biased second moment,
+winner rank and both span reductions on small instances. These checks
+do not certify the asymptotic arguments.
+
+\newpage
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem{rossman}
+B.~Rossman.
+\href{https://www.math.toronto.edu/rossman/mNC1.pdf}{Correlation bounds against monotone NC$^1$}.
+CCC 2015.
+\bibitem{cf}
+B.~Cavalar, T.~B.~Fabris, P.~Mukhopadhyay, S.~Srinivasan and
+A.~Yehudayoff.
+\href{https://arxiv.org/abs/2512.19515}{Negations are powerful even in small depth}.
+STOC 2026, 2071--2082. arXiv:2512.19515.
+\bibitem{rad}
+B.~Cavalar, T.~B.~Fabris, P.~Mukhopadhyay, S.~Srinivasan and
+A.~Yehudayoff.
+\href{https://arxiv.org/abs/2611.23109}{Derandomized sunflowers and radical lower bounds}.
+arXiv:2611.23109, Question 1, Theorem 2.3 and Definition 2.10.
+\bibitem{ckr}
+B.~P.~Cavalar, M.~Kumar and B.~Rossman.
+\href{https://arxiv.org/abs/2012.03883}{Monotone circuit lower bounds from robust sunflowers}.
+Algorithmica, 2022.
+\bibitem{dv}
+S.~F.~de Rezende and M.~Vinyals.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2025.36}{Lifting with colourful sunflowers}.
+CCC 2025, article 36.
+\bibitem{gkrs}
+M.~G\"o\"os, P.~Kamath, R.~Robere and D.~Sokolov.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2019.38}{Adventures in monotone complexity and TFNP}.
+ITCS 2019, article 38.
+\bibitem{hrubes}
+P.~Hrube\v{s}.
+\href{https://users.math.cas.cz/~hrubes/PDFs/SCP.pdf}{A note on semantic cutting planes}.
+2013, Theorem 1.
+\bibitem{spread}
+E.~Mossel, J.~Niles-Weed, N.~Sun and I.~Zadik.
+\href{https://doi.org/10.1002/rsa.70008}{A Bayesian proof of the spread lemma}.
+Random Structures \& Algorithms 66 (2025), e70008.
+\bibitem{rao}
+A.~Rao.
+\href{https://eccc.weizmann.ac.il/report/2026/129/revision/5/download/}{Monotone circuit lower bounds from spread matchings}.
+ECCC TR26-129, revision 5, 2026.
+\bibitem{rvw}
+O.~Reingold, S.~Vadhan and A.~Wigderson.
+\href{https://arxiv.org/abs/math/0406038}{Entropy waves, the zig-zag graph product, and new constant-degree expanders}.
+Annals of Mathematics 155 (2002), 157--187.
+\bibitem{ss}
+M.~Sipser and D.~A.~Spielman.
+\href{https://courses.grainger.illinois.edu/cs598sgt/sp2015/expandersIT.pdf}{Expander codes}.
+IEEE Transactions on Information Theory 42 (1996), 1710--1722.
+\bibitem{bdhm}
+G.~Buntrock, C.~Damm, U.~Hertrampf and C.~Meinel.
+\href{https://doi.org/10.1007/BF01374526}{Structure and importance of logspace-MOD class}.
+Mathematical Systems Theory 25 (1992), 223--237.
+\bibitem{deb}
+N.~de Beaudrap.
+\href{https://cjtcs.cs.uchicago.edu/articles/2013/10/cj13-10.pdf}{On the complexity of solving linear congruences and computing nullspaces modulo a constant}.
+Chicago Journal of Theoretical Computer Science (2013), article 10, Proposition 2.6.
+\end{thebibliography}
+\end{document}

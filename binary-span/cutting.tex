@@ -1,0 +1,112 @@
+\section{Cutting Planes for a sparse span contradiction}\label{cp}
+
+A clause gives the inequality that the sum of its literal values is at
+least one. A semantic Cutting Planes refutation uses these axioms and
+binary inferences. Each inferred linear inequality must hold on every
+Boolean assignment satisfying its two premises. We allow real coefficients,
+reuse of lines, repeated premises and Boolean bounds as axioms. The last
+line is $0\ge1$.
+
+\begin{thm}\label{cpresult}
+For every sufficiently large $n$ there is a polynomial-time constructible
+unsatisfiable
+$3$-CNF with $n$ total variables and $O(n)$ clauses for which every
+semantic Cutting Planes refutation requires $2^{\Omega(\sqrt n)}$
+lines. This includes ordinary binary Cutting Planes. The two sides
+assert that the selected columns span a target and that a linear
+functional separates the target from those columns.
+\end{thm}
+
+The count includes all private variables. For this purpose we build a
+sparse matrix whose span function has the function of
+Lemma~\ref{embed} as a restriction. Sparsity keeps both the primal
+equations and their transposes small. Use the parameters $L,m,d$ of
+that lemma throughout.
+
+\newcommand{\embedreference}{Lemma~\ref{embed}}
+\input{sparse}
+Pinning inputs costs no gates. The span function of $M,\tau$ therefore
+requires more than $2^{L/256}$ monotone real gates.
+
+\paragraph{The contradiction.}
+Use shared bits $s$ for the columns of $M$. The left side asserts the
+existence of a binary vector $c$ with $Mc=\tau$ and $c_j\le s_j$.
+The right side asserts the existence of a binary vector $y$ with
+$\tau^{\mathsf T}y=1$ and $v=M^{\mathsf T}y$ satisfying
+$v_j\le1-s_j$. The matrix operations are over $\F_2$.
+Exactly one side is feasible for every $s$, by extending a basis
+of the selected span to obtain a separating functional if necessary.
+
+Implement each parity by a chain of binary XOR gates, ruling out
+the four incorrect triples per gate by clauses of width three.
+Fix constants and outputs by unit clauses. Copy a single input
+by the two binary clauses for equality, and set an empty sum to zero.
+Use fresh gate outputs and distinct input wires within each gate.
+Use disjoint private variables on the two sides. The only
+clauses involving shared bits are $(\neg c_j\vee s_j)$ and $(\neg v_j\vee\neg s_j)$.
+The total number of variables and clauses is $O(m)$ by sparsity,
+including the parity of $\tau^{\mathsf T}y$. The shared bits alone
+give $n=\Omega(m)$.
+
+\paragraph{Interpolation.}
+For completeness we specialize the argument of Hrube\v{s}
+\cite[Theorem 1]{hrubes}. Fix $s$ and write each proof line as
+\[
+             A_i(\ell)+B_i(r')\ge c_i(s)
+\]
+with $\ell,r'$ the private assignments on the two sides and
+$c_i$ affine. Assign the line a real threshold $\theta_i$.
+On a left axiom take zero. On a right axiom take $c_i(s)$,
+a constant or a nondecreasing function of a single shared input.
+Assign Boolean bounds on shared bits to the left.
+For a conclusion from lines $j,k$, take
+\[
+ \theta_i=\min\{B_i(r'):\ B_j(r')\ge\theta_j,\quad
+              B_k(r')\ge\theta_k,\quad r'\text{ Boolean}\}.
+\]
+On an empty feasible set use a fixed number larger than all values
+of $B_i$. This rule is a nondecreasing real gate of two arguments.
+
+Every right solution satisfies all thresholds $B_i(r')\ge\theta_i$
+by induction. Conversely, for a fixed left solution $\ell$, every
+$r'$ meeting the threshold of line $i$ satisfies that line together
+with $\ell$. This holds on the axioms. At an inference with nonempty
+feasible set, a minimizer meets both premise thresholds, hence satisfies
+both premises together with $\ell$. Soundness gives the conclusion at
+the minimum and therefore for every $r'$ with $B_i(r')\ge\theta_i$.
+An empty feasible set gives a vacuous implication.
+On the final line $B_i=0$, so $\theta_i>0$ exactly when the left
+side is feasible. A final threshold gate thus computes the span
+function with at most one gate per line plus one. As
+the variable count is $\Theta(m)=\Theta(L^2)$ on dyadic scales,
+the bound follows on those scales. To obtain exactly $n$ variables,
+take the largest dyadic $L\ge256$ with $2^{59}m\le n$. The first
+padding scale is $2^{109}$ since $m$ starts at $2^{50}$. Pad with
+fresh left-private variables forced to one by unit clauses.
+This keeps $L=\Theta(\sqrt n)$ and the same interpolation argument
+applies, proving Theorem~\ref{cpresult}.
+
+\paragraph{More premises.}
+For a power of two $2\le k\le L/256$, allow up to $k$ premises per
+semantic inference. Minimize over the assignments meeting all their
+thresholds. The same induction applies, with one monotone real gate
+of arity at most $k$ per line. The restriction above and the
+arity bounds of Theorem~\ref{sep} and Lemma~\ref{embed} give
+$2^{\Omega(\sqrt n/k)}$ lines. In particular every fixed premise
+bound preserves the square-root exponent, by rounding up to a power of two.
+
+\paragraph{A short algebraic refutation.}
+The same formulas have polynomial-size, degree-three Polynomial Calculus
+refutations over $\F_2$. Represent each clause by the product of its
+literal falsity indicators, set equal to zero. Adding the four clause
+polynomials of an XOR gate yields its affine equation, since their sum
+is the multilinear indicator of a parity violation. A unit clause
+already supplies an affine equation. The two clauses for equality
+of bits $u,w$ give $u(1+w)+(1+u)w=u+w$ by addition.
+Adding along the chains recovers $Mc=\tau$, $M^{\mathsf T}y=v$ and $\tau^{\mathsf T}y=1$.
+Multiply the first system row by row by the corresponding $y_i$ and
+the second by the corresponding $c_j$. Summing cancels the bilinear
+terms and gives $c^{\mathsf T}v=1$. But the two shared clauses at $j$
+give $c_j(1+s_j)=0$ and $s_jv_j=0$. Multiplying these by $v_j$ and
+$c_j$, respectively, and adding gives $c_jv_j=0$ for every $j$,
+a contradiction.

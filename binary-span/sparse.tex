@@ -1,0 +1,117 @@
+\paragraph{A mixing graph.}
+We use two sizes of the same graph family. Put
+$q=2^{24}$, $D=q^2=2^{48}$, $\epsilon=1/272$ and $\lambda=1/128$.
+For every power of two $v\ge1$ construct a $D$-regular bipartite
+multigraph on $v$ vertices per side. For sets of fractions $a,b$ the
+edge fraction between them differs from $ab$ by at most
+$\lambda\sqrt{ab}$.
+
+Use the zig-zag construction of Reingold, Vadhan and Wigderson
+\cite{rvw}. On a binary vector
+space of size $D^2$, choose $q$ translations whose average permutation
+matrix $T$ has norm at most $\epsilon$ on the space perpendicular to
+constants. Indeed the sign characters $(-1)^{c\cdot x}$ form an
+orthogonal eigenbasis. For each nontrivial character, uniform independent
+translations give an eigenvalue equal to the average of $q$ independent
+fair signs. Its absolute value exceeds $\epsilon$ with probability at
+most $2\exp(-q\epsilon^2/2)$, by the exponential moment bound
+$\cosh u\le\exp(u^2/2)$ applied at $u=\epsilon$ to each tail.
+The union bound $2q^4\exp(-q\epsilon^2/2)<1$ permits
+constant-size exhaustive search.
+
+For any power of two up to $D^2$, project the translations onto
+the required number of coordinates and repeat the list $q$ times
+to give degree $D$. Every nontrivial character lifts to a nontrivial
+one, so the bound persists. This includes the one-vertex base case.
+Always label the $D$ outgoing edges at each vertex and record the
+reverse label at the other end. For the next graph take all two-step
+walks, with $D^2$ labels per vertex. Following a walk and recording its
+reverse label gives a permutation $R$ of vertex-label pairs which is
+its own inverse. On these pairs take a step of $T$ on the label, apply
+$R$, then take another step of $T$. This gives $q^2=D$ choices, with
+reverse choices in the opposite order. The vertex count multiplies
+by $D^2$.
+
+Write $J$ for averaging labels at each vertex and write the label
+operator as $J+E$, where $\|E\|\le\epsilon$. If the old normalized
+adjacency has norm at most $\lambda$ perpendicular to constants, then
+$JRJ$ has norm at most $\lambda^2$ there, since on label-constant
+vectors it acts as the square of that adjacency and on their orthogonal
+complement it is zero. Thus $(J+E)R(J+E)$ has norm at most
+$\lambda^2+2\epsilon+\epsilon^2\le\lambda$ on the same subspace.
+The initial norm is at most $\epsilon$.
+Start at the size obtained by dividing $v$ by $D^2$ until at most
+$D^2$ remains, then grow back to $v$. Take left and right copies
+with this adjacency between them. The claim follows by centering
+the two indicators and applying Cauchy--Schwarz.
+
+\paragraph{A code with sparse defining equations.}
+Take dyadic $m\ge2^{43}$, $h=32m$ and $v=h/D$. Following Sipser
+and Spielman \cite{ss}, put a bit on each of the $h$ edges. At each
+vertex impose the same $31D/64$ binary checks with local distance
+at least $D/10$. For independent uniform rows the expected number
+of nonzero words of weight below $D/10$ passing is bounded by
+$2^{-31D/64}(10e)^{D/10}<1$ by the binomial sum bound. Find the
+constant matrix by enumeration. The global matrix $H$ has $31h/32$
+rows and $\dim W\ge m$ for $W=\ker H$.
+
+A nonzero codeword activates fractions $a,b$ of vertices on the
+two sides, where active means incident to a one. Its relative weight
+lies between $\max(a,b)/10$ and $ab+\lambda\sqrt{ab}$. Dividing
+by $\max(a,b)$ gives $\min(a,b)\ge1/10-\lambda$, so the relative
+weight is at least $(1/10-\lambda)/10>\lambda$.
+
+Now use a second graph on $h$ vertices per side, indexed by bit
+positions of the first code. For each of its edges $ij$, include
+$(z_i,z_j,z_i+z_j)$ in $Pz$. Two nonzero words in $W$ have supports
+of fractions above $\lambda$, so mixing gives an edge between them.
+At that edge both triples have weight two and share a one.
+Thus $P$ is intersecting on $W$ with output length $p=3Dh$.
+
+\paragraph{The sparse matrix.}
+Take as columns of $M$ the coefficient columns of the following
+system over $\F_2$. Write $\tau$ for its right hand side.
+\[
+  Hz=0,\qquad Pz+a_0+a_1=0,\qquad
+  P^{\mathsf T}a_1+b_1+H^{\mathsf T}w+r=0,\qquad
+  b_0+b_1=\mathbf 1_h .
+\]
+Here $a_0,a_1$ have length $p$, $z,b_0,b_1,r$ have length $h$,
+and $w$ has one bit per row of $H$. Every coefficient variable has
+its own input bit enabling its column. A disabled variable must be zero.
+There are fewer than $7Dh$ columns, $4Dh$ rows and $17Dh$ nonzero
+entries, since $H,P$ have at most $Dh,4Dh$ entries equal to one.
+
+\paragraph{Scale of the contradiction.}
+In the parity-chain encoding, count one shared and
+two coefficient bits per column and one dual bit per row. The two
+matrix products need at most $34Dh$ XOR outputs and the target
+parity at most $4Dh$ more. Thus the variable count before padding
+is between $6Dh$ and $64Dh=2^{59}m$. The lower bound counts just
+the two $a$ blocks of shared bits. These are asymptotic constructions
+with very large constants, even before the fixed searches above.
+
+\paragraph{The restriction.}
+Choose a set $I$ of $\dim W$ coordinates on which projection from $W$
+is bijective, using pivot rows of a generator matrix with basis vectors
+as columns. For an ordered subset $J\subseteq I$ of size $m$, let
+$E_J x$ be the word with information coordinates $x$ on $J$ and zero
+on $I\setminus J$. Let $K$ consist of the first $d$ positions of $J$
+and define $E_K$ similarly. These choices only specify a restriction.
+
+Leave the $z$ inputs on $J$ free, disable those on $I\setminus J$ and
+enable all others. Thus $z=E_Jx$ with $x$ supported on the selected
+positions. Leave both $a$ inputs at each coordinate free. Leave the two
+$b$ inputs free on $K$, and elsewhere enable only $b_0$. Enable all
+$w$ inputs and enable $r$ exactly on $I\setminus K$.
+The vectors attainable by $H^{\mathsf T}w+r$ form the orthogonal
+complement of $\operatorname{im} E_K$, since their common annihilator
+is precisely the set of words in $W$ vanishing on $I\setminus K$.
+Consequently the remaining equations reduce to
+\[
+  (PE_J)x+a_0+a_1=0,\qquad
+  (PE_K)^{\mathsf T}a_1+(b_1)_K=0,\qquad
+  (b_0)_K+(b_1)_K=\mathbf 1_d .
+\]
+These are exactly the column equations in \embedreference{} for the
+intersecting map $C=PE_J$ and its first $d$ columns $PE_K$.

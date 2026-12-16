@@ -1,0 +1,624 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exponential monotone real formula size for binary span},pdfdisplaydoctitle=true}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\embedreference}{equation~\eqref{embed}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Exponential monotone real formula size\\for binary span}
+\author{Bart Cortooms\\{\small ORCID 0009-0008-6990-7790}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a linear depth bound and an exponential formula bound
+for an explicit binary span problem in $\mathsf P$, allowing binary
+monotone real gates. A signed matrix in a fixed Schatten norm charges
+each real comparison a constant factor, regardless of precision. For formulas mixing binary real gates and arbitrary fan-in
+multislices of width $w$, we obtain $2^{\Omega(N/(w+1))}$ leaves. The size of circuits with unrestricted reuse remains open
+at this exponent. Lean verifies the comparison inequality and the
+distributional depth and formula bounds for a matrix specified by the
+input length alone.
+\end{abstract}
+
+\section{Results}
+A binary monotone real gate is any coordinatewise nondecreasing map
+$\mathbb R^2\to\mathbb R$. Leaves are bits or constants. A final
+threshold accepts the larger output values. Size for
+a formula counts leaf occurrences. Depth counts gates on a longest path,
+excluding the output threshold. All logarithms are base two.
+
+\begin{thm}\label{main}
+There is a polynomial-time constructible sequence of binary matrices with
+$N$ columns and fixed targets for which testing whether the enabled
+columns span the target requires $2^{\Omega(N)}$ leaves in monotone
+real formulas and $\Omega(N)$ depth in monotone real circuits with
+arbitrary sharing. The predicate is total, monotone and in $\mathsf P$.
+For some $c>0$ the bounds hold even for accuracy greater than
+$1/2+2^{-cN}$ on a balanced distribution of positive and negative inputs
+samplable in polynomial time with $O(N)$ independent fair bits.
+\end{thm}
+
+The formula exponent is optimal up to constants, by listing all positive
+inputs as terms. Balancing that DNF also gives depth $O(N)$. The proof
+uses a restriction with $m$ free bits, $512m\le N<1024m$. Only the
+unpinned function is required to be explicit. The distributions on the
+restriction may depend on the length. We also give a sampler that
+avoids finding a good restriction.
+
+\begin{thm}\label{compare}
+Let $m=4096t$ for an integer $t\ge1$. Let $\mu,\nu$ be any two
+$2t$-wise independent laws on $m$ bits of respective biases $1/16$
+and $1/2$. Suppose a binary decision tree, on every pair in the two
+supports with $G(x)=1,G(y)=0$, finds $i$ with $x_i>y_i$.
+Here $G$ is any Boolean test. Each leaf names a fixed index.
+Each query may compare any real function of $x$
+to any real function of $y$, depending on earlier answers. If its depth
+is $D$, then
+\[
+             \mu[G=1]-\nu[G=1]\ \le\ 2\cdot 16^D\,2^{-t}.
+\]
+\end{thm}
+
+We use real protocols \cite{begj,abnpp} in Sections~2--5. Section~6
+treats unbounded fan-in multislices and Section~7 real-valued leaves.
+Mixed formulas with larger real gates, short certificates and conditional
+disclosure gates, and a consequence for restricted trees of secret-sharing
+schemes, are deferred to a separate note.
+
+\newpage
+\section{The cost of a comparison}
+For a matrix $X$ write $\|X\|_p$ for the $\ell_p$ norm of its singular
+values, reserving $\|\cdot\|_{\op}$ for the largest. We give the
+finite-dimensional estimate we need from the classical triangular
+projection theorem \cite[Lemma 2.6]{ajpr}.
+
+\begin{lem}\label{triangle}
+For $p\ge2$ a power of two, multiplying entries of any rectangular
+matrix by $[a_i>b_j]$ or by its complement increases $\|\cdot\|_p$
+by a factor of at most $p/2$.
+\end{lem}
+\begin{proof}
+We first record the product bound
+$\|AB^*\|_p\le\|A\|_{2p}\|B\|_{2p}$.
+Prove it together with $|\operatorname{tr}Z^p|\le\|Z\|_p^p$
+for square $Z$. At $p=2$ both follow from entrywise Cauchy--Schwarz,
+using $\|AB^*\|_2^2=\operatorname{tr}(A^*A B^*B)$.
+For the step from $p$ to $2p$, their successive application gives
+\[
+ |\operatorname{tr}Z^{2p}|\le\|Z^2\|_p^p\le\|Z\|_{2p}^{2p},\qquad
+ \|AB^*\|_{2p}^{2p}
+ =\operatorname{tr}((A^*A B^*B)^p)
+ \le\|A^*A\|_{2p}^p\|B^*B\|_{2p}^p.
+\]
+The right side equals $\|A\|_{4p}^{2p}\|B\|_{4p}^{2p}$.
+The triangle inequality at $2p$ also follows by expanding
+$(A+B)(A+B)^*$ and using the product and triangle bounds at $p$.
+
+Let $Y$ be the masked $X$. Its retained row supports are nested
+in increasing order of scores $c_i=a_i$ for the strict mask and
+$c_i=-a_i$ for its complement. At each row pair, using the smaller
+support in the inner product suffices. Thus, entrywise,
+\[
+ YY^*=[c_i>c_j]\circ XY^*+[c_i\le c_j]\circ YX^* .
+\]
+Ties have identical supports and enter the second term alone. Both
+new masks are comparisons. Starting with $C_2=1$, if $C_p$ bounds
+the cost at $p$, then
+\[
+ \|Y\|_{2p}^2\le C_p(\|XY^*\|_p+\|YX^*\|_p)
+        \le2C_p\|X\|_{2p}\|Y\|_{2p}.
+\]
+Hence $C_{2p}=2C_p$ suffices.
+\end{proof}
+
+\paragraph{The witness.}
+Set $\eta_i=(16x_i-1)/15$, $\chi_i=2y_i-1$ and use subscripts for
+products over sets. As an operator from $L^2(\nu)$ to $L^2(\mu)$ take
+\[
+         K(x,y)=\sum_{|S|\le t}\eta_S(x)\chi_S(y).
+\]
+In Euclidean coordinates its entries are multiplied by
+$\sqrt{\mu(x)\nu(y)}$. The systems $15^{|S|/2}\eta_S$ and $\chi_S$
+through degree $t$ are orthonormal on their respective sides. For the
+two systems this uses at most $2t$ coordinates per inner product.
+Hence $K1=1$, $\|K\|_{\op}=1$, and retaining any subcollection of
+terms of degree at least $j$ gives norm at most $15^{-j/2}$.
+
+Write $D_G=1_{G(x)=1}K1_{G(y)=0}$ and $\rho(G)=\|D_G\|_{\op}$.
+For $a=\mu[G=1]$, $b=\nu[G=1]$, split $\langle1_{G=1},K1\rangle$
+according to the column answer. Then
+\begin{equation}\label{gap}
+       a\le \rho(G)+\sqrt{ab}\le\rho(G)+(a+b)/2 .
+\end{equation}
+On $x_i=1,y_i=0$ the terms indexed by $S$ outside $i$ with $|S|<t$
+cancel with $S\cup\{i\}$, since $\eta_i\chi_i=-1$. The remaining
+level, restricted on the left and right by projections, gives
+$\rho(x_i)\le15^{-t/2}$. Its rank is at most
+$\binom{m}{t}\le(4096e)^t<2^{14t}$. Consequently
+\begin{equation}\label{bit}
+       \|D_{x_i}\|_{16}\le 2^{14t/16}15^{-t/2}\le 2^{-t}.
+\end{equation}
+
+\newpage
+\section{From comparisons to computation}
+\begin{proof}[Proof of Theorem~\ref{compare}]
+For a transcript ending at $i$, take $D_{x_i}$ and impose the output
+rectangle of $G$ and all answers on that path. These matrices sum to
+$D_G$. Indeed the paths partition the output rectangle, and on each
+path the returned bit really disagrees there. Row and column projections
+are contractions in every Schatten norm. Each answer costs at most $8$
+in Schatten $16$ by Lemma~\ref{triangle}, even when queries are adaptive.
+There are at most $2^D$ paths. By \eqref{bit} and the triangle inequality,
+$\rho(G)\le\|D_G\|_{16}\le16^D2^{-t}$. Apply \eqref{gap}.
+\end{proof}
+
+Call a node \emph{violated} if its value on $x$ exceeds its value on $y$.
+The root is violated on the output rectangle. Every violated internal
+node has a violated child. Comparing the first child's two values tells
+us which child we can follow, at one comparison per level. This works
+with arbitrary reuse.
+
+\paragraph{Unbalanced formulas.}
+For a formula with $s$ leaves there is a second bound
+$D\le\lceil\log_{3/2}s\rceil$. Maintain a violated rooted subtree with
+some parts cut off at nonviolated nodes. Those nodes still have their
+actual values. Count only the remaining original leaves as active.
+With $r\ge2$ active leaves there is a node containing between $r/3$ and
+$2r/3$ of them. Descend to a heavier child until first reaching the upper
+limit. Compare this node on the two inputs. If violated, keep just its
+subtree. Otherwise cut it off. Both choices leave a violated root with
+at most $2r/3$ active leaves. With one left, it must be violated since
+no cut node is. This proves the bound, including formulas with constants.
+In particular depth at most $t/8$ or size at most $2^{t/16}$ gives
+$a-b\le 2^{1-t/2}$, since $(3/2)^2\ge2$ and $t$ is divisible
+by $16$ in our application.
+
+\paragraph{Circuits with separators.}
+Suppose deleting at most $k$ vertices in any induced undirected circuit
+subgraph leaves components of at most half its size. Count all $s$
+vertices including sources. Then $D\le(k+1)\lfloor\log s\rfloor$.
+
+Keep an induced graph with violated start and all children just outside
+known nonviolated. Direct edges toward inputs. Use only paths in the
+current graph to define descendants. For a singleton the start must be
+a source, which finishes the search. Otherwise query all separator
+vertices. If none violates, keep the start component. Else take a
+violated separator vertex with no violated separator descendant.
+A source finishes. Otherwise one comparison selects a violated child
+outside the separator. Keep that child and its descendants reachable
+without crossing the separator. Any outgoing edge reaches an old
+excluded child or a separator descendant, both nonviolated. Thus the
+invariant persists. Each continuation stays within one component,
+halving size, so there are at most $\lfloor\log s\rfloor$ rounds.
+A constant positive gap therefore requires $(k+1)\log s=\Omega(t)$.
+
+\paragraph{Boolean formulas.}
+A sharper direct estimate holds for AND and OR. At OR partition accepting
+rows between the children, restricting both to the parent's rejecting
+columns. The two outputs have disjoint row supports. At AND partition
+rejecting columns and apply the same argument to the adjoint. Thus
+\begin{equation}\label{bool}
+ \rho(H)^2\le\rho(H_1)^2+\rho(H_2)^2,\qquad
+ \rho(H)\le \sqrt{s}\,15^{-t/2}
+\end{equation}
+for a formula with $s$ bit or constant leaves. At a shared gate this
+induction counts occurrences in the unfolded tree.
+
+\newpage
+\section{An explicit binary span problem}
+For a binary matrix $A$ with $m$ columns and target $u$ write
+$f_{A,u}(x)=[u\in\Span_{\F_2}\{A_j:x_j=1\}]$. Use sufficiently large
+dyadic $m$, $d=m/32$ and $t=m/4096$. A binary linear encoder
+$C:\F_2^m\to\F_2^h$ is \emph{intersecting} if the images of every two
+nonzero words, possibly equal, share a one. Write $B^\top$ for the
+first $d$ columns of $C$. Use the following columns and target, with
+$b\in\{0,1\}$ in the last two groups.
+\begin{equation}\label{embed}
+ (C_j,0,0),\qquad (e_i,bB_i,0),\qquad(0,b e_k,e_k),
+ \qquad\text{target }(0,0,\ind_d).
+\end{equation}
+Here $j\le m,i\le h,k\le d$ and $B_i$ is column $i$ of $B$.
+Enable only $b=r_i$ in each middle pair and only $b=u_k$ in each last
+pair. The coefficients on the last group must be one. For a coefficient
+vector $z$ supported on enabled data bits, the first block forces
+middle coefficients $Cz$. Thus the remaining condition is exactly
+$Az=u$ with $A=B\operatorname{diag}(r)C$. This realizes $f_{A,u}$.
+
+\paragraph{A good restriction.}
+Choose $r,u$ independently uniformly. For fixed nonzero $\lambda,z$,
+$\lambda^\top Az$ is a fair bit by intersection. Hence $Az$ is uniform
+for each $z\ne0$. Given a fixed set $x$, let $Z$ count the subsets
+of $x$ whose columns sum to $u$. Its mean is $M=2^{|x|-d}$.
+For two distinct subsets, equality of their sums has probability
+$2^{-d}$, and the independent target matches their common sum with
+probability $2^{-d}$. Thus $\operatorname{Var}Z\le M$ and
+$\Pr[Z=0]\le1/M$. Taking the product row law of bias $1/16$ gives
+\[
+  \E_{r,u}\,\mu[f_{A,u}=0]\le2^d(31/32)^m\le2^{-32t}.
+\]
+By Markov the row error exceeds $2^{-16t}$ with probability at most
+$2^{-16t}$. A union bound of $2^{1-d}\sum_{j\le2t}\binom mj
+\le2^{1-d+32t}$ excludes a nonempty short sum equal to zero or any
+short sum equal to $u$, including the empty sum. Fix both successes.
+A uniform $\lambda$ conditioned on $\lambda^\top u=1$ gives fair
+$2t$-wise independent $y_j=[\lambda^\top A_j=0]$ by independence
+of each such column set together with $u$. All these $y$ are negative.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+For $N\ge2^{25}$ take the largest dyadic $m$ with $512m\le N$.
+Use the encoder below. List the data columns in order, then the
+middle pairs, then the last pairs, zero before one in each pair.
+Pad $m+2h+2d\le259m$ bits by zero columns. Use OR below
+the construction range. Span is decidable by elimination.
+Pinning preserves both resources. Mix $\nu$ equally with $\mu$
+conditioned on $f_{A,u}=1$ on the good restriction.
+Conditioning changes acceptance by at most $2^{-16t}$. For $t\ge16$,
+Section~3 bounds accuracy by $1/2+2^{-1-t/4}$. Since $N<1024m$, this
+implies the resource bounds.
+
+\paragraph{Sampling without advice.}
+Draw $r,u$ independently uniformly and set the pairs as above.
+For a positive input draw the $m$ data bits independently with
+bias $1/16$. If the span test fails, substitute the full $N$-bit
+all-ones input. This is positive because the $b=0$ last columns
+sum to the target. For a negative input with $u\ne0$, sample the
+preceding $y$, solving for one pivot bit of $\lambda$. If $u=0$,
+output the full all-zero input. The sampler uses at most
+$1+h+2d+4m$ fair bits and polynomial time.
+
+On each restriction with no forbidden short sum, before replacing
+positive failures the acceptance gap is at most
+$2\cdot16^{t/8}2^{-t}$ by Theorem~\ref{compare} and Section~3.
+The total mass of forbidden restrictions is at most $2^{1-d+32t}$
+and the average cost of replacing failures is at most $2^{-32t}$.
+Their sum with the preceding gap is at most $2^{-t/4}$ for $t\ge16$.
+Taking the balanced mixture proves the sampling assertion.
+\end{proof}
+
+\paragraph{Constructing the encoder.}
+\input{encoder}
+
+\paragraph{Formal verification and the shared-gate bound.}
+For $N\ge2^{25}$, \texttt{SharpSpan.Joint.formula} verifies the
+fixed-restriction distributional bound for the specified matrix,
+including the real comparison inequality, the construction of $C$
+and the padding. This covers depth at most $t/8$ or at most
+$2^{t/16}$ leaves. The companion circuit argument proves
+$2^{\Omega(\sqrt N)}$ gates for this same family using a different
+restriction. The two conclusions appear together in
+\texttt{SharpSpan.Joint.combined}. The computational resource
+bounds, the efficient sampler and the later applications have
+paper proofs. In particular Theorems~\ref{cp} and~\ref{multi},
+Lemma~\ref{divide} and Proposition~\ref{scores} are not formalized.
+The proof complexity bounds of Theorem~\ref{cp} start at
+$n=2^{102}$ variables.
+
+The formal development was checked with Lean 4.28.0 against mathlib
+at the matching release tag. Its main declarations depend only on the
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. A separate statement file restates the
+conclusions using only mathlib definitions. The Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{binary-span}.
+
+\newpage
+\section{Applications to proof complexity}
+\begin{thm}\label{cp}
+For all sufficiently large $n$ there are polynomial-time constructible
+unsatisfiable $3$-CNFs with $n$ total variables and $O(n)$ clauses
+requiring depth $\Omega(n)$ in binary semantic Cutting Planes and in
+Stabbing Planes. Tree-like binary semantic Cutting Planes requires
+$2^{\Omega(n)}$ lines.
+\end{thm}
+
+\paragraph{The contradiction.}
+The appendix gives a binary matrix $M$ and target $\tau$ with $O(m)$
+rows, $\Theta(m)$ columns and $O(m)$ nonzero entries. Its span predicate
+restricts to \eqref{embed} for an intersecting encoder of length $O(m)$.
+The constant $128$ was used only to count bits. Thus Section~4 still
+gives a further restriction on $m$ bits with gap at least $1-2^{-m/256}$.
+Use shared bits $s$ for enabling columns, and disjoint private variables
+for the two assertions
+\[
+  Mc=\tau,\quad c_j\le s_j \quad\text{and}\quad
+  \tau^\top z=1,\quad v=M^\top z,\quad v_j\le1-s_j .
+\]
+Linear equations are binary. The sides contradict by evaluating
+$z^\top Mc$ in two ways. A positive $s$ has a left witness, and a
+negative $s$ has a right witness by extending a basis of its selected
+span. Encode each parity by a chain of XOR gates with four clauses
+per gate forbidding the incorrect triples, with units for constants
+and outputs and two clauses for a copy. Use the clauses
+$(\neg c_j\vee s_j)$ and $(\neg v_j\vee\neg s_j)$ for the inequalities.
+Sparsity counts all auxiliary variables and clauses. Take the largest
+dyadic $m\ge 2^{43}$ with $2^{59}m\le n$ by the appendix.
+Pad to $n$ with private unit clauses. Thus $m=\Theta(n)$, with the
+first padding scale at $2^{102}$.
+
+\paragraph{The input split.}
+Given a positive row and a negative column on the restriction, extend
+them to full shared inputs $s^+,s^-$. Use $s^+$, its left witness and
+the right witness for $s^-$ as one combined assignment. Choose witnesses
+deterministically. Any false clause has to be a right inequality with
+$v_j=1,s^+_j=1$, hence $s^-_j=0$. Pinned bits agree, so such a clause
+identifies a free directed disagreement. Testing any linear inequality
+on this assignment costs one comparison, since its two private
+contributions and the shared bits split by party.
+
+\paragraph{Cutting Planes.}
+Axioms are clause inequalities and Boolean bounds. A line is any real
+linear inequality implied on Boolean points by at most two premises.
+The root $0\ge1$ is false. Every false conclusion has a false premise.
+With falsity in place of violation, the descent and the unbalanced
+tree argument of Section~3 find a false axiom with at most the proof
+depth or, for trees with $s$ leaves, $\lceil\log_{3/2}s\rceil$
+comparisons. Theorem~\ref{compare} proves both bounds.
+
+\paragraph{Stabbing Planes.}
+Follow each split $A\ge b$ versus $A\le b-1$ with one comparison.
+Integrality gives a unique branch. At a leaf the clauses, bounds and
+path inequalities are infeasible over the reals \cite{sp}. Fix Farkas
+multipliers there. The weighted slacks sum to a negative constant.
+Bisect this list by count. Each half-sum is affine and its sign costs
+one comparison. Keep a negative half until one summand remains.
+Bounds and path conditions hold, so the negative slack identifies a
+false clause. At depth $D$ the list has $O(n+D)$ entries. Hence
+$D+O(\log(n+D))=\Omega(n)$, giving linear depth whether $D<n$ or
+$D\ge n$. This yields no exponential size bound for unbalanced trees.
+\newpage
+\section{Unbounded fan-in multislices}
+A \emph{multislice} of width $w$ is a monotone Boolean gate with some
+$k$ such that it is zero below weight $k$ and one above weight $k+w$.
+Within those layers it is arbitrary subject to monotonicity. Width zero
+is a slice. We allow any number of Boolean inputs to such a gate.
+Binary real gates can be mixed in, with Boolean values at all wires
+entering a multislice. A monotone threshold on a wire is harmless.
+
+\begin{thm}\label{multi}
+The same explicit total span family of Theorem~\ref{main} requires
+$2^{\Omega(N/(w+1))}$ leaf occurrences in formulas mixing binary
+monotone real gates with multislices of width at most $w$. The constant
+is uniform in $w$. The bound holds even for accuracy greater than
+$1/2+2^{-c'N}$ for some $c'>0$ under a second balanced distribution
+independent of $w$.
+\end{thm}
+
+For comparison, Beimel and Nir \cite[Theorem 1.1]{bn} obtain the
+exponent $\Omega(N/((w+1)\log^2 N))$ for formulas over multislices
+computing a function in monotone $\mathsf{NP}$. Their size counts all
+gates including inputs.
+The issue with a large gate is how to charge the cost of a violation to
+its children just once each. Dividing by the number of violated children
+does this entry by entry. We need to control the norm of that division.
+
+\begin{lem}\label{divide}
+Let a complex rectangular matrix $M$ have rows labelled by bit strings
+$r$ accepted by one multislice of width $w$, and columns by bit strings
+$c$ rejected by it. Labels may repeat. Then
+\[
+        \|M\|_4\le 6\cdot 2^w \sum_i\|[r_i>c_i]\circ M\|_4 .
+\]
+\end{lem}
+\begin{proof}
+First, entrywise multiplication by $z^{\operatorname{dist}(r,c)}$
+for Hamming distance is contractive in Schatten $4$ for $0\le z\le1$
+and for complex $|z|\le1/2$. It suffices to do one bit. Write the
+matrix as $U+V$ on the matching and differing blocks. The operation
+sends $U+V$ to $U+zV$. For real $z$ in the interval use convexity between $U+V$
+and $U-V$, related by row and column signs.
+
+For complex $z$, put $a=\|U^*V\|_2^2$, $b=\|UV^*\|_2^2$. Expanding
+the squared Frobenius norm of $(U+zV)(U+zV)^*$ gives
+\[
+ \|U+zV\|_4^4=\|U\|_4^4+|z|^4\|V\|_4^4+2|z|^2a
+                  +\|\bar z UV^*+zVU^*\|_2^2 .
+\]
+Indeed the last term is on off-diagonal blocks, orthogonal to the
+diagonal blocks in the expansion. At $z=1$ the last two terms sum to
+at least $2\max(a,b)$, using also the adjoint expansion. At
+$|z|\le1/2$ they sum to at most $|z|^2(2a+4b)\le2\max(a,b)$.
+
+Put $h=|\{i:r_i>c_i\}|$ entrywise, so $h\ge1$ by monotonicity. Write
+$X=h\circ M=\sum_i[r_i>c_i]\circ M$. Form the matrix polynomial
+\[
+ F(z)_{rc}=z^{|r|-k}\,z^{\operatorname{dist}(r,c)}\,
+             z^{k+w-|c|}X_{rc}=z^{w+2h}X_{rc}.
+\]
+The outside exponents are nonnegative by the two layer conditions.
+Those factors act by diagonal contractions. Therefore
+$\|F(z)\|_4\le\|X\|_4$ on both the disk and the interval.
+
+\newpage
+On the disk apply the maximum principle to $F(z)/z^{w+2}$ paired
+with any norm-one dual functional. The singularity at zero is removable.
+For $0\le z\le1/2$ this gives
+$\|F(z)\|_4\le(2z)^{w+2}\|X\|_4$. Entrywise integration yields
+\[
+   M=2\int_0^1 z^{-w-1}F(z)\,dz,\qquad
+   \|M\|_4\le(1+2\ln 2)\,2^w\|X\|_4.
+\]
+Indeed on the first half the scalar integrand is bounded by
+$2^{w+3}z$ times $\|X\|_4$ and on the second by $2^{w+1}/z$ times
+that norm. The triangle inequality finishes the proof.
+\end{proof}
+
+\paragraph{Balancing while retaining masks.}
+Let $G$ be the formula output. Start with $D_G$ from Section~2.
+A subproblem retains the current matrix with all masks imposed so far.
+It has a violated root and some subtrees cut off at nonviolated nodes.
+The invariant holds on its nonzero entries. With $r\ge2$ active leaf
+occurrences, follow any child containing more than $2r/3$ active leaves
+until reaching a node $g$ with more than $2r/3$ but no such child.
+Split the matrix according to whether $g$ is violated.
+
+\begin{itemize}
+\item In the nonviolated part cut off $g$. If $g$ is the root this
+part vanishes. Otherwise fewer than $r/3$ active occurrences remain.
+\item In the violated part, for a binary real gate compare its first
+child and continue with a violated child as in Section~3. For a
+multislice apply Lemma~\ref{divide} to this part, dropping zero rows
+and columns first. Each summand keeps the mask of $g$ and adds the
+violation of one child. Continue at that child. No cut subtree can
+contribute. Each new root has at most $2r/3$ active occurrences.
+\end{itemize}
+
+Here the matrices can overlap, but the sets of active occurrences in
+the recursive calls are disjoint. The nonviolated call uses the leaves
+outside $g$, and each other call uses one distinct child subtree.
+There are at most $s$ nonzero terminal calls from $s$ original leaves,
+and at most $L=\lceil\log_{3/2}s\rceil$ rounds along a path. With
+zero active leaves the matrix vanishes, since descent from a violated
+root must reach a violated active leaf. With one it is the directed
+leaf matrix restricted by the output rectangle and all earlier masks.
+Each round charges at most $6\cdot2^w$ for division and two factors
+of two for comparison masks by Lemma~\ref{triangle} at $p=4$. Thus
+\begin{equation}\label{charge}
+ \|D_G\|_4\le s(24\cdot2^w)^L\max_i\|D_{x_i}\|_4 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{multi}]
+Use a new restriction of \eqref{embed}. Take $T=m/2^{17}$,
+$d'=m/2048=64T$ and row bias $1/1024$. Enable both last-group
+columns above $d'$. Their coefficients sum to one, so each surplus
+middle equation can be satisfied freely. Section~4 applies to the first
+$d'$ rows since
+\[
+  2^{d'}(1-1/2048)^m<2^{-m/5000},\qquad
+  \sum_{j\le2T}\binom mj\le(2^{16}e)^{2T}<2^{36T}.
+\]
+Obtain fair $2T$-wise independent negatives and row error at most
+$2^{-m/10000}$. In Section~2 use cutoff $T$ and
+$\eta_i=(1024x_i-1)/1023$. Cancellation still gives
+$\|D_{x_i}\|_4\le (2^{17}e)^{T/4}1023^{-T/2}<2^{-T/5}$.
+By \eqref{gap} and \eqref{charge} the gap is exponentially small if
+$(w+1)\log s\le T/400$, using $L\le3\log s$ for $s\ge2$ and $L=0$
+for $s=1$. Conditioning the rows as before proves the result.
+\end{proof}
+
+\newpage
+\section{Real leaves with simple cuts}
+Return to $m=4096t$ and bias $1/16$.
+\begin{prop}\label{scores}
+Theorem~\ref{main} holds with any monotone real score $h$ on all bits
+counted as a single leaf, provided every upper cut
+$[h\ge a]$ has an ordinary monotone Boolean formula with at most
+$2^{2t}$ leaves.
+\end{prop}
+Cuts can use different formulas. This property forces monotonicity and
+survives pinning. For example each cut may be a
+positive DNF or a positive CNF of width $w=t/16$, with no term count
+restriction. After removing duplicates it needs at most
+$1+w\sum_{j\le w}\binom mj\le1+w(em/w)^w<2^{2t}$ leaves on the
+free bits. For this example it suffices to check the condition after
+pinning.
+
+\begin{proof}
+By \eqref{bool}, every cut $H$ has $\rho(H)\le2^t15^{-t/2}$.
+A score comparison $h(x)>h(y)$ need not be a rectangle. Replace
+the distinct values on the restricted cube by their ranks starting at
+zero and write these in $m$ bits. Partition the strict comparison by
+the first differing bit, from most significant to least. At a fixed
+position each common prefix gives a rectangle, with a one for the row
+and a zero for the column at that position. Some upper cut accepts
+all its rows and rejects all its columns. Different prefixes at this
+position use disjoint row sets and disjoint column sets. Thus the
+operator norm at this position is the maximum of the block norms.
+Consequently
+\[
+  \|[h(x)>h(y)]\circ K\|_{\op}\le m\,2^t15^{-t/2}.
+\]
+Here $\circ$ denotes entrywise multiplication. The rank after masking
+is at most $2^m$. Take $p=2^{14}$, so $2^{m/p}=2^{t/4}$. The
+Schatten $p$ norm is therefore at most
+$2^{t/4}m\,2^t15^{-t/2}\le2^{-t/2}$ for sufficiently large $t$.
+The transcript argument now ends at a violated score leaf and gives
+\[
+       a-b\le 2p^D2^{-t/2}.
+\]
+Depth $t/64$ or formula size $2^{t/128}$ gives an exponentially small
+upper bound on the gap. This proves the assertion after the same
+conditioning step as before.
+\end{proof}
+
+\paragraph{Relation to earlier bounds.}
+Pitassi and Robere \cite{pr} proved a strongly exponential lower bound
+for ordinary monotone formulas. Their real span programs use linear
+algebra over the reals. The real gates here are arbitrary nondecreasing
+functions. Bonet et al.\ \cite{begj} related real formulas and proof
+trees to comparisons. Applebaum et al.\ \cite{abnpp} obtained
+$2^{\Omega(N/\log^2 N)}$ bounds for formulas over slice gates and
+monotone real gates, for a function in monotone $\mathsf{NP}$. Our point of
+comparison is an exponent linear in the actual number of input bits,
+with one binary column per bit and a specified distributional estimate.
+For Stabbing Planes, \cite[Theorem 3 and Lemma 17]{sp} give depth
+$\Omega(n/\log^2 n)$ and the search reduction. Linear depth for
+semantic Cutting Planes already has a precedent for Tseitin in
+\cite[Theorem 1.6]{fg}. We make no claim of priority.
+
+\paragraph{Limit of the argument.}
+A directed acyclic graph can represent exponentially many paths.
+The proof pays for each comparison on a path, even if the same
+subcircuit is reached under other transcripts. The formula induction
+works because cutting off a subtree removes those occurrences from
+the remaining search. There is no analogous decrease in the number
+of distinct gates for an unrestricted circuit.
+
+\newpage
+\appendix
+\section{Sparse encoding for Theorem~\ref{cp}}
+We give the construction to account for all variables in Section~5.
+Use $d=m/32$. The constants here affect only the proof complexity application.
+\input{sparse}
+
+\newpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{ajpr}
+A.~B. Aleksandrov, S.~Janson, V.~V. Peller and R.~Rochberg.
+\href{https://arxiv.org/pdf/math/0103028\#page=10}{An interesting class of operators with unusual Schatten--von Neumann behavior}.
+Lemma 2.6. arXiv:math/0103028 (2001).
+\bibitem{abnpp}
+B.~Applebaum, A.~Beimel, O.~Nir, N.~Peter and T.~Pitassi.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2022.8}{Secret sharing, slice formulas, and monotone real circuits}. ITCS 2022.
+\bibitem{bn}
+A.~Beimel and O.~Nir.
+\href{https://eccc.weizmann.ac.il/report/2026/213/}{The power of multislices in monotone computation}. ECCC TR26-213 (2026).
+\bibitem{sp}
+P.~Beame, N.~Fleming, R.~Impagliazzo, A.~Kolokolova, D.~Pankratov,
+T.~Pitassi and R.~Robere.
+\href{https://arxiv.org/abs/1710.03219}{Stabbing Planes}. ITCS 2018 and extended version.
+\bibitem{begj}
+M.~L. Bonet, J.~L. Esteban, N.~Galesi and J.~Johannsen.
+\href{https://www.cs.upc.edu/~bonet/revistas/siam4.pdf}{On the relative complexity of resolution refinements and cutting planes proof systems}.
+SIAM J. Comput. 30 (2000).
+\bibitem{fg}
+N.~Fleming, M.~G\"o\"os, R.~Impagliazzo, T.~Pitassi, R.~Robere,
+L.-Y.~Tan and A.~Wigderson.
+\href{https://www.cs.toronto.edu/~noahfleming/papers/StabbingPlanes2.pdf}{On the power and limitations of branch and cut}. 2021.
+\bibitem{pr}
+T.~Pitassi and R.~Robere.
+\href{https://www.cs.toronto.edu/~toni/Papers/rp-stoc17.pdf}{Strongly exponential lower bounds for monotone computation}. STOC 2017.
+\bibitem{rvw}
+O.~Reingold, S.~Vadhan and A.~Wigderson.
+\href{https://arxiv.org/abs/math/0406038}{Entropy waves, the zig-zag graph product, and new constant-degree expanders}. Annals of Mathematics 155 (2002).
+\bibitem{ss}
+M.~Sipser and D.~A.~Spielman.
+\href{https://courses.grainger.illinois.edu/cs598sgt/sp2015/expandersIT.pdf}{Expander codes}. IEEE Trans. Information Theory 42 (1996).
+\end{thebibliography}
+\endgroup
+\end{document}
