@@ -29,7 +29,7 @@ lake build
 
 The build prints the axioms used by the main declarations. They should be `propext`, `Classical.choice` and `Quot.sound` only.
 
-All six projects were built this way on 16 December 2026 with Lean 4.28.0 and mathlib commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`, using a prebuilt copy of mathlib in place of `lake exe cache get`. Each build completed without errors or warnings and printed the three standard axioms for the declarations in the table. Earlier, the main modules were also replayed with `leanchecker`.
+All six projects were built this way on 16 December 2026 with Lean 4.28.0 and mathlib commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`, using a prebuilt copy of mathlib in place of `lake exe cache get`. In addition, `cube-bernstein` was built from a fresh clone exactly as described above, including the cache download, with the official Lean 4.28.0 release. Each build completed without errors or warnings and printed the three standard axioms for the declarations in the table. Earlier, the main modules were also replayed with `leanchecker`.
 
 `binary-span/check.py`, `binary-span/encoder.py`, `dnf-generator/seed_check.py` and `cube-bernstein/check.py` are small finite checks. The first two need only the Python standard library.
 
