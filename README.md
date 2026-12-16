@@ -4,6 +4,17 @@ Papers by Bart Cortooms (ORCID 0009-0008-6990-7790) with their LaTeX sources and
 
 Each directory is a Lake project pinned to Lean 4.28.0 and mathlib v4.28.0.
 
+## Where to start
+
+Two results are the main ones.
+
+- **[Near-optimal bounded independence for constant-depth circuits](near-optimal-independence)** ([PDF](near-optimal-independence/independence.pdf), [what the Lean statements say](near-optimal-independence/STATEMENTS.md)). For fixed depth `d`, independence of order `log^(d-1)(m) · [(log log m)² + log(1/ε)]` fools circuits with `m` gates. The best earlier exponent we found was `3d + O(1)` (Tal, 2017); the lower bound is `log^(d-1)(m) · log(1/ε)`.
+- **[Ackermann bounds for the Chow parameters of polynomial thresholds](chow-all-degrees)** ([PDF](chow-all-degrees/chow-degrees.pdf), [what the Lean statements say](chow-all-degrees/STATEMENTS.md)). Matching upper and lower bounds, on the same row of the Ackermann function, for how closely the low-degree Fourier coefficients of a bounded function can match those of a far-away degree-`d` threshold function. Diakonikolas and Kane, who proved an upper bound of this type, stated that they believed the truth was quasi-polynomial.
+
+Two further results answer questions that others have recorded as open: the [short seed for DNFs](dnf-generator) ([statements](dnf-generator/STATEMENTS.md)) and the [Bernstein–Markov inequality on the cube](cube-bernstein) ([statements](cube-bernstein/STATEMENTS.md)). The remaining papers are earlier or supporting work.
+
+In each project the files named `Expected*.lean` state the main theorems using only mathlib and a few short definitions, separately from the proofs. The `STATEMENTS.md` notes map those definitions to the standard ones and list what is not covered by Lean. The notes were written by an AI system as an aid; no specialist has audited the statements.
+
 ## Status
 
 | Directory | Paper | Main result | Checked in Lean | Written proof only |
