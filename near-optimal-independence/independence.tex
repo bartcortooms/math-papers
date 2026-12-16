@@ -1,0 +1,1786 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{104C59}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Near-optimal bounded independence for constant-depth circuits}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\DT}{\operatorname{DT}}
+\newcommand{\En}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Hi}{\Pi^{+}}
+\newcommand{\nb}{\nabla}
+\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}{Corollary}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\ifdefined\reviewlayout\pagestyle{empty}\fi
+\begin{document}
+\noindent{\color{ink}\huge\bfseries Near-optimal bounded independence\\[2pt]for constant-depth circuits\par}
+\vspace{7pt}
+\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
+\medskip
+\noindent
+For every fixed depth $d\ge2$, every $q$-wise independent distribution on
+$n$ fair bits fools every AND/OR circuit of depth $d$ with $m$ gates to
+error $\eps$, where
+$q=O_d\bigl(\ln^{d-1}(2m)\,[(\ln\ln(4m))^2+\ln(1/\eps)]\bigr)$.
+Negations are free and input literals are not charged, so $q$ does not
+depend on $n$. The same conclusion holds for every distribution whose
+parities on at most $q$ coordinates have bias at most $\gamma$, where
+$\ln(1/\gamma)=O_d(q\ln\ln(4m))$. At fixed error the order of $q$ is within
+the factor $(\ln\ln(4m))^2$ of the lower bound given by parity. For every
+fixed depth, with a constant depending on $d$, this gives a bound of the
+form asked for in Open Problem~2.4 of Hatami and Hoza \cite{hh} and in a
+question of Harsha and Srinivasan \cite{hs}. The
+sufficient values of $q$ and $\gamma$ are given with explicit constants,
+which are sufficient and not optimized. The fixed-error theorem at exact
+matching, with constants of its own, and the key lemma, a simultaneous
+bound for mixed Fourier derivatives of the children of the output gate,
+are verified in Lean; the all-error and small-bias theorems are written
+proofs.
+
+\sectiontitle{1\quad Statements}
+\paragraph{Conventions.}
+We work on the cube $\{-1,1\}^n$ and write $[n]$ for the set of
+coordinates. For $S\subseteq[n]$ put $\chi_S(x)=\prod_{j\in S}x_j$.
+Throughout, $Q$ is the uniform law on $\{-1,1\}^n$, called the fair law.
+For a real function $h$ on the cube and a probability law $R$ on the cube
+write $h_R(S)=\E_R h\chi_S$, and $\widehat h(S)=h_Q(S)$ for the Fourier
+coefficients. The characters $\chi_S$ are an orthonormal basis of $L^2(Q)$,
+and $\chi_S\chi_U=\chi_{S\triangle U}$. The degree of $h$ is the largest
+$|S|$ with $\widehat h(S)\ne0$. For sign vectors $x,v$ we write $xv$ for
+the coordinatewise product. All logarithms are natural and written $\ln$.
+
+For $\gamma\ge0$ and an integer $q\ge1$, a probability law $P$ on
+$\{-1,1\}^n$ has \emph{bias at most $\gamma$ through order $q$} if
+\[
+ |\E_P\chi_S|\le\gamma\qquad\text{for all }S\subseteq[n]\text{ with }1\le|S|\le q .
+\]
+The law $P$ is \emph{$q$-wise independent} if every set of at most $q$
+coordinates is uniformly distributed under $P$. Expanding the indicator of
+an assignment $v$ on a set $S$ as $\prod_{j\in S}(1+v_jx_j)/2$ shows that
+$P$ is $q$-wise independent if and only if it has bias $0$ through order
+$q$.
+
+A \emph{circuit} has AND and OR gates of unbounded fan-in. The inputs of a
+gate are other gates, literals and constants. A literal is the indicator
+of $x_j=1$ or of $x_j=-1$ for one coordinate $j$. Negations are free, and
+gates may be shared. The \emph{size} is the number of AND and OR gates.
+Literals, constants, negations and wires are not counted. The \emph{depth}
+is the largest number of AND and OR gates on a path. A circuit computes a
+function $F\colon\{-1,1\}^n\to\{0,1\}$. A law $P$ \emph{$\eps$-fools} $F$ if
+$|\E_PF-\E_QF|\le\eps$.
+
+\paragraph{Parameters.}
+Fix integers $d\ge2$ and $m\ge2$ and a real $0<\eps<1/2$. Put
+\begin{equation}\label{par1}
+ s=d-1,\qquad L=\lceil\ln(100m/\eps)\rceil,\qquad
+ \ell=\lceil\ln(100/\eps)\rceil ,
+\end{equation}
+\begin{equation}\label{par2}
+ C_d=\max\bigl\{25^s\,210^{s-1},\ 4(212+2s)\,2^{19s}\,2^{s-1}\bigr\},\qquad
+ W=\lceil C_dL^s\rceil,\qquad H=\sum_{i=1}^{2W}\frac1i ,
+\end{equation}
+\begin{equation}\label{par3}
+ \xi=\frac{e^{-11}}{420},\qquad C=\frac{2304^2}{\xi},\qquad C_1=64C,\qquad
+ C_*=\max\bigl\{210\cdot2^{17},\ (64C_1)^2\bigr\}.
+\end{equation}
+The second entry in the maximum defining $C_d$ is the larger one. For an
+integer $k\ge W$ put
+\begin{equation}\label{par4}
+ J=2k+W,\qquad q=2J,\qquad
+ \gamma_k=\exp\bigl[-500(d+1)\,J\ln(2L)\bigr].
+\end{equation}
+These quantities depend on $d$, $m$, $\eps$ and $k$ only. They do not
+depend on $n$, on the circuit or on the distribution. The integers $k_1$
+and $k_2$ defined in Theorems~\ref{fixed} and~\ref{all}(a) below satisfy
+$k_1\ge W$ and $k_2\ge W$, because $C_1\ge1$, $C_*\ge1$, $H\ge1$ and
+$\eps<1$. So \eqref{par4} applies with $k=k_1$ and with $k=k_2$.
+
+\begin{thm}[fixed error]\label{fixed}
+Let $d,m\ge2$ and $0<\eps<1/2$, and let
+\[
+ k_1=\Bigl\lceil(32C_1)^2\,\frac{WH^2}{\eps^2}\Bigr\rceil,\qquad
+ q_1=4k_1+2W .
+\]
+For every $n$, every $q_1$-wise independent distribution on $\{-1,1\}^n$
+$\eps$-fools every circuit of depth at most $d$ and size at most $m$. For
+fixed $d$ and $\eps$,
+\[
+ q_1=O_{d,\eps}\bigl(\ln^{d-1}(2m)\,(\ln\ln(4m))^2\bigr).
+\]
+\end{thm}
+
+\begin{thm}[all errors]\label{all}
+Let $d,m\ge2$ and $0<\eps<1/2$. Define $q_2$ as follows.
+\begin{itemize}
+\item[(a)] If $1/m\le\eps<1/2$, let
+$k_2=\lceil C_*W(H^2+\ell)\rceil$ and $q_2=4k_2+2W$.
+\item[(b)] If $0<\eps<1/m$, let
+$T=2^{19d}\ln^{d-1}(4m+4)$, $C_0=28(2m+1)^d$,
+$w=\lceil4T\ln(2C_0/\eps)\rceil$ and $q_2=2w$.
+\end{itemize}
+For every $n$, every $q_2$-wise independent distribution on $\{-1,1\}^n$
+$\eps$-fools every circuit of depth at most $d$ and size at most $m$.
+There is a constant $c_d$ depending only on $d$ with
+\begin{equation}\label{order}
+ q_2\le c_d\,\ln^{d-1}(2m)\,\bigl[(\ln\ln(4m))^2+\ln(1/\eps)\bigr].
+\end{equation}
+\end{thm}
+
+\begin{thm}[small bias]\label{bias}
+Let $d,m\ge2$ and $0<\eps<1/2$.
+\begin{itemize}
+\item[(i)] Let $k=k_1$, or let $1/m\le\eps$ and $k=k_2$. Every law on
+$\{-1,1\}^n$ with bias at most $\gamma_k$ through order $q=4k+2W$
+$\eps$-fools every circuit of depth at most $d$ and size at most $m$.
+\item[(ii)] Let $T,C_0,w$ be as in Theorem~\ref{all}(b), for any
+$0<\eps<1/2$. Every law on $\{-1,1\}^n$ with bias at most
+$\gamma=\bigl(\eps/(2(C_0+4)(2T)^w)\bigr)^2$ through order $2w$
+$\eps$-fools every such circuit.
+\end{itemize}
+For the choices of Theorem~\ref{all}, namely $(k_2,\gamma_{k_2})$ when
+$\eps\ge1/m$ and $(w,\gamma)$ of \emph{(ii)} when $\eps<1/m$, the bias
+satisfies $\ln(1/\gamma)\le c_d'\,q_2\ln\ln(4m)$ with $c_d'$ depending only
+on $d$. For $k=k_1$ the same holds with a constant depending on $d$ and
+$\eps$.
+\end{thm}
+Theorems~\ref{fixed} and~\ref{all} are the case of bias zero in
+Theorem~\ref{bias}. We state them separately because for exact
+independence the central estimate is the Lean-verified
+Lemma~\ref{sim}, whereas for nonzero bias its analogue is proved in
+writing (Proposition~\ref{energy}). A version of Theorem~\ref{fixed} with
+other constants has in addition been formalized as a whole; see
+Section~9.
+
+\begin{cor}[the exponent question]\label{open}
+Fix $d\ge2$. There is a constant $c_d''$ such that for all $m\ge2$ and
+$0<\eps<1/2$, every $q$-wise independent distribution with
+\[
+ q\ge c_d''\,\ln^{d}(2m)\,\ln(1/\eps)
+\]
+$\eps$-fools every circuit of depth at most $d$ and size at most $m$. If
+moreover $\ln(1/\eps)\ge(\ln\ln(4m))^2$, then
+$q\ge 2c_d\ln^{d-1}(2m)\ln(1/\eps)$ suffices. Uniformly in the depth, for
+all $d,m\ge2$ and $0<\eps<1/2$ it suffices that
+\begin{equation}\label{crude}
+ q\ge\bigl(2^{24}\ln(2m)\bigr)^d\,\ln(1/\eps).
+\end{equation}
+\end{cor}
+The first two bounds follow from \eqref{order}, because
+$(\ln\ln(4m))^2\le\ln(2m)$ and $\ln(1/\eps)>\ln2$. Open Problem~2.4 of
+Hatami and Hoza \cite{hh} reads: ``Show that for every $m,d\in\mathbb N$
+and $\varepsilon>0$, there exists a value
+$k=(\log m)^{d+O(1)}\log(1/\varepsilon)$ such that every $k$-wise uniform
+distribution fools depth-$d$ size-$m$ $\mathrm{AC}^0$ circuits with error
+$\varepsilon$.'' Corollary~\ref{open} gives this for every fixed depth,
+with a constant depending on $d$. For fixed depth it also gives the
+exponent $d+O(1)$ asked about in the remark after Corollary~12 of Harsha
+and Srinivasan \cite{hs}, and the exponent $d-1$ asked about there
+whenever $\ln(1/\eps)\ge(\ln\ln(4m))^2$. The constants $c_d$ and $c_d''$
+depend on $d$. The open problem quantifies over the depth as well. For
+that reading we have only the cruder bound \eqref{crude}, with an absolute
+base but with $\ln^d$ in place of $\ln^{d-1}$. It is proved in Section~6
+from the preliminary estimate of Proposition~\ref{trunc} and is of the
+same order as the bound in \cite{cd}. Let $c>0$. If $m\ge5$ and
+$d\le c\log_2\log_2m$, then $\ln(2m)\le\log_2m$ and
+$2^{24d}\le(\log_2m)^{24c}$, so the right side of \eqref{crude} is at most
+$(\log_2m)^{d+24c}\ln(1/\eps)$. In this range of depths the bound
+\eqref{crude} is therefore of the literal form
+$(\log m)^{d+O(1)}\log(1/\eps)$. For larger depths we do not claim a
+bound of that literal form with an absolute multiplier.
+
+\paragraph{The lower bound.}
+For fixed $d\ge2$, parity on $\Theta_d(\ln^{d-1}m)$ bits has a depth-$d$
+circuit with at most $m$ gates, and conditioning the fair law on the value
+of that parity preserves all proper marginals. Hence independence of
+order $\Omega_d(\ln^{d-1}m)$ is necessary at any fixed error below $1/2$.
+The necessity of this order goes back to an example of Mansour reported
+by Luby and Veli\v{c}kovi\'c \cite{lv}; see also \cite[Section~5]{cd}.
+With the dependence on the error, the known lower bound is
+$\Omega((\log m)^{d-1}\log(1/\eps))$. At fixed error Theorem~\ref{fixed}
+exceeds the lower bound by the factor $O_{d,\eps}((\ln\ln(4m))^2)$.
+
+\paragraph{Constants.}
+The constants in \eqref{par1}--\eqref{par4} are sufficient for the proof
+below. No attempt was made to optimize them, and they are large. For
+example $C_2=4\cdot214\cdot2^{19}=448790528$ and $C>10^{14}$.
+
+\sectiontitle{2\quad Overview of the proof}
+After a normalization the circuit is a disjunction
+$F=\bigvee_{i=1}^Nf_i$ of $N\le2m+1$ children of depth at most $d-1$. Let
+$a_i=f_i\prod_{j<i}(1-f_j)$ be the indicator that $f_i$ is the first true
+child, and let $g=1-F$ be the indicator that all children are false. The
+$a_i$ have disjoint supports and $\sum_ia_i=F$.
+
+\emph{A two-sided comparison.} For a cutoff $\phi$ on the Fourier levels,
+equal to $1$ through level $k$ and to $0$ beyond level $2k$, let
+$K_Rh=\sum_S\phi(|S|)h_R(S)\chi_S$. The bilinear quantity
+$\E_PF\,K_Qg-\E_QF\,K_Pg$ equals $\E_PF-\E_QF$ up to a term controlled by
+the bias. It therefore suffices to bound $\E_RF\,K_{R'}g$ for the two
+orderings $(R,R')$ of $P$ and $Q$. Here $F$ and $g$ have disjoint supports,
+so without the cutoff the quantity would vanish.
+
+\emph{A commutator.} On the support of $a_i$ replace $f_i$ by its
+truncation $p_i=\Pi_Wf_i$ to degree $W\approx C_d\ln^{d-1}(m/\eps)$. Since
+$f_ig=0$, what remains is $\sum_i\E_Ra_i\,[p_iK_{R'}g-K_{R'}(p_ig)]$. Multiplying
+by $\chi_U$ moves a Fourier level $|S|$ to $|S\triangle U|=|S|+|U|-2|S\cap
+U|$. Expanding this shift of the cutoff into mixed finite differences
+writes the commutator as a sum over pairs $(a,b)$ of
+\[
+ \sum_{|A|=a}M_{A,b}p_i\cdot Y_{A,b},\qquad
+ M_{A,b}p=\sum_{U\supseteq A}\binom{|U|}{b}\widehat p(U)\chi_U .
+\]
+The second factor $Y_{A,b}$ carries a difference of $\phi$ of order
+$a+b$ and does not depend on the child. A cutoff built from $2W$ uniform
+variables has differences of order $r$ of size $(2H/k)^rr!$.
+
+\emph{The simultaneous derivative lemma.} After the Cauchy--Schwarz
+inequality one needs the mean of
+$\max_i\sum_{|A|=a}|M_{A,b}p_i|^2$, with the maximum inside the
+expectation, because the child is selected by the input. Bounding each
+child separately would cost a factor $N$. Lemma~\ref{sim} gives the
+bound $(CW/r)^{a+2b}$, $r=a+b$. Its proof perturbs the input by random sign
+flips on a random set of density $\xi r/W$ and reads off Chebyshev
+coefficients in the mean of the flips. A coefficient of order $j$
+vanishes when the restricted child has a shallow decision tree. Moments of
+order about $L/j$ of these bounded quantities transfer from $Q$ to $P$,
+and a moment of that order pays for the maximum over $N\le e^{2L}$
+children.
+
+\emph{Inputs.} The lemma has three hypotheses on the children:
+a restriction hypothesis, mean-square approximation of every shifted
+child by its truncation under $P$, and closeness under $P$ and $Q$ of
+means of products of at most $2L$ shifts of one child. The first is a
+switching argument. The other two follow from the single-layer expansion
+of \cite{cd} and Tal's Fourier bounds \cite{tal}. A product of shifts of
+one child is again a circuit of depth $d-1$.
+
+\emph{Parameters.} With $\theta=C_1H\sqrt{W/k}$ each pair $(a,b)$ costs at
+most $\theta^{a+b}$. Taking $k\approx WH^2/\eps^2$ gives error $\eps$, with
+$q=2(2k+W)$. For the logarithmic dependence on $1/\eps$ one takes
+$k\approx W(H^2+\ell)$ and uses that both factors of each pairing are
+concentrated on Fourier levels above $k-W$. A second switching argument
+shows that the functions involved have exponentially small mass there.
+For $\eps<1/m$ the preliminary bound of order
+$\ln^{d-1}(2m)\ln(m/\eps)$ already has the required order.
+
+\sectiontitle{3\quad The simultaneous derivative lemma}
+\paragraph{Statement.}
+Let $I$ be a finite nonempty index set. For a set $A\subseteq[n]$, an
+integer $b\ge0$ and a real function $p$ on the cube put
+\begin{equation}\label{marked}
+ M_{A,b}\,p(x)=\sum_{U\supseteq A}\binom{|U|}{b}\widehat p(U)\chi_U(x),
+ \qquad
+ \En_{a,b}(p;x)=\sum_{|A|=a}\bigl(M_{A,b}\,p(x)\bigr)^2 ,
+\end{equation}
+with $\binom jb=0$ for $j<b$. For $x\in\{-1,1\}^n$ and
+$\Lambda\subseteq[n]$, the \emph{restriction of $f$ at $x$ with free set
+$\Lambda$} is $f$ on the subcube of all $y$ with $y_j=x_j$ for
+$j\notin\Lambda$. A decision tree for it queries coordinates of
+$\Lambda$, no coordinate twice on a path, and its depth is the largest
+number of queries on a path. Write $\DT(f_{x,\Lambda})$ for the least
+depth of such a tree. A \emph{$\lambda$-mask} is a random subset of $[n]$
+containing each coordinate independently with probability $\lambda$.
+
+\begin{lem}[simultaneous derivative lemma]\label{sim}
+Let $\alpha\ge0$, $0<\eta\le1/2$ and $0<\tau\le1$ satisfy
+$\alpha\tau\le e^{-11}$ and $\eta\tau\le e^{-11}$. Let $1\le L\le W$ be
+integers, let $|I|\le e^{2L}$, and let $P$ be a probability law on
+$\{-1,1\}^n$ under which every set of at most $2W$ coordinates is
+uniformly distributed. For $i\in I$ let $f_i\colon\{-1,1\}^n\to\{0,1\}$
+and let $p_i$ be a real function of degree at most $W$. Assume for
+every $i$:
+\begin{list}{}{\setlength{\labelwidth}{5.4em}\setlength{\leftmargin}{6.2em}\setlength{\labelsep}{0.8em}\setlength{\itemsep}{2pt}\setlength{\topsep}{3pt}}
+\item[\emph{(Approx)}] for every fixed sign vector $v$,
+ $\ \E_{x\sim P}\bigl(p_i(xv)-f_i(xv)\bigr)^2\le\bigl(e^{-200L}\bigr)^2$;
+\item[\emph{(Joint)}] for every $1\le c\le2L$ and all fixed sign vectors
+ $v_1,\dots,v_c$, repetitions allowed,
+ \[
+  \Bigl|\E_{x\sim P}\prod_{l=1}^cf_i(xv_l)-\E_{x\sim Q}\prod_{l=1}^cf_i(xv_l)\Bigr|
+  \le e^{-200L};
+ \]
+\item[\emph{(Restricted)}] for every real $0\le\lambda\le2\eta L/W$, with
+ $x\sim Q$ and an independent $\lambda$-mask $\Lambda$,
+ \[
+  \Pp\bigl[\DT\bigl((f_i)_{x,\Lambda}\bigr)>\lfloor\alpha L\rfloor\bigr]\le e^{-200L}.
+ \]
+\end{list}
+Then for all integers $a,b\ge0$ with $r=a+b\ge1$,
+\begin{equation}\label{simbound}
+ \E_{x\sim P}\,\max_{i\in I}\,\En_{a,b}(p_i;x)\ \le\
+ \Bigl(\frac{C_{\rm L}W}{r}\Bigr)^{a+2b},\qquad
+ C_{\rm L}=\frac{20736}{\eta\tau}.
+\end{equation}
+\end{lem}
+This is the Lean theorem \texttt{Witness.simultaneous}, whose statement
+is spelled out in the module \texttt{ExpectedWitness}; see Section~9. The
+maximum over the children is inside the expectation, and the constant
+does not depend on $n$, $I$, $L$, $W$, $P$ or the functions. We use the
+instance $\alpha=210$, $\eta=1/2$, $\tau=e^{-11}/210$, which is the Lean
+theorem \texttt{Witness.circuit\_scale}. For it
+\begin{equation}\label{CL}
+ \eta\tau=\xi=\frac{e^{-11}}{420},\qquad
+ C_{\rm L}=\frac{20736}{\xi}\le C ,
+\end{equation}
+with $\xi$ and $C$ as in \eqref{par3}, the restriction hypothesis asks for
+depth at most $210L$ at every $\lambda\le L/W$, and \eqref{simbound} holds
+a fortiori with $C$ in place of $C_{\rm L}$.
+
+We do not reprove Lemma~\ref{sim}. The rest of this section follows the
+route of the Lean proof. It serves two purposes. It explains the lemma,
+and it proves in writing two statements that the Lean theorem does not
+export and that Sections~6 and~7 need: a bound on individual Chebyshev
+coefficients for an arbitrary selector (Proposition~\ref{coef}) and the
+conclusion \eqref{simbound} when exact matching is replaced by a small
+bias (Proposition~\ref{energy}).
+
+\paragraph{Noise, auxiliary signs and a grid.}
+Let $\Lambda\subseteq[n]$, $z\in\{-1,1\}^n$ and $u\in[-1/2,1/2]$. Let $V$
+be a random sign vector with $V_j=1$ for $j\notin\Lambda$ and with
+independent entries of mean $u+z_j/2$ for $j\in\Lambda$. For a real
+function $h$ on the cube put
+\begin{equation}\label{Phi}
+ \Phi_h(x,\Lambda,z;u)=\E_V\,h(xV)
+ =\sum_S\widehat h(S)\chi_S(x)\prod_{j\in S\cap\Lambda}\Bigl(u+\frac{z_j}2\Bigr).
+\end{equation}
+It is a polynomial in $u$. If $h$ is Boolean and
+$\DT(h_{x,\Lambda})<j$, then the restricted function is a polynomial of
+degree less than $j$ in the coordinates of $\Lambda$, so
+$\Phi_h(x,\Lambda,z;\cdot)$ has degree less than $j$.
+
+Let $\psi_j$ be the polynomial with $\psi_j(\tfrac12\cos\vartheta)=\cos(j\vartheta)$,
+so that $\psi_0=1$, $\psi_1(u)=2u$ and
+$\psi_{j+1}(u)=4u\,\psi_j(u)-\psi_{j-1}(u)$. For $0\le\sigma\le2W$ let
+$\vartheta_\sigma=2\pi\sigma/(2W+1)$ and $u_\sigma=\tfrac12\cos\vartheta_\sigma$.
+For $0\le j\le W$ and a real function $G$ on $[-1/2,1/2]$ define
+\[
+ b_j(G)=\sum_{\sigma=0}^{2W}w_{j,\sigma}\,G(u_\sigma),\qquad
+ w_{j,\sigma}=\frac{(2-\one_{j=0})\cos(j\vartheta_\sigma)}{2W+1}.
+\]
+Then $\sum_\sigma|w_{j,\sigma}|\le2$. Since
+$\sum_\sigma\cos(l\vartheta_\sigma)$ equals $2W+1$ when $2W+1$ divides $l$
+and $0$ otherwise, the product formula for cosines gives
+$b_j(\psi_{j'})=\one_{j=j'}$ for $0\le j,j'\le W$. Hence for a polynomial
+$G$ of degree at most $W$,
+\begin{equation}\label{cheb}
+ G=\sum_{j=0}^{W}b_j(G)\,\psi_j,\qquad
+ b_j(G)=0\ \text{ if }\deg G<j .
+\end{equation}
+For a $\delta$-mask $\Lambda$ and independent fair signs $z$ put
+\begin{equation}\label{Bj}
+ \cB_j(h;x)=\E_{\Lambda,z}\bigl|b_j\bigl(\Phi_h(x,\Lambda,z;\cdot)\bigr)\bigr|^2 .
+\end{equation}
+For fixed $x$ the square root of $\cB_j(h;x)$ is a seminorm in $h$. For
+Boolean $h$ we have $|\Phi_h|\le1$ and so $\cB_j(h;x)\le4$.
+
+For a real function $h$ on the cube write
+$A(h)=\sum_S|\widehat h(S)|$.
+
+\begin{prop}[coefficient bounds]\label{coef}
+Let $1\le L\le W$, $1\le N\le e^{2L}$, let $f_1,\dots,f_N$ be Boolean
+functions and $p_1,\dots,p_N$ polynomials of degree at most $W$ with
+$\|p_i\|_{L^2(Q)}\le2$. Let $R$ be a probability law on the cube such
+that \emph{(Approx)} and \emph{(Joint)} hold with $R$ in place of $P$,
+and assume \emph{(Restricted)} with $\alpha=210$, $\eta=1/2$. Assume
+also that there is $\beta\ge0$ with
+\begin{equation}\label{gramhyp}
+ \E_R\mathfrak p^2\le\E_Q\mathfrak p^2+\beta A(\mathfrak p)^2\ \text{ for all polynomials $\mathfrak p$ of degree
+ at most $W$},\qquad \beta\max_iA(p_i)^2\le e^{-200W}.
+\end{equation}
+Let $1\le r\le2W$ and $\delta=\xi r/W$ in \eqref{Bj}. Then for every map
+$x\mapsto i(x)\in\{1,\dots,N\}$ and every $0\le j\le W$,
+\begin{equation}\label{A}
+ \E_{x\sim R}\,\cB_j\bigl(p_{i(x)};x\bigr)\le
+ \begin{cases}64,& j<r,\\[1pt] 64\cdot512^{-j},& j\ge r.\end{cases}
+\end{equation}
+\end{prop}
+If every set of at most $2W$ coordinates is uniform under $R$, then
+\eqref{gramhyp} holds with $\beta=0$, and in particular it holds for
+$R=Q$. In that case \eqref{A} follows from the Lean theorem
+\texttt{Witness.selected}, an internal step of the proof of
+Lemma~\ref{sim}, with the parameters supplied by \texttt{Witness.scale}
+and the grid constructed in \texttt{grid\_exists}. The theorem
+\texttt{selected} itself is stated for an abstract grid and an abstract
+density.
+\begin{proof}
+\emph{Passing to the Boolean children.} Fix $j$ and $i$. By the
+definition of $b_j$, the bound $\sum_\sigma|w_{j,\sigma}|\le2$ and the
+Cauchy--Schwarz inequality,
+\[
+ \bigl|b_j(\Phi_{p_i-f_i}(x,\Lambda,z;\cdot))\bigr|^2
+ \le2\sum_\sigma|w_{j,\sigma}|\,\E_{V}\,(p_i-f_i)(xV)^2 ,
+\]
+where $V$ has the law in \eqref{Phi} with $u=u_\sigma$. For each fixed
+value of $V$ the mean over $x\sim R$ of $(p_i-f_i)(xV)^2$ is at most
+$e^{-400L}$ by (Approx). Hence $\E_R\cB_j(p_i-f_i;x)\le4e^{-400L}$. By the
+seminorm property and by summing this error over all children,
+\begin{equation}\label{lift}
+ \E_R\cB_j(p_{i(x)};x)\le2\,\E_R\cB_j(f_{i(x)};x)+8Ne^{-400L}
+ \le2\,\E_R\cB_j(f_{i(x)};x)+8e^{-398L}.
+\end{equation}
+For $j<r$ use $\cB_j(f_i;x)\le4$. This gives the first case of \eqref{A}.
+
+\emph{The middle range $r\le j\le L$.} Put $\nu=\lceil L/j\rceil$. Then
+$L\le j\nu<2L$ and $2\nu\le2L$. Fix $i$ and write $f=f_i$. By
+\eqref{cheb} and the remark after \eqref{Phi}, the coefficient
+$b_j(\Phi_f(x,\Lambda,z;\cdot))$ vanishes when $\DT(f_{x,\Lambda})<j$, and
+it is at most $2$ in absolute value. Hence
+\[
+ \cB_j(f;x)\le4\,\Pp_\Lambda\bigl[\DT(f_{x,\Lambda})\ge j\bigr].
+\]
+Realize the $\delta$-mask as $\Lambda=\Lambda_1\cap\Lambda_2$ with an
+$(L/W)$-mask $\Lambda_1$ and an independent $\lambda_2$-mask $\Lambda_2$,
+where $\lambda_2=\xi r/L$. Let
+$\Upsilon(x,\Lambda_1)=\Pp_{\Lambda_2}[\DT(f_{x,\Lambda_1\cap\Lambda_2})\ge j]$.
+By Jensen's inequality, at each fixed $x$,
+\[
+ \cB_j(f;x)^\nu\le4^\nu\bigl(\E_{\Lambda_1}\Upsilon(x,\Lambda_1)\bigr)^\nu
+ \le4^\nu\,\E_{\Lambda_1}\Upsilon(x,\Lambda_1)^\nu .
+\]
+Call $(x,\Lambda_1)$ good if $\DT(f_{x,\Lambda_1})\le D$ with $D=210L$. By
+(Restricted) at $\lambda=L/W$ the pair is good except with probability
+$e^{-200L}$ under $x\sim Q$. For a good pair fix a tree of depth at most
+$D$ for $f_{x,\Lambda_1}$. A tree for $f_{x,\Lambda_1\cap\Lambda_2}$ is
+obtained by answering each query of a coordinate outside $\Lambda_2$ with
+the corresponding entry of $x$. If it has a path with at least $j$
+queries, record the positions on the original path of the first $j$
+queries of coordinates in $\Lambda_2$ and the answers to them. There are
+at most $\binom Dj2^j$ records. A record together with $x$ determines
+the $j$ distinct coordinates queried at the recorded positions, by
+walking down the original tree with the entries of $x$ at unrecorded
+positions. These $j$ coordinates all lie in $\Lambda_2$, an event of
+probability $\lambda_2^j$. Therefore, for a good pair,
+\[
+ \Upsilon(x,\Lambda_1)\le\binom Dj(2\lambda_2)^j\le\Bigl(\frac{2eD\lambda_2}{j}\Bigr)^j
+ =\Bigl(\frac{420\,e\,\xi\,r}{j}\Bigr)^j\le e^{-10j},
+\]
+because $420e\xi=e^{-10}$ and $r\le j$. For other pairs use $\Upsilon\le1$. Thus
+\begin{equation}\label{fairmoment}
+ \E_{x\sim Q}\,\cB_j(f_i;x)^\nu\le4^\nu\bigl(e^{-10j\nu}+e^{-200L}\bigr).
+\end{equation}
+Now expand $\cB_j(f_i;x)^\nu$, using $\nu$ independent copies of
+$(\Lambda,z)$ and, in each copy, two independent copies of the average
+over $\sigma$ and $V$. It is a signed average, of total absolute weight at
+most $4^\nu$, of products $\prod_{l=1}^{2\nu}f_i(xv_l)$ with shifts $v_l$
+that do not depend on $x$. By (Joint), the means of each such product
+under $R$ and under $Q$ differ by at most $e^{-200L}$. With
+\eqref{fairmoment} and $e^{-200L}\le e^{-10j\nu}$, which holds because
+$j\nu<2L$,
+\[
+ \E_{x\sim R}\,\cB_j(f_i;x)^\nu\le4^\nu\bigl(e^{-10j\nu}+2e^{-200L}\bigr)
+ \le3\cdot4^\nu e^{-10j\nu}.
+\]
+For a selector we bound the $\nu$th moment of the selected term by the
+sum over all children and take the $\nu$th root. Since
+$N^{1/\nu}\le e^{2L/\nu}\le e^{2j}$,
+\[
+ \E_R\cB_j(f_{i(x)};x)\le\Bigl(\sum_{i=1}^N\E_R\cB_j(f_i;x)^\nu\Bigr)^{1/\nu}
+ \le(3N)^{1/\nu}\,4e^{-10j}\le12e^{-8j}.
+\]
+By \eqref{lift}, $\E_R\cB_j(p_{i(x)};x)\le24e^{-8j}+8e^{-398L}\le32e^{-8j}
+\le64\cdot512^{-j}$, as $512<e^8$.
+
+\emph{The high range $j\ge r$, $L<j\le W$.} By \eqref{Phi},
+\[
+ b_j\bigl(\Phi_{p_i}(x,\Lambda,z;\cdot)\bigr)=\sum_{|S|\le W}\widehat p_i(S)\,\mu_S\,\chi_S(x),
+ \qquad \mu_S=b_j\Bigl(u\mapsto\prod_{l\in S\cap\Lambda}\bigl(u+\tfrac{z_l}2\bigr)\Bigr).
+\]
+Here $|\mu_S|\le2$, and $\mu_S=0$ unless $|S\cap\Lambda|\ge j$, by
+\eqref{cheb}. For fixed $\Lambda,z$ this is a polynomial in $x$ of degree
+at most $W$ whose Fourier coefficients sum in absolute value to at most
+$2A(p_i)$. By \eqref{gramhyp}, Parseval's identity and a union bound over
+the $j$-subsets of $S$,
+\[
+ \E_R\cB_j(p_i;x)\le4\sum_S\widehat p_i(S)^2\,\Pp_\Lambda\bigl[|S\cap\Lambda|\ge j\bigr]
+ +4\beta A(p_i)^2
+ \le16\Bigl(\frac{eW\delta}{j}\Bigr)^j+4e^{-200W}.
+\]
+Summing over all children bounds the selected term. Here
+$eW\delta/j=e\xi r/j\le e^{-10}$ and $N\le e^{2L}\le e^{2j}$, and
+$j\le W$. Hence
+$\E_R\cB_j(p_{i(x)};x)\le16e^{-8j}+4e^{-198j}\le64\cdot512^{-j}$.
+\end{proof}
+
+\begin{prop}[energy bound from coefficient bounds]\label{energy}
+Under the hypotheses of Proposition~\ref{coef}, for all integers
+$a,b\ge0$ with $r=a+b\ge1$,
+\begin{equation}\label{energybound}
+ \E_{x\sim R}\,\max_{1\le i\le N}\En_{a,b}(p_i;x)\le
+ \Bigl(\frac{20736\,W}{\xi\,r}\Bigr)^{a+2b}\le\Bigl(\frac{CW}{r}\Bigr)^{a+2b}.
+\end{equation}
+\end{prop}
+\begin{proof}[Proof (the remaining steps of the Lean route)]
+If $r>2W$ then $a>W$ or $b>W$, and every $M_{A,b}p_i$ with $|A|=a$
+vanishes because $p_i$ has degree at most $W$. Let $1\le r\le2W$ and
+$\delta=\xi r/W$.
+
+\emph{Auxiliary signs.} For $|A|=a$ put
+$F_{i,A}(x;\varsigma)=\sum_{U\supseteq A}\widehat p_i(U)\chi_U(x)\varsigma^{|U|-a}$.
+The mean over $z$ of $\chi_A(z)\prod_{l\in U\cap\Lambda}(u+z_l/2)$ is
+$2^{-a}u^{|U\cap\Lambda|-a}$ if $A\subseteq U\cap\Lambda$ and zero
+otherwise. Averaging over the $\delta$-mask gives, by \eqref{Phi}, the
+polynomial identity
+\begin{equation}\label{aux}
+ \E_{\Lambda,z}\,\chi_A(z)\,\Phi_{p_i}(x,\Lambda,z;u)
+ =\Bigl(\frac\delta2\Bigr)^aF_{i,A}(x;1-\delta+\delta u).
+\end{equation}
+Let $\kappa_{i,A,j}(x)=b_j\bigl(u\mapsto F_{i,A}(x;1-\delta+\delta u)\bigr)$.
+Apply $b_j$ to \eqref{aux}. The mean over $z$ on the left vanishes unless
+$A\subseteq\Lambda$, an event of probability $\delta^a$. By the
+Cauchy--Schwarz inequality over $\Lambda$,
+\[
+ \Bigl(\frac\delta2\Bigr)^{2a}\kappa_{i,A,j}(x)^2\le
+ \delta^a\,\E_\Lambda\Bigl|\E_z\,\chi_A(z)\,b_j\bigl(\Phi_{p_i}(x,\Lambda,z;\cdot)\bigr)\Bigr|^2 .
+\]
+Summing over $|A|=a$ and using Bessel's inequality in $z$,
+\begin{equation}\label{extract}
+ \sum_{|A|=a}\kappa_{i,A,j}(x)^2\le4^a\delta^{-a}\,\cB_j(p_i;x).
+\end{equation}
+
+\emph{Reconstruction weights.} Since $(1+\delta y)^aF_{i,A}(x;1+\delta y)
+=\sum_{U\supseteq A}\widehat p_i(U)\chi_U(x)(1+\delta y)^{|U|}$, the
+coefficient of $y^b$ in this polynomial is $\delta^bM_{A,b}p_i(x)$. By
+\eqref{cheb}, $F_{i,A}(x;1-\delta+\delta u)=\sum_{j\le W}\kappa_{i,A,j}(x)\psi_j(u)$
+as polynomials in $u$. Substituting $u=1+y$,
+\begin{equation}\label{recon}
+ \delta^bM_{A,b}\,p_i(x)=\sum_{j=0}^W\omega_{a,b,j}\,\kappa_{i,A,j}(x),\qquad
+ \omega_{a,b,j}=[y^b]\,(1+\delta y)^a\psi_j(1+y),
+\end{equation}
+where $[y^b]$ denotes the coefficient of $y^b$. The weights do not depend
+on $i$, $x$ or $A$. The coefficients of $\psi_j(1+y)$ sum in absolute
+value to at most $9^j$: this holds for $\psi_0(1+y)=1$ and
+$\psi_1(1+y)=2+2y$, and the recurrence
+$\psi_{j+1}(1+y)=(4+4y)\psi_j(1+y)-\psi_{j-1}(1+y)$ multiplies the bound by
+at most $8+\tfrac19\le9$. Hence $|\omega_{a,b,j}|\le2^a9^j$.
+
+\emph{Summation.} By \eqref{recon}, the triangle inequality in the
+Euclidean norm over $A$, and \eqref{extract},
+\[
+ \En_{a,b}(p_i;x)^{1/2}\le4^a\delta^{-a/2-b}\sum_{j=0}^W9^j\,\cB_j(p_i;x)^{1/2}.
+\]
+Let $i(x)$ be an index maximizing $\En_{a,b}(p_i;x)$. Taking the
+$L^2(R)$ norm and applying \eqref{A},
+\[
+ \Bigl(\E_R\max_i\En_{a,b}(p_i;x)\Bigr)^{1/2}
+ \le4^a\delta^{-a/2-b}\Bigl(8\sum_{j<r}9^j+8\sum_{j\ge r}\Bigl(\frac{9}{\sqrt{512}}\Bigr)^j\Bigr)
+ \le4^a\delta^{-a/2-b}\cdot4\cdot9^r .
+\]
+The first sum is $(9^r-1)/8$ and the second is at most $1$, since
+$9/\sqrt{512}<2/5$. Finally $4^a\cdot4\cdot9^r\le144^r\le144^{a+2b}$ and
+$\delta^{-1}=W/(\xi r)$, which gives \eqref{energybound} after squaring.
+The last inequality there is \eqref{CL}.
+\end{proof}
+For a law $R$ that matches $Q$ on all sets of at most $2W$ coordinates,
+Proposition~\ref{energy} is Lemma~\ref{sim} for $\alpha=210$, $\eta=1/2$,
+apart from the hypothesis $\|p_i\|_{L^2(Q)}\le2$, which then follows from
+(Approx). In the Lean development the middle range is the two-stage
+thinning with Jensen's inequality above, the grid is the one above, the
+identity \eqref{aux} and the inequality \eqref{extract} are a separate
+finite extraction theorem, and \eqref{recon} is proved from the Chebyshev
+recurrence. The general constants $\alpha,\eta,\tau$ enter as follows:
+the primary mask has density $2\eta L/W$, it is thinned at rate
+$\tau r/(2L)$, and $\delta=\eta\tau r/W$.
+
+\sectiontitle{4\quad The three inputs for circuits}
+\paragraph{Normalization.}
+A circuit is in \emph{negation normal form} if it has no negations, so
+that all negations sit in the literals. Given any circuit of size at most
+$m$, keep for each gate both the gate and its dual, in which AND and OR
+are exchanged and the inputs complemented. This \emph{doubled circuit}
+is in negation normal form, has at most $2m$ gates and the same depth,
+and the complement of each of its gates is again one of its gates.
+
+\begin{lem}[normalization]\label{norm}
+Let $d,m\ge2$ and let $F_0$ be computed by a circuit of depth at most $d$
+and size at most $m$. Then one of $F_0$, $1-F_0$ is constant or equals
+$F=\bigvee_{i=1}^Nf_i$ with $1\le N\le2m+1$, where each $f_i$ is either
+\begin{itemize}
+\item[\emph{(i)}] computed by a circuit in negation normal form of depth
+at most $s=d-1$ with at most $2m$ gates whose output gate is an AND, or
+\item[\emph{(ii)}] an OR of literals on distinct coordinates, for at most
+one index $i$.
+\end{itemize}
+The functions $g=1-F$ and $a_i=f_i\prod_{j<i}(1-f_j)$ are computed by
+circuits in negation normal form of depth at most $d+1$ with at most
+$2m+3$ gates.
+\end{lem}
+\begin{proof}
+Form the doubled circuit and propagate constants. If the output is a
+constant there is nothing to do, and if it is a literal take $N=1$ and
+case (ii). If the output gate is an AND, pass to the complement, whose
+output gate is the dual OR. Replace every input of the output gate that is
+an OR gate by the inputs of that gate, and repeat. Delete repeated
+inputs. If the inputs contain two complementary literals the function is
+constant. The remaining inputs are AND gates of the doubled circuit and
+literals on distinct coordinates. The AND gates are distinct gates lying
+strictly below the output gate, so there are at most $2m$ of them and
+each has depth at most $d-1$. Group all literals into one child. For $g$
+use the dual of the output gate. For $a_i$ use one new AND gate whose
+inputs are $f_i$ and the duals of the $f_j$ with $j<i$; the child of type
+(ii) and its dual account for two further gates.
+\end{proof}
+Complementing $F_0$ does not change $|\E_PF_0-\E_QF_0|$, and a constant
+is fooled by every law. In the rest of the paper $F=\bigvee_{i\le N}f_i$,
+$g$ and $a_i$ are as in Lemma~\ref{norm}. Then
+\begin{equation}\label{disjoint}
+ \sum_ia_i=F,\qquad a_if_i=a_i,\qquad f_ig=0,\qquad a_ia_j=0\ \ (i\ne j).
+\end{equation}
+
+\paragraph{Switching for one ordered list.}
+A \emph{labelled list} is a sequence of terms $t_1,\dots,t_K$, each a
+conjunction of literals on distinct coordinates, with labels
+$\beta_1,\dots,\beta_K$ and a default label. Its value at an input is the
+label of the first satisfied term, or the default label if no term is
+satisfied. Its width is the largest number of literals in a term. A
+disjunction of terms is the case of labels $1$ and default $0$. A
+\emph{$\lambda$-restriction} leaves each coordinate free independently
+with probability $\lambda$ and fixes every other coordinate to an
+independent fair sign. This is the restriction at a fair point $x$ whose
+free set is a $\lambda$-mask.
+
+The next lemma is a form of H\aa stad's switching lemma \cite{has}. We
+prove it by an encoding argument, because Section~6 needs it for lists
+with labels.
+
+\begin{lem}[scan bound]\label{scan}
+Let a labelled list have width at most $\varpi\ge1$, let $0\le\lambda<1$
+and let $D_0\ge1$ be an integer. Under a $\lambda$-restriction, the
+decision tree for the restricted list that is constructed in the proof
+has depth at least $D_0$ with probability at most
+\[
+ \sum_{l\ge D_0}\Bigl(\frac{8\varpi\lambda}{1-\lambda}\Bigr)^l .
+\]
+\end{lem}
+\begin{proof}
+Use the following tree. Take the first term none of whose literals is
+false under the current partial assignment. If there is none, output the
+default label. If all its literals are true, output its label. Otherwise
+query all its free coordinates, a \emph{batch}, and repeat with the
+answers fixed. This tree computes the restricted list, since every
+earlier term is falsified.
+
+Suppose the tree of a restriction $\rho$ has depth $l\ge D_0$. Choose a
+longest path by a fixed rule. Let its batches be $B_1,\dots,B_c$, queried
+at the terms $t_{i_1},\dots,t_{i_c}$. The batches are disjoint and
+contain $l$ coordinates in total. Let $\rho'$ agree with $\rho$ except
+that each coordinate of $B_j$ is fixed to the value that satisfies its
+literal in $t_{i_j}$. Record, for each queried coordinate in order, the
+position of its literal in its term, one bit marking the end of a batch,
+and the answer along the path. There are at most $(4\varpi)^l$ records.
+
+The pair $(\rho',\text{record})$ determines $\rho$. Indeed, every term
+before $t_{i_1}$ has a literal that is false under $\rho$, hence under
+$\rho'$, and $t_{i_1}$ is satisfied by $\rho'$. So $t_{i_1}$ is the first
+term satisfied by $\rho'$, and the record identifies $B_1$ inside it.
+Change the coordinates of $B_1$ to their recorded answers. The resulting
+restriction agrees with $\rho$ followed by the answers on $B_1$, except
+that $B_2,\dots,B_c$ are fixed to satisfying values. As before, the
+terms before $t_{i_2}$ are falsified by coordinates that are no longer
+changed, and $t_{i_2}$ is the first satisfied term. Continue through all
+batches, then set the $l$ recorded coordinates free.
+
+The probability of $\rho$ is $(2\lambda/(1-\lambda))^l$ times that of
+$\rho'$. Summing over records and over $\rho'$, the probability that the
+depth equals $l$ is at most $(4\varpi)^l(2\lambda/(1-\lambda))^l$. Sum over
+$l\ge D_0$.
+\end{proof}
+A decision tree of depth at most $D$ for a Boolean function expresses it
+as a disjunction of the conjunctions along its accepting paths, and its
+complement as a disjunction of the conjunctions along its rejecting
+paths. Both have width at most $D$.
+
+\begin{lem}[restriction hypothesis]\label{restr}
+Let $s\ge1$ and $L\ge1$ be integers and let $f$ be computed by a circuit
+in negation normal form of depth at most $s$ with at most $G$ gates,
+where $\ln G\le L$. Let $W\ge25^s\,210^{s-1}L^s$. Then for every real
+$0\le\lambda\le L/W$, under a $\lambda$-restriction,
+\[
+ \Pp\bigl[\DT(f\text{ restricted})>210L\bigr]\le e^{-200L}.
+\]
+This is \emph{(Restricted)} of Lemma~\ref{sim} with $\alpha=210$,
+$\eta=1/2$.
+\end{lem}
+\begin{proof}
+Put $D=210L$. Give literals and constants height $0$ and a gate height
+one more than the largest height of its inputs. The output has height at
+most $s$. Apply $s$ successive restrictions, each on the coordinates
+still free: the first with survival probability $1/25$ and the others
+with survival probability $1/(25D)$. Say that a gate of height $j$
+\emph{fails} if after the first $j$ restrictions its function has no
+decision tree of depth at most $D$.
+
+Consider a gate of height $j$ and condition on the first $j-1$
+restrictions being such that no gate of smaller height fails. Each input
+of the gate is then a literal, a constant or a function with a decision
+tree of depth at most $D$. If the gate is an OR, write each input as a
+disjunction of accepting paths. The gate becomes a disjunction of terms
+of width at most $\varpi$, where $\varpi=1$ if $j=1$ and $\varpi=D$ otherwise. If the
+gate is an AND, do the same for its complement with rejecting paths. The
+$j$th restriction has survival probability $1/(25\varpi)$, for which
+$8\varpi\lambda/(1-\lambda)\le1/3$. By Lemma~\ref{scan} the gate fails with
+conditional probability at most
+$\sum_{l>D}3^{-l}=\tfrac12\,3^{-D}$. A further restriction does not
+increase decision tree depth, so a gate that has not failed stays
+shallow. Bounding the probability that some gate fails by the sum over
+gates of the probability that it is a failing gate of least height,
+\[
+ \Pp[\text{some gate fails}]\le\tfrac12\,G\,3^{-210L}\le e^{L-230L}\le e^{-200L}.
+\]
+The composition of the $s$ restrictions is a $\lambda_0$-restriction with
+$\lambda_0=25^{-s}D^{1-s}=25^{-s}(210L)^{1-s}\ge L/W$. For
+$0\le\lambda\le\lambda_0$, a $\lambda$-restriction is a
+$\lambda_0$-restriction followed by a $(\lambda/\lambda_0)$-restriction of
+the free coordinates, which does not increase the depth.
+\end{proof}
+
+\paragraph{Tal's Fourier bounds.}
+Recall $A(h)=\sum_S|\widehat h(S)|$ from Section~3. For a function $h$
+on the cube write also
+\[
+ A_j(h)=\sum_{|S|=j}|\widehat h(S)|,\qquad A_{\le k}(h)=\sum_{j\le k}A_j(h),
+\]
+so that $A(h)=\sum_jA_j(h)$. Then $A(h_1h_2)\le A(h_1)A(h_2)$. For integers $d'\ge1$ and $M\ge2$ put
+\begin{equation}\label{Tdef}
+ T(d',M)=2^{19d'}\ln^{d'-1}(2M).
+\end{equation}
+\begin{lem}[Tal \cite{tal}]\label{tal}
+Let $G\colon\{-1,1\}^n\to\{0,1\}$ be computed by a circuit of depth at
+most $d'\ge1$ and size at most $M\ge2$, and let $T=T(d',M)$. For every
+integer $j\ge1$,
+\begin{equation}\label{talbound}
+ \sum_{|S|\ge j}\widehat G(S)^2\le2e^{-j/T},\qquad A_j(G)\le2(2T)^j .
+\end{equation}
+Moreover $A_0(G)\le1$.
+\end{lem}
+\begin{proof}
+The doubled circuit is in negation normal form and has an even number
+$M'\le2M$ of gates. Propagate constants. This does not increase the
+number of gates. Let $d_0\le d'$ be the depth of the result. If no gate
+remains, as is the case when $M'=0$, then $G$ is a constant or a literal
+$(1\pm x_i)/2$. Then $A_1(G)\le\tfrac12$, the
+squared tail at $j=1$ is at most $\tfrac14\le2e^{-1/T}$, and both
+quantities vanish for $j\ge2$.
+
+Otherwise $M'\ge2$, since $M'$ is even. Tal counts gates and measures depth by the longest
+path. His theorems \cite[Theorem~3.9]{tal} and
+\cite[Theorem~5.15(3)]{tal} are proved for layered circuits, in which the
+literals are at the bottom and every gate takes its inputs from the layer
+immediately below it. Our circuits let literals, and gates of smaller
+height, enter a gate at any height. We therefore pass to a layered
+circuit. Define heights as in the proof of Lemma~\ref{restr}. For each
+gate $\mathsf g$ of height $j\ge2$ that has literal inputs, replace these
+inputs by one new gate of the same type as $\mathsf g$ whose inputs are
+these literals, followed by a chain of $j-2$ gates of fan-in one. Above
+each gate of height $j\le d_0-2$ add a chain of $d_0-1-j$ gates of fan-in
+one, and let every gate of height $j'>j+1$ that has this gate as an input
+take instead the gate of the chain at height $j'-1$. A gate of fan-in one
+computes its input. The new circuit is layered, computes the same
+function, has depth $d_0$, and has at most $2d_0M'$ gates, since at most
+$(d_0-1)+(d_0-2)$ gates were added for each old gate. Applied to it, the
+two theorems give, for the $\pm1$-valued function $1-2G$, the bounds
+$2e^{-j/T'}$ for the squared tail and $2(2T')^j$ for the level sum, where
+\[
+ T'=(\log_2e)\,60d_0\,192^{d_0-1}\bigl(\log_2(2d_0M')\bigr)^{d_0-1}
+ \le60d'\,(\log_2e)^{d'}\,576^{d'-1}\ln^{d'-1}(2M)\le T .
+\]
+For the first inequality, $d_0\le M'$ because the gates on a path are
+distinct, so
+$\log_2(2d_0M')\le1+2\log_2M'\le3\log_2M'\le3(\log_2e)\ln(2M)$, and
+$\ln(2M)\ge1$. For the second, $60d'(\log_2e)^{d'}576^{d'-1}\le2^{19d'}$:
+at $d'=1$ the left side is less than $87$, and increasing $d'$ by one
+multiplies it by at most $2\cdot576\cdot\log_2e<1663<2^{19}$. Both bounds
+increase with $T'$. The nonconstant coefficients of $G$ are $-\tfrac12$
+times those of $1-2G$. Finally $A_0(G)=|\E_QG|\le1$ in all cases.
+\end{proof}
+
+\paragraph{Truncation under small bias.}
+Let $\Pi_w$ denote the orthogonal projection in $L^2(Q)$ onto polynomials
+of degree at most $w$. The next proposition is the preliminary bound. Its
+proof uses the expansion of \cite{cd}: the two identities
+\cite[(1)]{cd}, the single-layer formula of \cite[Lemma~2]{cd}, and the
+count of paths with literals ordered last from \cite[Section~3]{cd}. That
+paper treats laws that match a product law exactly and bounds the fair
+mean of a polynomial majorant. Here we need in addition the sum of the
+absolute Fourier coefficients of the same majorant, which is not stated
+there, so we give the whole argument.
+
+\begin{prop}[truncation at every degree]\label{trunc}
+Let $f\colon\{-1,1\}^n\to\{0,1\}$ be computed by a circuit of depth at
+most $d'\ge1$ and size at most $M\ge2$. Let $w\ge1$ be an integer and
+\[
+ T=T(d',2M+2)=2^{19d'}\ln^{d'-1}(4M+4),\qquad C_0=28(2M+1)^{d'} .
+\]
+If $P$ has bias at most $\gamma\le1$ through order $2w$, then
+\begin{align}
+ \|f-\Pi_wf\|_{L^2(P)}&\le C_0e^{-w/(4T)}+C_0(2T)^w\sqrt\gamma,\label{B1}\\
+ |\E_Pf-\E_Qf|&\le C_0e^{-w/(4T)}+(C_0+4)(2T)^w\sqrt\gamma .\label{B2}
+\end{align}
+\end{prop}
+\begin{proof}
+For real functions $f,b$ put $\Delta(f,b)=f\,\Pi_wb-\Pi_w(fb)$. Then
+$\Delta(f,1)=f-\Pi_wf$, and
+\begin{equation}\label{rec}
+ \Delta(1-f,b)=-\Delta(f,b),\qquad \Delta(f_1f_2,b)=f_1\Delta(f_2,b)+\Delta(f_1,f_2b).
+\end{equation}
+For a coordinate $i$ let $R_ib=\sum_{|S|=w,\,i\notin S}\widehat b(S)\chi_S$.
+Expanding $b$ in characters, the terms of $x_i\Pi_wb-\Pi_w(x_ib)$ that do
+not cancel are those with $|S|=w$, $i\notin S$, and those with
+$|S|=w+1$, $i\in S$. This gives $\Delta(x_i,b)=x_iR_ib-R_i(x_ib)$. A literal
+$y$ on coordinate $i$ equals $(1\pm x_i)/2$, so by linearity
+\begin{equation}\label{leaf}
+ \Delta(y,b)=y\,R_ib-R_i(yb),\qquad
+ \Delta(y,b)^2\le2(R_ib)^2+2(R_i(yb))^2 .
+\end{equation}
+
+\emph{Expansion.} Pass to the doubled circuit, which has at most $2M$
+gates, delete repeated inputs of each gate, replace a gate with two
+complementary inputs by a constant, and propagate constants. If the
+circuit has collapsed to a constant or a literal, then $f=\Pi_wf$ and
+$|\E_Pf-\E_Qf|\le\gamma/2$, so \eqref{B1} and \eqref{B2} hold. Otherwise
+write an AND as the
+product of its inputs and an OR as one minus the product of the
+complements of its inputs, and order each product with the gates first
+and the literals last. By \eqref{rec}, for an ordered product,
+\[
+ \Delta\Bigl(\prod_{l}h_l,\,b\Bigr)=\sum_l\Bigl(\prod_{l'<l}h_{l'}\Bigr)\,
+ \Delta\Bigl(h_l,\ b\prod_{l'>l}h_{l'}\Bigr).
+\]
+Apply this recursively to $\Delta(f,1)$ down to the literals. The result
+is
+\begin{equation}\label{expansion}
+ f-\Pi_wf=\sum_\pi c_\pi\,\Delta(y_\pi,b_\pi),
+\end{equation}
+where $\pi$ runs over the paths from the output gate to a literal input,
+$y_\pi$ is that literal, $|c_\pi|\le1$ pointwise, and $b_\pi$ is the
+product, over the gates on the path, of the factors that come later in
+the order than the input through which the path continues. Each such
+factor is a gate of the doubled circuit, or a literal. So $b_\pi$ and
+$y_\pi b_\pi$ are Boolean functions computed, with sharing, by the doubled
+circuit and one new AND gate. They have depth at most $d'$ and at most
+$2M+1$ gates.
+
+\emph{Mandatory literals.} Let $t_\pi$ be the number of literals that
+follow $y_\pi$ at the last gate of $\pi$. They are on $t_\pi$ distinct
+coordinates, and $b_\pi$ vanishes unless they take a prescribed pattern.
+Thus $b_\pi$ is the indicator of the pattern times the restriction $b'$
+of $b_\pi$ to the pattern, and the two factors depend on disjoint sets of
+coordinates. The same holds for $y_\pi b_\pi$. The restriction is again
+computed by a circuit of depth at most $d'$ with at most $2M+1$ gates. Let
+$\tilde b$ be $b_\pi$ or $y_\pi b_\pi$. Every Fourier coefficient of the
+pattern indicator has absolute value $2^{-t_\pi}$, so by
+Lemma~\ref{tal} with size bound $2M+2$,
+\begin{equation}\label{abslevel}
+ A_w(\tilde b)=2^{-t_\pi}\sum_{l=0}^{\min(t_\pi,w)}\binom{t_\pi}{l}A_{w-l}(b')
+ \le2(2T)^w\Bigl(\frac{1+(2T)^{-1}}2\Bigr)^{t_\pi}\le2(2T)^w\Bigl(\frac34\Bigr)^{t_\pi}.
+\end{equation}
+Also $\E_Q\tilde b^2\le2^{-t_\pi}$, so by Lemma~\ref{tal} again
+\begin{equation}\label{sqlevel}
+ \sum_{|S|=w}\widehat{\tilde b}(S)^2\le\min\bigl(2^{-t_\pi},2e^{-w/T}\bigr)
+ \le\sqrt2\,2^{-t_\pi/2}e^{-w/(2T)} .
+\end{equation}
+
+\emph{Counting.} Put $\varkappa_\pi=2^{-t_\pi/4}$. A path is determined by its
+sequence of at most $d'$ gates and by $t_\pi$, since each gate has each
+input once and the literals of the last gate have distinct numbers of
+successors. There are at most $(2M+1)^{d'}$ sequences, so
+\[
+ \bar\varkappa:=\sum_\pi \varkappa_\pi\le\frac{(2M+1)^{d'}}{1-2^{-1/4}}\le7(2M+1)^{d'} .
+\]
+
+\emph{One majorant.} Let $i$ be the coordinate of $y_\pi$ and put
+$\Gamma_\pi=2(R_ib_\pi)^2+2(R_i(y_\pi b_\pi))^2$. By \eqref{expansion},
+\eqref{leaf} and the Cauchy--Schwarz inequality with weights $\varkappa_\pi$,
+\[
+ (f-\Pi_wf)^2\le\Gamma:=\bar\varkappa\sum_\pi\frac{\Gamma_\pi}{\varkappa_\pi}.
+\]
+The polynomial $\Gamma$ has degree at most $2w$. By \eqref{sqlevel},
+$\E_Q\Gamma_\pi\le4\sqrt2\,\varkappa_\pi^2e^{-w/(2T)}$. By \eqref{abslevel}, the
+submultiplicativity of $A$ and $(3/4)^2\le2^{-1/2}$,
+$A(\Gamma_\pi)\le16(2T)^{2w}\varkappa_\pi^2$. Hence, with $C_0=4\cdot7(2M+1)^{d'}$,
+\[
+ \E_Q\Gamma\le4\sqrt2\,\bar\varkappa^2e^{-w/(2T)}\le C_0^2e^{-w/(2T)},\qquad
+ A(\Gamma)\le16\,\bar\varkappa^2(2T)^{2w}\le C_0^2(2T)^{2w}.
+\]
+
+\emph{Transfer.} For a polynomial $\mathfrak p$ of degree at most $2w$, expanding
+in characters gives $|\E_P\mathfrak p-\E_Q\mathfrak p|\le\gamma A(\mathfrak p)$. Applied to $\Gamma$,
+\[
+ \E_P(f-\Pi_wf)^2\le\E_P\Gamma\le C_0^2e^{-w/(2T)}+\gamma\,C_0^2(2T)^{2w},
+\]
+which gives \eqref{B1}. For the mean, $\E_Q\Pi_wf=\E_Qf$ and
+$|\E_P\Pi_wf-\E_Q\Pi_wf|\le\gamma\sum_{j=1}^wA_j(f)\le4\gamma(2T)^w$ by
+Lemma~\ref{tal}. With $|\E_P(f-\Pi_wf)|\le\|f-\Pi_wf\|_{L^2(P)}$ and
+$\gamma\le\sqrt\gamma$ this gives \eqref{B2}.
+\end{proof}
+
+\paragraph{The inputs at the parameters of Section~1.}
+Recall \eqref{par1}--\eqref{par4}. Put
+\begin{equation}\label{MB}
+ M=1+4mL,\qquad T_j=2^{19j}(2L)^{j-1},\qquad B=4\,(2T_{d+1})^J .
+\end{equation}
+\begin{lem}[inputs]\label{inputs}
+Let $d,m\ge2$, $0<\eps<1/2$, let $k\ge W$ be an integer and $J,\gamma_k$
+as in \eqref{par4}. Let $P$ have bias at most $\gamma\le\gamma_k$ through
+order $2J$ and put $t=\sqrt\gamma$. Let $F=\bigvee_{i\le N}f_i$, $g$,
+$a_i$ be as in Lemma~\ref{norm} and $p_i=\Pi_Wf_i$. Then:
+\begin{itemize}
+\item[\emph{(a)}] $L\ge6$, $N\le e^{2L}$, $J\ge3W\ge3L$, and
+$tB^2\le e^{-200J}$.
+\item[\emph{(b)}] Each $f_i$ satisfies \emph{(Restricted)} with
+$\alpha=210$, $\eta=1/2$, that is, the conclusion of Lemma~\ref{restr}.
+The same holds for each shifted child $x\mapsto f_i(xv)$.
+\item[\emph{(c)}] For $R\in\{P,Q\}$, every $i$ and every fixed $v$,
+$\ \|p_i(\cdot\,v)-f_i(\cdot\,v)\|_{L^2(R)}\le e^{-210L}$.
+\item[\emph{(d)}] For every $i$, every $1\le c\le2L$ and all fixed
+$v_1,\dots,v_c$,
+$\ |(\E_P-\E_Q)\prod_{l\le c}f_i(xv_l)|\le e^{-200L}$.
+\item[\emph{(e)}] $A(p_i)\le B$, $A_{\le J}(a_i)\le B$ and
+$A_{\le J}(g)\le B$ for every $i$.
+\end{itemize}
+In particular \emph{(Approx)} and \emph{(Joint)} of Lemma~\ref{sim} hold
+for $P$ and for $Q$.
+\end{lem}
+\begin{proof}
+(a) Since $100m/\eps>400$ we have $L\ge6$ and $e^L\ge200m$, so
+$N\le2m+1\le e^{2L}$. Also $J=2k+W\ge3W$ and $W\ge L$. For the last
+claim,
+\[
+ \ln B=\ln4+J\bigl[(19d+20)\ln2+d\ln(2L)\bigr]\le23(d+1)\,J\ln(2L),
+\]
+because $\ln(2L)\ge\ln12>2$. Hence
+$tB^2\le\exp[-(250-46)(d+1)J\ln(2L)]\le e^{-200J}$.
+
+(b) By Lemma~\ref{norm} each child is computed in negation normal form
+with depth at most $s$ and at most $G=2m+1$ gates, and $\ln G\le L$. A
+shift only exchanges literals. Since $W\ge C_dL^s\ge25^s210^{s-1}L^s$,
+Lemma~\ref{restr} applies.
+
+\emph{A common estimate.} Let $f$ be any Boolean function computed by a
+circuit of depth at most $s$ and size at most $M$. Apply
+Proposition~\ref{trunc} with $d'=s$ and $w=W$. Since $m\le e^L/200$ and
+$L\ge6$, we have $4M+4=8+16mL\le e^{2L}$ and $2M+1\le e^{2L}$. Hence
+$T(s,2M+2)\le T_s$ and $C_0+4\le32e^{2sL}\le e^{(2s+1)L}$. By
+\eqref{par2}, $W\ge4(212+2s)\,T_sL$, so the first term of \eqref{B1} and
+\eqref{B2} is at most $e^{(2s+1)L-(212+2s)L}=e^{-211L}$. For the second
+term, $(2T_s)^W\le B$ and $tB\le e^{-200J}\le e^{-600W}$, so it is at
+most $e^{(2s+1)L-600W}\le e^{-211L}$. The bias of $P$ is required through
+order $2W\le2J$. Thus
+\begin{equation}\label{common}
+ \|f-\Pi_Wf\|_{L^2(P)}\le e^{-210L},\qquad|\E_Pf-\E_Qf|\le e^{-210L},
+\end{equation}
+and the first bound also holds under $Q$, which has bias zero.
+
+(c) Since $\chi_S(xv)=\chi_S(v)\chi_S(x)$, the projection $\Pi_W$
+commutes with the shift by $v$, so $p_i(xv)=(\Pi_Wf_i^v)(x)$ with
+$f_i^v(x)=f_i(xv)$. The shifted child has the same depth and size as
+$f_i$, at most $2m\le M$ gates. Apply \eqref{common} to $f_i^v$. No
+invariance of $P$ under shifts is used.
+
+(d) Let $f_i$ be of type (i) in Lemma~\ref{norm}. The product
+$\prod_{l\le c}f_i(xv_l)$ is computed by taking $c$ copies of the circuit
+with the literals exchanged according to the shifts and merging their $c$
+output AND gates into one. The depth remains at most $s$ and there are
+at most $1+2mc\le M$ gates. Apply the second bound of \eqref{common}. Let
+$f_i$ be of type (ii). Then $f_i(xv_l)=1-K_l(x)$ with $K_l$ a conjunction
+of literals, and
+$\prod_{l\le c}(1-K_l)=\sum_{E\subseteq\{1,\dots,c\}}(-1)^{|E|}\prod_{l\in E}K_l$.
+Each product of the $K_l$ is a constant or a conjunction of literals,
+which has depth $1\le s$ and one gate. By \eqref{common} the total error
+is at most $2^{2L}e^{-210L}\le e^{-200L}$.
+
+(e) Each of $f_i$, $a_i$, $g$ has depth at most $d+1$ and size at most
+$2m+3$, and $T(d+1,2m+3)\le T_{d+1}$ because $\ln(4m+6)\le2L$. By
+Lemma~\ref{tal} each of the three sums is at most
+$1+\sum_{j=1}^J2(2T_{d+1})^j\le1+\tfrac83(2T_{d+1})^J\le4(2T_{d+1})^J=B$,
+since $2T_{d+1}\ge4$.
+\end{proof}
+
+\sectiontitle{5\quad The fixed-error transfer}
+The following proposition is stated for a law with small bias. For
+Theorem~\ref{fixed} it is used with $\gamma=0$.
+
+\begin{prop}[finite transfer]\label{transfer}
+Let $W\ge L\ge1$ and $k\ge W$ be integers, $J=2k+W$ and
+$H=\sum_{i=1}^{2W}1/i$. Let $F=\bigvee_{i=1}^Nf_i$ with Boolean $f_i$ and
+$1\le N\le e^{2L}$, and let $g=1-F$ and $a_i=f_i\prod_{j<i}(1-f_j)$. Let
+$P$ have bias at most $\gamma\le1$ through order $2J$ and put
+$t=\sqrt\gamma$. Let $p_1,\dots,p_N$ be polynomials of degree at most $W$
+and let $B\ge1$. Assume:
+\begin{itemize}
+\item[\emph{(T1)}] $\|p_i-f_i\|_{L^2(R)}\le e^{-200L}$ for $R\in\{P,Q\}$ and
+every $i$;
+\item[\emph{(T2)}] $A(p_i)\le B$, $A_{\le J}(a_i)\le B$, $A_{\le J}(g)\le B$
+for every $i$, and $tB^2\le e^{-200J}$;
+\item[\emph{(T3)}] for $R\in\{P,Q\}$ and all integers $a,b\ge0$ with
+$r=a+b\ge1$,
+$\ \E_R\max_i\En_{a,b}(p_i;x)\le(CW/r)^{a+2b}$, with $C$ as in
+\eqref{par3}.
+\end{itemize}
+Let $\theta=C_1H\sqrt{W/k}$ with $C_1=64C$. If $\theta\le1/2$, then
+\begin{equation}\label{transferbound}
+ |\E_PF-\E_QF|\le12\,\theta+11\,e^{-198L}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Write $\eps_L=e^{-200L}$ and $\eps_J=e^{-200J}$. Since $J\ge3L$ we have
+$\eps_J\le \eps_L^3$. In this proof $R,R'$ denote laws and $S,U,A$ sets.
+
+\emph{Step 1: the cutoff.} For $1\le j\le2W$ let $n_j=\lceil k/(jH)\rceil$
+and let $\zeta_j$ be independent, uniform on $\{0,\dots,n_j-1\}$. For
+every integer $\varsigma$ put
+$\phi(\varsigma)=\Pp[k+\sum_j\zeta_j\ge\varsigma]$. Then $0\le\phi\le1$ and
+$\phi(\varsigma)=1$ for $\varsigma\le k$. Since
+$\sum_j(n_j-1)<\sum_jk/(jH)=k$, also $\phi(\varsigma)=0$ for
+$\varsigma\ge2k$. For functions on the integers let
+$(\sigma_v\phi)(\varsigma)=\phi(\varsigma+v)$ and $\nb_v=\sigma_v-1$. We
+claim that for integers $a,b\ge0$ with $r=a+b\le2W$,
+\begin{equation}\label{diff}
+ \|\nb_{-2}^{\,a}\nb_1^{\,b}\phi\|_\infty\le\varrho_{a,b}:=2^a\Bigl(\frac{2H}{k}\Bigr)^rr! .
+\end{equation}
+Indeed $\phi$ is the convolution of the indicator of
+$\{\varsigma\le k\}$ with the laws $\mu_j$ of the $\zeta_j$. Differences
+commute with convolution, so $\nb_1^r\phi$ is the convolution of that
+indicator with $\nb_1\mu_1,\dots,\nb_1\mu_r$ and
+$\mu_{r+1},\dots,\mu_{2W}$. Each $\nb_1\mu_j$ consists of two atoms of
+mass $1/n_j$ and opposite signs. Hence
+$\|\nb_1^r\phi\|_\infty\le\prod_{j\le r}(2/n_j)\le(2H/k)^rr!$. Finally
+$\nb_{-2}=-(\sigma_{-1}+\sigma_{-2})\nb_1$, which costs a factor $2$ for
+each of the $a$ differences of step $-2$.
+
+\emph{Step 2: a two-sided identity.} For a law $R$ and a function $h$ put
+$K_Rh=\sum_S\phi(|S|)h_R(S)\chi_S$. For two laws $R,R'$ and functions
+$h_1,h_2$,
+\begin{equation}\label{sym}
+ \E_Rh_1\,K_{R'}h_2=\sum_S\phi(|S|)\,(h_1)_R(S)\,(h_2)_{R'}(S)=\E_{R'}h_2\,K_Rh_1 .
+\end{equation}
+Put $I_{R,R'}=\E_RF\,K_{R'}g$. Since $g=1-F$ we have
+$g_{R'}(S)=\E_{R'}\chi_S-F_{R'}(S)$, and $\phi(0)=1$. By \eqref{sym},
+\begin{align*}
+ I_{P,Q}&=\E_PF-\sum_S\phi(|S|)F_P(S)F_Q(S),\\
+ I_{Q,P}&=\E_QF+\sum_{S\ne\emptyset}\phi(|S|)\widehat F(S)\,\E_P\chi_S-\sum_S\phi(|S|)F_Q(S)F_P(S).
+\end{align*}
+The middle sum runs over $1\le|S|\le2k\le J$, where
+$\widehat F(S)=-\widehat g(S)$ and $|\E_P\chi_S|\le\gamma$. Therefore
+\begin{equation}\label{twosided}
+ |\E_PF-\E_QF|\le|I_{P,Q}|+|I_{Q,P}|+\gamma B .
+\end{equation}
+
+\emph{Step 3: a Gram bound.} For every polynomial $\mathfrak p$ of degree at most
+$J$,
+\begin{equation}\label{gram}
+ \E_P\mathfrak p^2\le\E_Q\mathfrak p^2+\gamma A(\mathfrak p)^2,\qquad
+ \|\mathfrak p\|_{L^2(P)}\le\|\mathfrak p\|_{L^2(Q)}+tA(\mathfrak p).
+\end{equation}
+This follows by expanding $\mathfrak p^2$ in characters, since the symmetric
+difference of two distinct supports has between $1$ and $2J$ elements.
+For any function $h$ the polynomial $K_Qh$ has degree at most $2k\le J$
+and coefficients $\phi(|S|)\widehat h(S)$, so
+\begin{equation}\label{Knorm}
+ \|K_Qh\|_{L^2(P)}\le\|h\|_{L^2(Q)}+t\,A_{\le2k}(h).
+\end{equation}
+If $h$ is the product of $p_i$ with a function $h'$, then
+$A_{\le2k}(h)\le A(p_i)A_{\le J}(h')$, since a support of size at most $2k$
+of the product arises from supports $U$ of $p_i$ and $S$ of $h'$ with
+$|S|\le2k+W=J$.
+
+\emph{Step 4: reduction to a commutator.} We show that for
+$(R,R')=(P,Q)$ and for $(R,R')=(Q,P)$,
+\begin{equation}\label{reduce}
+ \Bigl|I_{R,R'}-\sum_i\E_R\,a_i\bigl[p_iK_{R'}g-K_{R'}(p_ig)\bigr]\Bigr|\le4N\eps_L .
+\end{equation}
+By \eqref{disjoint}, $I_{R,R'}=\sum_i\E_Ra_if_iK_{R'}g$ and
+$K_{R'}(p_ig)=K_{R'}((p_i-f_i)g)$. So the difference in \eqref{reduce} is the
+sum over $i$ of
+\[
+ \E_R\,a_i(f_i-p_i)\,K_{R'}g\ +\ \E_R\,a_i\,K_{R'}\bigl((p_i-f_i)g\bigr).
+\]
+Let $(R,R')=(P,Q)$. By the Cauchy--Schwarz inequality, (T1), \eqref{Knorm}
+and (T2), the first term is at most
+$\|f_i-p_i\|_{L^2(P)}\|K_Qg\|_{L^2(P)}\le \eps_L(1+tB)$. The second is at
+most $\|K_Q((p_i-f_i)g)\|_{L^2(P)}\le \eps_L+tA_{\le2k}(p_ig)\le \eps_L+tB^2$,
+where we used $(p_i-f_i)g=p_ig$ for the coefficient sum and (T1) under
+$Q$ for the norm. Let $(R,R')=(Q,P)$. By \eqref{sym} the first term
+equals $\E_Pg\,K_Q(a_i(f_i-p_i))$, which is at most
+$\|a_i(f_i-p_i)\|_{L^2(Q)}+tA_{\le2k}(a_i-a_ip_i)\le \eps_L+t(B+B^2)$. The
+second equals $\E_P(p_i-f_i)g\,K_Qa_i$, which is at most
+$\eps_L(1+tB)$. In both cases the sum of the two terms is at most
+$2\eps_L+3\eps_J\le4\eps_L$.
+
+\emph{Step 5: clipping.} For $|S|\le J$ define coefficients $c_S$ as
+follows. If $R'=Q$, let $c_S=\widehat g(S)$. If $R'=P$, let
+$c_S=\operatorname{sgn}(g_P(S))\,(|g_P(S)|-t)_+$. In both cases
+\begin{equation}\label{clip}
+ \sum_{|S|\le J}c_S^2\le1,\qquad|c_S-g_{R'}(S)|\le t .
+\end{equation}
+For $R'=Q$ this is Parseval's identity. For $R'=P$ put $U_0=\sum c_S^2$ and
+$V_0=\sum|c_S|$. Since $c_S\,g_P(S)=c_S^2+t|c_S|$, the Cauchy--Schwarz
+inequality and \eqref{gram} give
+\[
+ U_0+tV_0=\E_P\,g\sum_{|S|\le J}c_S\chi_S\le\bigl(U_0+\gamma V_0^2\bigr)^{1/2}
+ \le\sqrt{U_0}+tV_0 ,
+\]
+so $U_0\le1$.
+
+\emph{Step 6: the commutator.} Expanding $p_i$ and reindexing the
+second term by $S\mapsto S\triangle U$,
+\begin{equation}\label{comm}
+ p_iK_{R'}g-K_{R'}(p_ig)=\sum_{|U|\le W}\ \sum_{|S|\le J}\widehat p_i(U)\,g_{R'}(S)\,
+ \chi_{S\triangle U}\,\bigl[\phi(|S|)-\phi(|S\triangle U|)\bigr].
+\end{equation}
+Only $|S|\le J$ occurs, because the bracket vanishes unless $|S|\le2k$
+or $|S\triangle U|\le2k$. Let $\Xi_i$ denote the right side of
+\eqref{comm} with $g_{R'}(S)$ replaced by $c_S$. For $R'=Q$ nothing changes.
+For $R'=P$ and $R=Q$,
+\[
+ \bigl|\E_Qa_i\,(p_iK_Pg-K_P(p_ig)-\Xi_i)\bigr|
+ \le t\sum_U|\widehat p_i(U)|\sum_S|\widehat a_i(S\triangle U)|\le tB^2 ,
+\]
+where the inner sum is over $S$ with nonzero bracket. For these
+$|S\triangle U|\le J$, the bracket is at most $1$ in absolute value, and
+$S\mapsto S\triangle U$ is injective for fixed $U$.
+
+\emph{Step 7: grouping by marked coordinates.} Since
+$|S\triangle U|=|S|+|U|-2|S\cap U|$,
+\[
+ \phi(|S\triangle U|)=\bigl((1+\nb_{-2})^{|S\cap U|}(1+\nb_1)^{|U|}\phi\bigr)(|S|)
+ =\sum_{A\subseteq S\cap U}\ \sum_{b\ge0}\binom{|U|}{b}\bigl(\nb_{-2}^{|A|}\nb_1^b\phi\bigr)(|S|).
+\]
+The term $A=\emptyset$, $b=0$ is $\phi(|S|)$. Using
+$\chi_{S\triangle U}=\chi_S\chi_U$ and exchanging the sums,
+\begin{equation}\label{group}
+ \Xi_i=-\sum_{\substack{0\le a,b\le W\\ a+b\ge1}}\ \sum_{|A|=a}M_{A,b}\,p_i\cdot Y_{A,b},\qquad
+ Y_{A,b}=\sum_{S\supseteq A,\ |S|\le J}c_S\,\chi_S\,\bigl(\nb_{-2}^{\,a}\nb_1^{\,b}\phi\bigr)(|S|).
+\end{equation}
+The factor $Y_{A,b}$ does not depend on $i$. Put
+$Z_{A,b}=\sum_ia_i\,M_{A,b}\,p_i$. By \eqref{reduce} and Step~6,
+\begin{equation}\label{grouped}
+ \Bigl|I_{R,R'}+\sum_{a+b\ge1}\ \sum_{|A|=a}\E_R\,Z_{A,b}\,Y_{A,b}\Bigr|\le4N\eps_L+\one_{R'=P}\,NtB^2 .
+\end{equation}
+
+\emph{Step 8: the factor $Y$.} For both orderings,
+\begin{equation}\label{Ybound}
+ \sum_{|A|=a}\E_R\,Y_{A,b}^2\le2\binom Ja\varrho_{a,b}^2 .
+\end{equation}
+If $R=Q$, orthogonality, \eqref{diff} and \eqref{clip} give
+$\sum_A\E_QY_{A,b}^2\le\varrho_{a,b}^2\sum_Sc_S^2\binom{|S|}{a}\le\binom Ja\varrho_{a,b}^2$.
+If $R=P$, then $R'=Q$ and $c_S=\widehat g(S)$. By \eqref{gram} the excess
+over the previous bound is at most
+\[
+ \gamma\,\varrho_{a,b}^2\sum_{S,S'}|\widehat g(S)\widehat g(S')|\binom{|S\cap S'|}{a}
+ \le\gamma B^2\binom Ja\varrho_{a,b}^2\le\binom Ja\varrho_{a,b}^2 ,
+\]
+the sums being over supports of size at most $J$.
+
+\emph{Step 9: summation.} At most one $a_i(x)$ is nonzero at each $x$.
+Hence $\sum_{|A|=a}Z_{A,b}(x)^2\le\max_i\En_{a,b}(p_i;x)$. By the Cauchy--Schwarz
+inequality over $A$ and over $x\sim R$, by (T3), \eqref{Ybound} and
+\eqref{diff}, for each pair $(a,b)$ with $r=a+b\ge1$,
+\begin{equation}\label{pair}
+ \Bigl|\sum_{|A|=a}\E_R\,Z_{A,b}\,Y_{A,b}\Bigr|
+ \le\sqrt2\;2^a\Bigl(\frac{2H}{k}\Bigr)^rr!\,\binom Ja^{1/2}\Bigl(\frac{CW}{r}\Bigr)^{a/2+b}
+ \le\theta^r .
+\end{equation}
+For the last inequality use $J\le3k$, $r!\le r^r$ and
+$\binom Ja\le(3ek/a)^a$ for $a\ge1$. The powers of $r$ and $k$ combine
+to
+\[
+ \sqrt2\;2^{a+r}(3e)^{a/2}\Bigl(\frac ra\Bigr)^{a/2}C^{a/2+b}H^r\Bigl(\frac Wk\Bigr)^{a/2+b},
+\]
+with $(r/a)^{a/2}$ read as $1$ for $a=0$. Since $\ln(r/a)\le r/a$,
+$(r/a)^{a/2}\le e^{r/2}$, and the numerical factor is at most
+$\sqrt2\,(4\sqrt3\,e)^r\le64^r$. Moreover $r/2\le a/2+b\le r$, $C\ge1$ and
+$W\le k$. This gives $(64CH\sqrt{W/k})^r=\theta^r$. In \eqref{group} only
+$r\le2W$ occurs, so \eqref{diff} applies.
+
+There are at most $r+1$ pairs with $a+b=r$, and
+$\sum_{r\ge1}(r+1)\theta^r=\theta(2-\theta)/(1-\theta)^2\le6\theta$ for
+$\theta\le1/2$. By \eqref{twosided}, \eqref{grouped} and \eqref{pair},
+\[
+ |\E_PF-\E_QF|\le12\theta+\gamma B+8N\eps_L+NtB^2 .
+\]
+Here $\gamma B\le tB^2\le \eps_J\le e^{-600L}$ and $N\le e^{2L}$, so the last
+three terms sum to at most $11e^{-198L}$.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{fixed}.}
+Let $P$ be $q_1$-wise independent, where $q_1=2J$ and $J=2k_1+W$. By
+Lemma~\ref{norm} it suffices to treat $F=\bigvee_{i\le N}f_i$. Apply
+Proposition~\ref{transfer} with $k=k_1$, $\gamma=0$, $p_i=\Pi_Wf_i$ and
+$B$ from \eqref{MB}. Hypotheses (T1) and (T2) are parts (c), (e) and (a)
+of Lemma~\ref{inputs}. For (T3), every set of at most $2W\le2J$
+coordinates is uniform under $P$ and under $Q$, and
+Lemma~\ref{inputs} supplies (Approx), (Joint) and (Restricted) for both
+laws. Lemma~\ref{sim} with $\alpha=210$, $\eta=1/2$ and \eqref{CL} give
+(T3). The choice of $k_1$ gives $\theta\le\eps/32$, so
+$12\theta\le3\eps/8$. Since $e^{-L}\le\eps/(100m)$, also
+$11e^{-198L}\le\eps/8$. Hence $|\E_PF-\E_QF|\le\eps/2$, which is half of
+what the theorem asks for.
+
+For fixed $d$ and $\eps$ we have $L=O_\eps(\ln(2m))$,
+$W=O_{d,\eps}(\ln^{d-1}(2m))$ and
+$H\le1+\ln(2W)=O_{d,\eps}(\ln\ln(4m))$, which gives the order of
+$q_1=4k_1+2W$. \hfill$\square$
+
+\sectiontitle{6\quad All errors}
+\paragraph{The case $\eps<1/m$ and the bound \eqref{crude}.}
+Let $0<\eps<1/2$ be arbitrary and let $T$, $C_0$, $w$ be as in
+Theorem~\ref{all}(b). Apply Proposition~\ref{trunc} to the circuit itself,
+with $d'=d$ and $M=m$. If $P$ has bias at most
+$\gamma=(\eps/(2(C_0+4)(2T)^w))^2$ through order $2w$, both terms of
+\eqref{B2} are at most $\eps/2$. This proves Theorem~\ref{bias}(ii), and
+with bias zero it proves the fooling claim of Theorem~\ref{all}(b).
+
+Write $X=\ln(2m)\ge\ln4$ and $Y=\ln(1/\eps)>\ln2$. Since $4m+4\le(2m)^2$,
+\begin{equation}\label{Tcrude}
+ T\le2^{20d-1}X^{d-1},\qquad
+ \ln(2C_0/\eps)=\ln56+d\ln(2m+1)+Y\le(5+3d+1)XY\le6d\,XY ,
+\end{equation}
+where we used $\ln56\le5XY$, $\ln(2m+1)\le2X\le3XY$ and $Y\le XY$. Hence
+$2w\le2+48d\,2^{20d-1}X^dY\le26d\,2^{20d}X^dY\le(2^{24}X)^dY$, which is
+\eqref{crude}. If $\eps<1/m$, then $X<Y+\ln2<2Y$ and so
+$\ln(2C_0/\eps)\le\ln56+(2d+1)\cdot2Y\le(4d+8)Y$. With \eqref{Tcrude},
+$q_2=2w=O_d(\ln^{d-1}(2m)\ln(1/\eps))$, which is \eqref{order} in case (b).
+For the bias, $\ln(1/\gamma)=2\ln(2(C_0+4)/\eps)+2w\ln(2T)$ and
+$\ln(2T)=O_d(\ln\ln(4m))$, so $\ln(1/\gamma)=O_d(q_2\ln\ln(4m))$.
+
+\paragraph{The case $\eps\ge1/m$: setting.}
+For the rest of this section let $k=k_2=\lceil C_*W(H^2+\ell)\rceil$,
+$J=2k+W$, and let $P$ have bias at most $\gamma\le\gamma_k$ through order
+$2J$, with $t=\sqrt\gamma$. Let $F$, $f_i$, $a_i$, $g$, $p_i=\Pi_Wf_i$
+and $B$ be as in Lemma~\ref{inputs}. We assume that (T3) of
+Proposition~\ref{transfer} holds for $R\in\{P,Q\}$. The proof below is
+valid for every $0<\eps<1/2$. The assumption $\eps\ge1/m$ is used only for
+the order of $q_2$. Note that $1\le\ell\le L$ and
+\begin{equation}\label{thetasmall}
+ \theta=C_1H\sqrt{W/k}\le\frac{C_1}{\sqrt{C_*}}\le\frac1{64}.
+\end{equation}
+Put $j_0=k-W+1$ and let $\Hi$ be the orthogonal projection in $L^2(Q)$
+onto the span of the characters $\chi_S$ with $|S|\ge j_0$. Write
+$\|\cdot\|_2$ for the norm of $L^2(Q)$. Since $H\ge1$ and $C_*\ge1$,
+\begin{equation}\label{j0}
+ j_0\ge C_*W(H^2+\ell)-W+1\ge C_*W\ell .
+\end{equation}
+
+\emph{Discarding low levels.} In \eqref{comm}, if $|S|\le k-W$ and
+$|U|\le W$ then $|S\triangle U|\le k$ and the bracket vanishes. In the
+proof of Proposition~\ref{transfer} we may therefore set $c_S=0$ for
+$|S|<j_0$ after the clipping of Step~5 and before the expansion of
+Step~7. This does not change $\Xi_i$. The bound $\sum c_S^2\le1$ and
+\eqref{group}, \eqref{grouped} and \eqref{Ybound} remain valid, and in
+addition
+\begin{equation}\label{high}
+ \Hi Y_{A,b}=Y_{A,b}\qquad\text{for all }A,b .
+\end{equation}
+
+\begin{lem}[high levels of the selected shift]\label{tail}
+For a fixed sign vector $v$ let $F_v(x)=\sum_ia_i(x)f_i(xv)$. Then
+\begin{equation}\label{tailbound}
+ \|\Hi F_v\|_2\le e^{-97\ell},\qquad\|\Hi g\|_2\le e^{-97\ell}.
+\end{equation}
+\end{lem}
+\begin{proof}
+\emph{First restriction.} Apply an $(L/W)$-restriction $\rho_1$. By
+Lemma~\ref{inputs}(b), applied to the $2N$ functions $f_i$ and
+$f_i^v=f_i(\cdot\,v)$, with probability at least $1-2Ne^{-200L}$ each of
+them has, after $\rho_1$, a decision tree of depth at most $D=210L$. Fix
+such a $\rho_1$ and such trees. For each $i$ in increasing order, list
+all pairs consisting of an accepting path of the tree of $f_i$ and a
+complete path of the tree of $f_i^v$ that are consistent with each other.
+To each pair attach the conjunction of the literals on both paths, with
+repetitions removed, and as label the value of $f_i^v$ at the end of the
+second path. This is a labelled list of width at most $2D=420L$, with
+default label $0$. Let $y$ be an input and let $i_0$ be the least index
+with $f_{i_0}(y)=1$, if there is one. For $i<i_0$ no accepting path of
+$f_i$ is followed by $y$, so no term of $i$ is satisfied. For $i_0$
+exactly one pair is satisfied, namely the two paths followed by $y$, and
+its label is $f_{i_0}(yv)=F_v(y)$. If there is no such $i_0$ the value is
+the default $0=F_v(y)$. So the list computes the restriction of $F_v$.
+
+\emph{Second restriction.} Apply a further $\lambda$-restriction with
+$\lambda=1/(256\cdot210L)$. For width $420L$ we have
+$8\varpi\lambda/(1-\lambda)\le1/8$, so by Lemma~\ref{scan} the restricted list
+has a decision tree of depth less than $128\ell$ except with probability
+$\sum_{l\ge128\ell}8^{-l}\le2\cdot8^{-128\ell}$. Altogether, under the
+composite restriction $\rho$, which is a $\lambda_*$-restriction with
+\[
+ \lambda_*=\frac LW\cdot\frac1{256\cdot210L}=\frac1{53760\,W},
+\]
+the restriction of $F_v$ has degree less than $128\ell$ except with
+probability at most
+\[
+ 2Ne^{-200L}+2\cdot8^{-128\ell}\le2e^{-198\ell}+2e^{-266\ell}\le e^{-196\ell}.
+\]
+
+\emph{Fourier mass.} Let $h$ be a function on the cube with $|h|\le1$.
+Under a $\lambda_*$-restriction with free set $\Lambda$ and fair fixed
+values $y$, the coefficient of the restricted function at
+$S'\subseteq\Lambda$ is $\sum_{S\cap\Lambda=S'}\widehat h(S)\chi_{S\setminus\Lambda}(y)$.
+Two distinct supports with the same intersection with $\Lambda$ differ
+outside $\Lambda$, so their cross term has mean zero over $y$. Hence the
+expected squared Fourier mass of the restricted function on levels at
+least $128\ell$ equals
+\[
+ \sum_S\widehat h(S)^2\,\Pp\bigl[\mathrm{Bin}(|S|,\lambda_*)\ge128\ell\bigr].
+\]
+For $|S|\ge j_0$ the binomial has mean
+$\mu\ge\lambda_*j_0\ge C_*\ell/53760\ge512\ell$, by \eqref{j0} and
+$C_*\ge210\cdot2^{17}=512\cdot53760$. Its variance is at most $\mu$, so by
+Chebyshev's inequality it is below $128\ell\le\mu/4$ with probability at
+most $16/(9\mu)<1/2$. So the displayed expectation is at least
+$\tfrac12\|\Hi h\|_2^2$. It is at most the probability that the
+restricted function has degree at least $128\ell$, because the squared
+mass is at most $1$. For $h=F_v$ this gives
+$\tfrac12\|\Hi F_v\|_2^2\le e^{-196\ell}$, and so
+$\|\Hi F_v\|_2^2\le e^{-194\ell}$. For $v=(1,\dots,1)$ we have
+$F_v=\sum_ia_if_i=F$ by \eqref{disjoint}, and $\Hi g=-\Hi F$ since
+$j_0\ge1$.
+\end{proof}
+
+\begin{prop}[the selected derivative on high levels]\label{proj}
+For integers $a,b\ge0$ with $1\le r=a+b\le L$,
+\begin{equation}\label{projbound}
+ \Bigl(\sum_{|A|=a}\|\Hi Z_{A,b}\|_2^2\Bigr)^{1/2}
+ \le\Bigl(\frac{CW}{r}\Bigr)^{a/2+b}e^{-24\ell},\qquad
+ Z_{A,b}=\sum_ia_i\,M_{A,b}\,p_i .
+\end{equation}
+\end{prop}
+The projection is applied after the selection by the $a_i$. The
+restriction $r\le L$ is not needed: the proof uses only $1\le r\le2W$.
+The proposition is stated for $r\le L$ because it is applied in that
+range.
+\begin{proof}
+Let $\delta=\xi r/W$ and use the notation of Section~3, with a
+$\delta$-mask $\Lambda$ and fair signs $z$. For $0\le j\le W$ define the
+function of $x$
+\[
+ \Psi_{j,\Lambda,z}=\Hi\Bigl(\sum_ia_i\;b_j\bigl(\Phi_{p_i}(\,\cdot\,,\Lambda,z;\cdot)\bigr)\Bigr),
+ \qquad \mathcal D_j=\Bigl(\E_{\Lambda,z}\|\Psi_{j,\Lambda,z}\|_2^2\Bigr)^{1/2}.
+\]
+
+\emph{First bound.} For a fixed sign vector $v$,
+$\sum_ia_i(x)p_i(xv)=F_v(x)+\sum_ia_i(x)(p_i-f_i)(xv)$. The $a_i$ have
+disjoint supports, so by Lemma~\ref{inputs}(c) under $Q$ the last sum has
+norm at most $\sqrt N\,e^{-210L}$. The projection $\Hi$ is a contraction.
+With Lemma~\ref{tail},
+$\|\Hi\sum_ia_i\,p_i(\cdot\,v)\|_2\le e^{-97\ell}+\sqrt Ne^{-210L}$. For
+fixed $\Lambda,z$, the function inside $\Hi$ in the definition of
+$\Psi_{j,\Lambda,z}$ is an average of the functions
+$\sum_ia_i\,p_i(\cdot\,v)$ over $v$ with signed weights of total absolute
+mass at most $2$, and the weights are the same for all $i$ and $x$. By
+the triangle inequality, for every $0\le j\le W$,
+\begin{equation}\label{D1}
+ \mathcal D_j\le2\bigl(e^{-97\ell}+\sqrt Ne^{-210L}\bigr)\le3e^{-97\ell}.
+\end{equation}
+
+\emph{Second bound.} Let $j\ge r$. Dropping the projection and using the
+disjointness of the $a_i$,
+\[
+ \mathcal D_j^2\le\E_{x\sim Q}\sum_ia_i(x)\,\cB_j(p_i;x)\le\E_{x\sim Q}\,\cB_j(p_{i(x)};x),
+\]
+where $i(x)$ is the index with $a_{i(x)}(x)=1$ if there is one and
+$i(x)=1$ otherwise. Proposition~\ref{coef} applies with $R=Q$ and
+$\beta=0$: its hypotheses hold by Lemma~\ref{inputs}, and
+$\|p_i\|_2\le1$. Hence
+\begin{equation}\label{D2}
+ \mathcal D_j^2\le64\cdot512^{-j}\qquad(j\ge r).
+\end{equation}
+
+\emph{Interpolation.} For $j\ge r$ use \eqref{D1} with weight $1/4$ and
+\eqref{D2} with weight $3/4$:
+\[
+ \bigl(9^j\mathcal D_j\bigr)^8=9^{8j}\,\mathcal D_j^{\,2}\,\bigl(\mathcal D_j^{\,2}\bigr)^3
+ \le9\cdot64^3\,e^{-194\ell}\Bigl(\frac{9^8}{512^3}\Bigr)^j
+ \le8^8\,e^{-192\ell}\Bigl(\frac78\Bigr)^{8j},
+\]
+because $9\cdot64^3\le8^8$ and $9^8/512^3<0.33<(7/8)^8$. So
+$9^j\mathcal D_j\le8e^{-24\ell}(7/8)^j$ for $j\ge r$. For $j<r$ use
+\eqref{D1}. Therefore
+\begin{equation}\label{Dsum}
+ \sum_{j=0}^W9^j\mathcal D_j\le3e^{-97\ell}\,\frac{9^r}8+64\,e^{-24\ell}\le64\cdot9^r\,e^{-24\ell}.
+\end{equation}
+Equal weights would not suffice here, since $9/512^{1/4}>1$.
+
+\emph{Extraction after projection.} Let $\kappa_{i,A,j}$ be as in the
+proof of Proposition~\ref{energy}. Apply $b_j$ to \eqref{aux}, multiply by
+$a_i(x)$, sum over $i$ and apply $\Hi$. All these operations act on the
+variable $x$ and are linear, and $\Lambda,z$ do not depend on $x$. This
+gives
+\[
+ \Bigl(\frac\delta2\Bigr)^a\,\Hi\Bigl(\sum_ia_i\,\kappa_{i,A,j}\Bigr)
+ =\E_\Lambda\,\E_z\,\chi_A(z)\,\Psi_{j,\Lambda,z}.
+\]
+At each point, $\Psi_{j,\Lambda,z}$ depends on $z$ only through its
+coordinates in $\Lambda$, so the mean over $z$ vanishes unless
+$A\subseteq\Lambda$. As in the proof of \eqref{extract}, the
+Cauchy--Schwarz inequality over $\Lambda$, Bessel's inequality in $z$ and
+integration over $x$ give
+\begin{equation}\label{extractproj}
+ \Bigl(\sum_{|A|=a}\Bigl\|\Hi\Bigl(\sum_ia_i\,\kappa_{i,A,j}\Bigr)\Bigr\|_2^2\Bigr)^{1/2}
+ \le2^a\delta^{-a/2}\,\mathcal D_j .
+\end{equation}
+By \eqref{recon}, whose weights do not depend on $i$, $x$ or $A$,
+$\delta^b\,\Hi Z_{A,b}=\sum_{j\le W}\omega_{a,b,j}\,\Hi(\sum_ia_i\kappa_{i,A,j})$.
+By $|\omega_{a,b,j}|\le2^a9^j$, the triangle inequality,
+\eqref{extractproj} and \eqref{Dsum}, the left side of \eqref{projbound}
+is at most
+\[
+ 4^a\delta^{-a/2-b}\sum_{j=0}^W9^j\mathcal D_j\le4^a\cdot64\cdot9^r\,
+ \Bigl(\frac{W}{\xi r}\Bigr)^{a/2+b}e^{-24\ell}.
+\]
+Finally $4^a\cdot64\cdot9^r\le2304^r\le(2304^2)^{a/2+b}$, and
+$C=2304^2/\xi$.
+\end{proof}
+
+\paragraph{The two orderings.}
+We bound the pairings in \eqref{grouped}, with the coefficients $c_S$
+set to zero below level $j_0$. For $r>L$ we use \eqref{pair}, which
+gives $\theta^r$ for each pair. This split is made for convenience; the
+two estimates below do not need $r\le L$. Let $1\le r=a+b\le L$.
+
+\emph{Ordering $R=P$, $R'=Q$.} Now $c_S=\widehat g(S)$ for
+$j_0\le|S|\le J$. In the proof of \eqref{Ybound} the diagonal part is at
+most $\binom Ja\varrho_{a,b}^2\|\Hi g\|_2^2$ and the excess is at most
+$\gamma B^2\binom Ja\varrho_{a,b}^2$. By \eqref{tailbound} and
+$\gamma B^2\le e^{-200J}\le e^{-194\ell}$,
+\[
+ \sum_{|A|=a}\E_PY_{A,b}^2\le2\binom Ja\varrho_{a,b}^2\,e^{-194\ell}.
+\]
+With (T3) for $P$ and the computation in \eqref{pair},
+$|\sum_A\E_PZ_{A,b}Y_{A,b}|\le\theta^re^{-97\ell}$.
+
+\emph{Ordering $R=Q$, $R'=P$.} The coefficients $c_S$ are clipped and
+$\sum c_S^2\le1$. By \eqref{high} and the self-adjointness of $\Hi$ in
+$L^2(Q)$, $\E_QZ_{A,b}Y_{A,b}=\E_Q(\Hi Z_{A,b})\,Y_{A,b}$. By the
+Cauchy--Schwarz inequality, \eqref{projbound} and \eqref{Ybound} under
+$Q$,
+\[
+ \Bigl|\sum_{|A|=a}\E_QZ_{A,b}Y_{A,b}\Bigr|\le\Bigl(\frac{CW}{r}\Bigr)^{a/2+b}e^{-24\ell}
+ \binom Ja^{1/2}\varrho_{a,b}\le\theta^re^{-24\ell},
+\]
+again by the computation in \eqref{pair}.
+
+\paragraph{Conclusion.}
+There are at most $r+1\le2^r$ pairs with $a+b=r$, and
+$2\theta\le1/32$ by \eqref{thetasmall}. Summing both orderings and using
+\eqref{twosided} and \eqref{grouped},
+\begin{equation}\label{final}
+ |\E_PF-\E_QF|\le11e^{-198L}+\sum_{r=1}^{L}32^{-r}\bigl(e^{-97\ell}+e^{-24\ell}\bigr)
+ +2\sum_{r>L}32^{-r}
+ \le11e^{-198L}+\frac2{31}\bigl(e^{-24\ell}+32^{-L}\bigr).
+\end{equation}
+Each of $e^{-198L}$, $e^{-24\ell}$ and $32^{-L}$ is at most
+$e^{-\ell}\le\eps/100$, so the right side of \eqref{final} is at most
+$\eps$.
+
+\paragraph{Proof of Theorem~\ref{all}.}
+Case (b) was proved at the beginning of this section. In case (a) let
+$P$ be $q_2$-wise independent, $q_2=2J$. Then $\gamma=0$, and (T3) holds
+for $P$ and $Q$ by Lemma~\ref{sim}, as in the proof of
+Theorem~\ref{fixed}. The preceding argument gives
+$|\E_PF-\E_QF|\le\eps$. For the order, $\eps\ge1/m$ gives
+$L\le\ln(100m^2)+1=O(\ln(2m))$, hence $W=O_d(\ln^{d-1}(2m))$ and
+$H\le1+\ln(2W)=O_d(\ln\ln(4m))$. Also $\ell\le\ln(100/\eps)+1=O(\ln(1/\eps))$.
+So $q_2=4k_2+2W$ satisfies \eqref{order}. \hfill$\square$
+
+\paragraph{Proof of Corollary~\ref{open}.}
+The first two claims were derived from \eqref{order} after the statement.
+The bound \eqref{crude} was proved at the beginning of this section; a
+$q$-wise independent law is $q'$-wise independent for every $q'\le q$.
+\hfill$\square$
+
+\sectiontitle{7\quad Small bias}
+\paragraph{Proof of Theorem~\ref{bias}.}
+Part (ii) was proved in Section~6. For part (i) let $k=k_1$ or $k=k_2$,
+$J=2k+W$, and let $P$ have bias at most $\gamma\le\gamma_k$ through order
+$2J$. Proposition~\ref{transfer} and the argument of Section~6 were
+carried out for such $P$, on the assumption that (T3) holds for $P$ and
+$Q$. Lemma~\ref{inputs} provides (T1) and (T2). For $Q$, (T3) follows
+from Lemma~\ref{sim}. Only (T3) for $P$ remains. There Lemma~\ref{sim}
+is not available, since $P$ need not match $Q$ on small sets.
+
+Apply Proposition~\ref{energy} with $R=P$ and $\beta=\gamma$. Its
+hypotheses are those of Proposition~\ref{coef}. (Approx) and (Joint) for
+$P$ and (Restricted) hold by Lemma~\ref{inputs}, and
+$\|p_i\|_{L^2(Q)}\le1$. For \eqref{gramhyp}, a polynomial $\mathfrak p$ of degree at
+most $W$ satisfies $\E_P\mathfrak p^2\le\E_Q\mathfrak p^2+\gamma A(\mathfrak p)^2$ by \eqref{gram},
+because $P$ has bias at most $\gamma$ through order $2W\le2J$. Moreover
+$\gamma\max_iA(p_i)^2\le\gamma B^2\le tB^2\le e^{-200J}\le e^{-200W}$ by
+Lemma~\ref{inputs}. Proposition~\ref{energy} therefore gives (T3) for $P$
+with the constant $20736/\xi\le C$. With $k=k_1$ the proof of
+Theorem~\ref{fixed} now gives $|\E_PF-\E_QF|\le\eps$, and with $k=k_2$ the
+argument of Section~6 gives the same.
+
+The bias enters the proof in the following places, each of which uses
+parities of at most $2J$ coordinates: Proposition~\ref{trunc} for the
+children and for products of their shifts (order $2W$); the Gram bounds
+\eqref{gramhyp} and \eqref{gram}; the correction term in
+\eqref{twosided}; the clipping \eqref{clip} and its cost in Step~6; and
+the excess in \eqref{Ybound}.
+
+For the size of the bias, $\ln(1/\gamma_k)=500(d+1)J\ln(2L)=250(d+1)\,q\ln(2L)$.
+If $\eps\ge1/m$, then $L=O(\ln(2m))$ and $\ln(2L)=O(\ln\ln(4m))$, so
+$\ln(1/\gamma_{k_2})=O_d(q_2\ln\ln(4m))$. For fixed $\eps$ and $k=k_1$ the
+same holds with a constant depending on $d$ and $\eps$. The case
+$\eps<1/m$ was treated in Section~6. \hfill$\square$
+
+\sectiontitle{8\quad Comparison with earlier work}
+All statements in this section concern laws that match the fair law on
+small sets, or have small bias there, and circuits of depth $d$ with $m$
+gates.
+
+Linial and Nisan \cite{ln} conjectured that $(\log m)^{d-1}$-wise
+independence suffices at constant error. In that exact form the
+conjecture does not hold: the example of Mansour reported in \cite{lv}
+shows that independence of order $(\log m)^{d-1}\log(1/\eps)$ is needed.
+Braverman \cite{brav} proved that polylogarithmic independence fools
+constant-depth circuits. Tal \cite[Theorem~4.3]{tal} showed that
+independence of order $(O(\ln(m/\eps)))^d(\ln m)^{2d+3}$ suffices, which
+at fixed error has exponent $3d+3$, and that $O(\ln m\,\ln(m/\eps))$
+suffices for DNFs \cite[Section~4.2]{tal}. The spectral estimates
+\cite[Theorems~3.9 and~5.15(3)]{tal} of the same paper are inputs to the
+present proof. Harsha and Srinivasan \cite[Corollary~12]{hs} obtain
+$(\ln m)^{O(d)}\ln(1/\eps)$. In the remark following that corollary they
+extract the exponent $3d+O(1)$, report $2.5d+O(1)$ from a personal
+communication of Tal, and ask whether $d+O(1)$ and then $d-1$ can be
+reached. The survey of Hatami and Hoza states the bound with exponent
+$O(d)$ \cite[Theorem~2.21]{hh} and asks in \cite[Open Problem~2.4]{hh}
+for $d+O(1)$ with a single factor $\ln(1/\eps)$, for every such
+distribution; the problem is quoted after Corollary~\ref{open}. The paper \cite{cd} proves order
+$C^d\ln^{d-1}(2m)\ln(2m/\eps)$, that is, exponent $d$ at fixed error and
+$d-1$ when $\eps\le1/m$.
+
+Theorem~\ref{all} gives order
+$\ln^{d-1}(2m)\,[(\ln\ln(4m))^2+\ln(1/\eps)]$ for fixed depth. This is the
+order $\ln^{d-1}(2m)\ln(1/\eps)$ asked for in \cite{hs} whenever
+$\ln(1/\eps)\ge(\ln\ln(4m))^2$. For Open Problem~2.4 of \cite{hh},
+Corollary~\ref{open} gives the requested bound for every fixed depth,
+with a constant depending on $d$; the reading that is uniform in the
+depth is discussed after that corollary. The necessity of order
+$\ln^{d-1}m$ at fixed error goes back to the example of Mansour in
+\cite{lv}; see also \cite[Section~5]{cd}. The known lower bound is
+$\Omega((\log m)^{d-1}\log(1/\eps))$. At fixed error Theorem~\ref{fixed}
+is above the lower bound by the factor $O_{d,\eps}((\ln\ln(4m))^2)$, and
+so it is within that factor of the order $(\log m)^{d-1}$ in the conjecture
+of Linial and Nisan.
+
+Lyu \cite[Theorem~1]{lyu} gives, for circuits of depth $d$ and size
+$m\ge n$, a generator with seed length
+$O(\log^{d-1}(m)\log(m/\eps)\log\log m)$. That guarantee concerns one
+generator. It does not assert that every distribution with matching
+moments fools the circuits, and the present theorems do not imply it.
+Alekseev, G\"o\"os, Guan, Maystre, Riazanov, Sokolov and Yuan
+\cite[Theorems~1 and~3]{alek} show that an almost-independence condition
+with inverse-polynomial tolerance can fail to fool DNFs, and give a
+different positive criterion through local couplings. The DNF in their
+example has quasi-polynomial size. This does not
+conflict with Theorem~\ref{bias}, whose tolerance on each parity is
+$\exp(-\Omega_d(q\ln\ln(4m)))$ and is therefore much smaller.
+
+The comparisons above are with the displayed results of the works
+cited. A bounded search of the arXiv and ECCC listings in computational
+complexity from 2024 through 16 December 2026 did not locate an earlier
+result of the order of Theorem~\ref{all}. We make no assertion of
+priority beyond the works compared.
+
+\sectiontitle{9\quad What Lean checks and what it does not}
+In summary, the fixed-error theorem at exact matching and the key lemma
+are verified in Lean; the all-error and small-bias theorems are written
+proofs. The details follow.
+
+\paragraph{Checked: the key lemma.}
+Lemma~\ref{sim} is verified in Lean. Its statement is the proposition
+\texttt{Witness.Simultaneous} of the module \texttt{ExpectedWitness}, with
+the hypotheses \texttt{Match}, \texttt{Approx}, \texttt{Joint} and
+\texttt{Restricted}. In that module a bit with value true stands for the
+sign $+1$, the product $xv$ is coordinatewise equality, a law is given by
+its nonnegative masses with sum one, \texttt{Match} asks that every
+assignment to at most $2W$ coordinates have its fair probability, and a
+decision tree queries each coordinate at most once on a path. The
+conclusion has the maximum over the children inside the sum over the
+cube, as in \eqref{simbound}. The theorem \texttt{Witness.simultaneous}
+proves the statement for all $\alpha\ge0$, $0<\eta\le1/2$, $0<\tau\le1$
+with $\alpha\tau\le e^{-11}$ and $\eta\tau\le e^{-11}$, with the constant
+$20736/(\eta\tau)$. The theorems \texttt{Witness.main},
+\texttt{Witness.practical}, \texttt{Witness.depth\_L} and
+\texttt{Witness.circuit\_scale} are the instances
+$(\alpha,\eta)=(e^{-210},e^{-300})$, $(1,1/2)$, $(1,\eta)$ and
+$(210,1/2)$. This paper uses \texttt{Witness.circuit\_scale}.
+
+The development for the lemma consists of 26 modules and was checked
+with Lean 4.28.0 against mathlib v4.28.0. The five theorems named above
+depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+\paragraph{Checked: the fixed-error theorem at exact matching.}
+The fixed-error theorem for laws that match the fair law exactly has
+since been formalized from beginning to end. The
+Lean theorem \texttt{AC.bounded\_independence} proves the proposition
+\texttt{AC.BoundedIndependence}. The statement is contained in the two
+files \texttt{ExpectedCircuit} and \texttt{ExpectedRate}, which import
+only mathlib and one another. In the notation of mathematics it is the
+following.
+
+The coordinates form an arbitrary finite set of some size $n$, and the
+cube is the set of assignments of a truth value to each coordinate. For a
+finite set $S$ of coordinates and an assignment $v$, let $\one_{S,v}$ be
+the indicator of the set of all $x$ that agree with $v$ on $S$. For a real
+function $g$ on the cube, $g^{\pm}$ stands for either $g$ or $1-g$. For
+an integer $M$, classes $\mathcal G_M(j)$ of real functions on the cube
+are defined by induction on $j\ge0$. The class $\mathcal G_M(0)$ consists
+of the constant $1$. A function belongs to $\mathcal G_M(j+1)$ if and
+only if it has the form
+\[
+ \one_{S,v}\cdot\prod_{i=1}^{r}g_i^{\pm},
+\]
+with $0\le r\le M$, any set $S$, any assignment $v$, functions
+$g_1,\dots,g_r\in\mathcal G_M(j)$, and a separate choice of sign for each
+$i$. Thus a gate of this unrolled class has at most $M$ gate inputs and,
+in addition, any consistent set of literals. The class $\mathcal C_M(D)$
+consists of the functions $g$ and $1-g$ with $g\in\mathcal G_M(D)$. A real
+function $P$ on the cube is \emph{uniform through order $q$}
+(\texttt{UniformThrough}) if for every set $S$ of at most $q$ coordinates
+and every assignment $v$,
+\[
+ \sum_x\one_{S,v}(x)\,P(x)=2^{-|S|}.
+\]
+For integers $D\ge2$, $h\ge1$ and $l\ge1$ put
+\begin{gather*}
+ L_0=16Dh,\qquad W_0=2^{21}L_0\,\bigl(2^{18}L_0\bigr)^{D-2},\\
+ k_0=\Bigl(2^{64}\,2^{l}\bigl(1+\lfloor\log_2(2W_0)\rfloor\bigr)\Bigr)^2W_0,
+ \qquad q_0=2(2k_0+W_0).
+\end{gather*}
+These are the Lean definitions \texttt{scale}, \texttt{width},
+\texttt{cutoff} and \texttt{budget}, written with $D=d+1$ for the Lean
+variable $d\ge1$. The file \texttt{ExpectedRate} also defines
+\texttt{cut}, equal to $4Dh$, which does not occur in the statement.
+
+\emph{Statement.} Let $D\ge2$, $M$, $h$ and $l$ be integers with
+$1\le M\le2^h$ and $1\le l\le h$. Let $P$ be a function on the cube with
+$P(x)\ge0$ for all $x$ and $\sum_xP(x)=1$ that is uniform through order
+$q_0$. Then for every $F\in\mathcal C_M(D)$,
+\[
+ \Bigl|\sum_xP(x)F(x)-2^{-n}\sum_xF(x)\Bigr|\le2^{-l}.
+\]
+
+The statement has no analytic hypotheses: no switching inequality,
+approximation, derivative bound or statement about smaller circuits is
+assumed. The proof uses constants of its own, which differ from those of
+Theorem~\ref{fixed}. For example it applies Lemma~\ref{sim} with
+$\alpha=2048$ where Section~5 uses $\alpha=210$, and $q_0$ is not $q_1$.
+For $0<\eps<1/2$ take $l=\lceil\log_2(1/\eps)\rceil$ and
+$h=\max(l,\lceil\log_2M\rceil)$. At fixed $D$ and $\eps$ this gives
+$h=O_\eps(\ln(2M))$, $W_0=O_D(h^{D-1})$ and
+$1+\log_2(2W_0)=O_{D,\eps}(\ln\ln(4M))$, hence
+\[
+ q_0=O_{D,\eps}\bigl(\ln^{D-1}(2M)\,(\ln\ln(4M))^2\bigr),
+\]
+the order in Theorem~\ref{fixed}. This conversion is done on paper. The
+dependence of $q_0$ on the error is through the factor $4^l$. The
+logarithmic dependence on $1/\eps$ of Theorem~\ref{all} and the small-bias
+statement of Theorem~\ref{bias} are not covered, and those two theorems
+remain written proofs.
+
+That $\mathcal C_M(D)$ contains every function computed by a circuit of
+depth at most $D$ with at most $M\ge1$ gates, in the sense of Section~1,
+is a written observation and not part of the Lean statement. Move the
+negations onto the wires by De Morgan's laws, writing each OR as the
+complement of an AND of complements. At each gate drop repeated inputs,
+and replace a gate that has two opposite copies of one input by the
+constant $0$, which is the complement of an empty product. Each remaining
+gate then has at most $M$ distinct gate inputs and a consistent set of
+literals. Copy the subcircuit below each gate input, and pad a child of
+smaller depth to the prescribed depth by products with a single factor.
+The unrolled class is larger than the class of circuits, because the
+children of different occurrences are chosen independently and the total
+number of gates is not bounded.
+
+The development for this theorem consists of 66 modules, which include
+those of the proof of Lemma~\ref{sim}, and was checked with the same
+versions of Lean and mathlib. The theorem
+\texttt{AC.bounded\_independence} depends only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
+Lean sources are public at
+\url{https://github.com/bartcortooms/math-papers}, in the directory
+\texttt{near-optimal-independence}.
+
+\paragraph{Not checked.}
+Theorems~\ref{all} and~\ref{bias} and Corollary~\ref{open} are written
+proofs and are not machine-checked. For Theorem~\ref{fixed}, what is
+machine-checked is the statement displayed above, with $q_0$ and the
+unrolled class; the value $q_1$ and the passage from circuits to the
+unrolled class are on paper. The Lean proof of that statement uses its
+own definitions and constants and does not verify the statements of
+Sections~3 to~7 in the form given here. In particular the following are
+not formalized as stated: the normalization of circuits
+(Lemma~\ref{norm}); the switching bound and the restriction hypothesis
+(Lemmas~\ref{scan} and~\ref{restr}); the use of Tal's theorems
+(Lemma~\ref{tal}), which are quoted from \cite{tal}; the truncation bound
+under small bias (Proposition~\ref{trunc}) and the verification of the
+hypotheses of Lemma~\ref{sim} for circuits (Lemma~\ref{inputs}); the
+transfer (Proposition~\ref{transfer}); the whole of Section~6, including
+Lemma~\ref{tail} and Proposition~\ref{proj}; and the small-bias
+statements. Propositions~\ref{coef} and~\ref{energy} are written proofs.
+For a law that matches the fair law on $2W$ coordinates they restate
+steps of the Lean proof of Lemma~\ref{sim}, but the Lean theorems do not
+cover a law with nonzero bias, and the final Lean statements do not
+export the coefficient bound \eqref{A} that Section~6 uses under the fair
+law.
+
+\paragraph{Use of AI.}
+The proofs, the formalization and the text of this paper were produced
+primarily by AI systems under the author's direction.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{alek} Y. Alekseev, M. G\"o\"os, Z. Guan, G. Maystre, A. Riazanov,
+D. Sokolov and W. Yuan.
+\href{https://eccc.weizmann.ac.il/report/2025/058/}{Generalised Linial--Nisan Conjecture is False for DNFs}.
+CCC 2025, LIPIcs 339, 29:1--29:13. Also ECCC TR25-058. Theorems 1 and 3.
+\bibitem{brav} M. Braverman.
+\href{https://doi.org/10.1145/1754399.1754401}{Polylogarithmic independence fools AC$^0$ circuits}.
+Journal of the ACM 57 (2010), no. 5, article 28.
+\bibitem{cd} B. Cortooms.
+\emph{Bounded independence for constant-depth circuits via a single Fourier layer}.
+Manuscript, 2026. \url{https://github.com/bartcortooms/math-papers},
+directory \texttt{constant-depth}.
+\bibitem{hs} P. Harsha and S. Srinivasan.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2016.32}{On polynomial approximations to AC$^0$}.
+APPROX/RANDOM 2016, LIPIcs 60, article 32, 32:1--32:14. Corollary 12 and
+the remark following it.
+\bibitem{has} J. H\aa stad.
+\emph{Almost optimal lower bounds for small depth circuits}.
+Proceedings of the 18th ACM Symposium on Theory of Computing (STOC), 1986,
+6--20.
+\bibitem{hh} P. Hatami and W. Hoza.
+\href{https://doi.org/10.1561/0400000109}{Paradigms for unconditional pseudorandom generators}.
+Foundations and Trends in Theoretical Computer Science 16 (2024),
+no. 1--2, 1--210. Theorem 2.21 and Open Problem 2.4.
+\bibitem{ln} N. Linial and N. Nisan.
+\emph{Approximate inclusion-exclusion}.
+Combinatorica 10 (1990), no. 4, 349--365.
+\bibitem{lv} M. Luby and B. Veli\v{c}kovi\'c.
+\href{https://doi.org/10.1007/BF01940873}{On deterministic approximation of DNF}.
+Algorithmica 16 (1996), no. 4/5, 415--433.
+\bibitem{lyu} X. Lyu.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2022.34}{Improved pseudorandom generators for AC$^0$ circuits}.
+CCC 2022, LIPIcs 234, article 34, 34:1--34:25. Theorem 1.
+\bibitem{tal} A. Tal.
+\href{https://eccc.weizmann.ac.il/report/2014/174/revision/2/download/}{Tight bounds on the Fourier spectrum of AC$^0$}.
+ECCC TR14-174, revision 2, 2017, Theorems 3.9, 4.3 and 5.15(3). Also
+CCC 2017, LIPIcs 79, 15:1--15:31.
+\end{thebibliography}
+\endgroup
+\end{document}
