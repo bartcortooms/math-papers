@@ -46,4 +46,7 @@ Cite a paper by its title, the author, the year 2026 and this repository's URL, 
 
 ## Licence
 
-No licence has been chosen yet. Until one is added, the usual copyright rules apply: you may read and build the material, but please ask before redistributing it.
+Copyright 2026 Bart Cortooms.
+
+* **Papers** (the `.tex` and `.pdf` files): [Creative Commons Attribution 4.0 International](LICENSE-CC-BY). You may share and adapt them, provided you give credit.
+* **Code** (the Lean sources, the Lake configuration files and the Python scripts): [Apache License 2.0](LICENSE-APACHE).
