@@ -23,20 +23,25 @@
 \noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
 \par\medskip
 \noindent
-Let $f$ be a function on the discrete cube whose Fourier expansion has no
-terms of degree less than $d$. For every $2\le p<\infty$ we prove that the
-heat semigroup contracts $f$ in $L^p$ at rate
-$\frac{p-1}{256p^2}\,d/L(d)^2$, where $L(d)=1+\lfloor\log_2d\rfloor$, with
-no multiplicative constant in front and for all times. This is the heat
-smoothing conjecture of Mendel and Naor for $p\ge2$ up to the factor
-$L(d)^2$. The proof tests the smoothed function against a power of a
-polynomial of low degree. A random restriction bounds the pairing at every
-noise rate, and an elementary inequality for signed measures under repeated
-binomial thinning converts these bounds into decay. A second proof replaces
-the thinning step by the maximum principle in a thin sector. In the other
-direction we show that no estimate of this form can have rate larger than
-$(\frac2p+o(1))\,d$. The main theorem, including the case of values in a Hilbert
-space, is verified in Lean.
+Let $f$ be a function on the discrete cube $\{-1,1\}^n$ whose Fourier
+expansion has no terms of degree less than $d$, and let $e^{-tD}$ be the
+heat semigroup. For every $2\le p<\infty$ and every $t\ge0$ we prove that
+$\|e^{-tD}f\|_p\le e^{-\lambda t}\|f\|_p$, where
+$\lambda=\frac{p-1}{256p^2}\,d/L(d)^2$ and $L(d)=1+\lfloor\log_2d\rfloor$,
+with no multiplicative constant in front. It follows that
+$\|Df\|_p\ge\lambda\|f\|_p$. Both bounds hold for functions with values in
+a Hilbert space. The heat smoothing conjecture of Mendel and Naor asks for
+rate $c_pd$; this proves it for $p\ge2$ up to the factor $L(d)^2$. The best
+earlier bounds valid for every $d$ had $d^{1/2}$ or $d^{2-\alpha_p}$, with
+$2-\alpha_p<1$, in place of $d$. The proof tests the smoothed function
+against a power of a polynomial of low degree. A random restriction bounds
+the pairing at every noise rate, and an elementary inequality for signed
+measures under repeated binomial thinning converts these bounds into decay.
+A second proof replaces the thinning step by the maximum principle in a
+thin sector. In the other direction, no bound of this form can have rate
+larger than $(\frac2p+o(1))\,d$, so what remains is the factor $L(d)^2$ and
+an absolute constant. The main theorem, including the Hilbert space case,
+is verified in Lean~4.
 
 \sectiontitle{1\quad Statement}
 Use the uniform probability measure on $\{-1,1\}^n$. For $S\subseteq[n]$
@@ -558,7 +563,7 @@ $\beta>0$ (Section~7). The argument says nothing for $p<2$, where the statement 
 
 \paragraph{What Lean checks.}
 Theorem~\ref{main} and the estimate \eqref{energy} (with $\ge$) are
-verified in Lean 4.28.0 against mathlib v4.28.0. The statement files
+verified in Lean 4.37.0 against mathlib v4.37.0. The statement files
 import only mathlib. In them a point of the cube is a function from
 $n$ indices to truth values, with true standing for $-1$; the mean is
 the uniform average; $\widehat f(S)$ is the mean of $f\chi_S$; a $d$-tail
@@ -579,19 +584,24 @@ $\|Df\|_p\ge\lambda_{p,d}\|f\|_p$ for real $f$;
 \item \texttt{HilbertHeatBound} and \texttt{HilbertGeneratorBound} in the
 same namespace (file \texttt{ExpectedHilbert}): the heat and generator
 bounds for $f$ with values in an arbitrary real inner product space;
-\item \texttt{StandardHeatBound} (file \texttt{StandardStatement}, 20
-lines): the first inequality in \eqref{heat} for real $f$, written out
+\item \texttt{StandardHeatBound} (file \texttt{StandardStatement}): the first inequality in \eqref{heat} for real $f$, written out
 with explicit finite sums and no definitions of ours;
 \item \texttt{MathlibHeatBound} (file \texttt{MathlibStatement}): the
 same inequality for the uniform probability measure on the cube, with
 mathlib's integral and its $L^p$ seminorm \texttt{eLpNorm}.
 \end{itemize}
 The theorems of the same names in lower case prove them. The development
-has 57 modules; it was compiled and replayed with the kernel checker from
-a clean directory, and every theorem depends only on the axioms
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
-sources are at
-\url{https://github.com/bartcortooms/math-papers/tree/main/heat-smoothing}. The
+has 57 modules and every theorem depends only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+In addition the file \texttt{Challenge.lean} imports only mathlib and
+states five results with mathlib's uniform measure, integral and
+\texttt{eLpNorm}: the heat bound, the generator bound and \eqref{pair} for
+real $f$, and the heat and generator bounds for $f$ with values in a real
+inner product space. Lean's \texttt{lake comparator} accepted the proofs
+against these statements, with Lean's kernel and the independent checkers
+\texttt{nanoda} and \texttt{con-ron}, from a clean copy of the sources at
+\url{https://github.com/bartcortooms/heat-smoothing-lean}. The
 same project proves a time-dependent refinement and versions on product
 probability spaces, which are not discussed here. The formal proof
 follows Sections~2 to~5 with some changes of route; for example it uses
