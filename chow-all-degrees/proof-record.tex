@@ -1,7 +1,6 @@
-\newpage
 \section{Reconstruction and proof record}\label{sec:scope}
 
-\paragraph{A sufficient tolerance for reconstruction.}
+\subsection*{A sufficient tolerance for reconstruction}
 Apply Diakonikolas and Kane \cite[Theorem 37]{DK}. Choose $\xi>0$
 with $6\xi<\Delta_d(\eps)$. Given parameters within Euclidean error
 $\xi$ of the target, with probability at least $1-\delta$ their
@@ -21,7 +20,7 @@ a separate construction. Likewise these lower bounds concern the
 information in the Chow vector. They impose no learning-time lower
 bound for algorithms with access to full labeled examples.
 
-\paragraph{Finite statements.}
+\subsection*{Finite statements}
 The Lean 4.28.0 sources use mathlib and are public at
 \url{https://github.com/bartcortooms/math-papers} in the directory
 \texttt{chow-all-degrees}. The following
@@ -46,8 +45,7 @@ files state the results independently of the proofs.
  Lemma~\ref{lem:near} and Corollary~\ref{cor:primitive}.
 \end{itemize}
 
-\newpage
-\paragraph{Quadratic upper bound.}
+\subsection*{Quadratic upper bound}
 The statement in \texttt{ExpectedQuadratic.lean} has a symmetric
 zero-diagonal matrix and a factor $1/2$ in the quadratic form, so
 each unordered pair is counted once. For every integer $m\ge1000$ it
@@ -65,7 +63,7 @@ short-directions lemma the input exponent is integral and at least
 $1000$. Section~\ref{sec:lattice} keeps the size of the initial
 separated list to give the stated count also for real exponents.
 
-\paragraph{Scope.}
+\subsection*{Scope}
 The finite upper and lower bounds, the Ackermann comparisons and
 the primitive recursive obstruction are checked in Lean. The project
 README gives entry points and replay instructions. The limiting
@@ -75,7 +73,7 @@ and reconstruction consequence use the arguments
 on paper. Only the reconstruction consequence invokes an external
 algorithmic theorem.
 
-\paragraph{Earlier work.}
+\subsection*{Earlier work}
 The upper bound of \cite{DK} is stated there as growth like
 $\mathrm{Ackermann}(d+O(1),1/\eps)$, without an explicit recursion, and
 our upper bound follows the same induction over the degree; what is new
@@ -85,7 +83,7 @@ lower bounds beyond the quasipolynomial one recorded in
 \cite[Theorem 3]{DK}, and found none. No assertion of priority is made
 beyond that comparison.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 

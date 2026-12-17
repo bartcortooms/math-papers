@@ -1,9 +1,9 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[margin=1.04in]{geometry}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Exponential monotone real formula size for binary span},pdfdisplaydoctitle=true}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Exponential monotone real formula size for binary span},pdfauthor={Bart Cortooms}}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
@@ -16,12 +16,11 @@
 \newcommand{\Span}{\operatorname{span}}
 \newcommand{\embedreference}{equation~\eqref{embed}}
 \setlength{\emergencystretch}{1.5em}
-\raggedbottom
-\title{Exponential monotone real formula size\\for binary span}
-\author{Bart Cortooms\\{\small ORCID 0009-0008-6990-7790}}
+\title[Monotone real formula size for binary span]{Exponential monotone real formula size for binary span}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
 \date{16 December 2026}
 \begin{document}
-\maketitle
 \begin{abstract}
 We prove a linear depth bound and an exponential formula bound
 for an explicit binary span problem in $\mathsf P$, allowing binary
@@ -32,6 +31,7 @@ at this exponent. Lean verifies the comparison inequality and the
 distributional depth and formula bounds for a matrix specified by the
 input length alone.
 \end{abstract}
+\maketitle
 
 \section{Results}
 A binary monotone real gate is any coordinatewise nondecreasing map
@@ -78,7 +78,6 @@ Mixed formulas with larger real gates, short certificates and conditional
 disclosure gates, and a consequence for restricted trees of secret-sharing
 schemes, are deferred to a separate note.
 
-\newpage
 \section{The cost of a comparison}
 For a matrix $X$ write $\|X\|_p$ for the $\ell_p$ norm of its singular
 values, reserving $\|\cdot\|_{\op}$ for the largest. We give the
@@ -124,7 +123,7 @@ the cost at $p$, then
 Hence $C_{2p}=2C_p$ suffices.
 \end{proof}
 
-\paragraph{The witness.}
+\subsection*{The witness}
 Set $\eta_i=(16x_i-1)/15$, $\chi_i=2y_i-1$ and use subscripts for
 products over sets. As an operator from $L^2(\nu)$ to $L^2(\mu)$ take
 \[
@@ -152,7 +151,6 @@ $\binom{m}{t}\le(4096e)^t<2^{14t}$. Consequently
        \|D_{x_i}\|_{16}\le 2^{14t/16}15^{-t/2}\le 2^{-t}.
 \end{equation}
 
-\newpage
 \section{From comparisons to computation}
 \begin{proof}[Proof of Theorem~\ref{compare}]
 For a transcript ending at $i$, take $D_{x_i}$ and impose the output
@@ -171,7 +169,7 @@ node has a violated child. Comparing the first child's two values tells
 us which child we can follow, at one comparison per level. This works
 with arbitrary reuse.
 
-\paragraph{Unbalanced formulas.}
+\subsection*{Unbalanced formulas}
 For a formula with $s$ leaves there is a second bound
 $D\le\lceil\log_{3/2}s\rceil$. Maintain a violated rooted subtree with
 some parts cut off at nonviolated nodes. Those nodes still have their
@@ -186,7 +184,7 @@ In particular depth at most $t/8$ or size at most $2^{t/16}$ gives
 $a-b\le 2^{1-t/2}$, since $(3/2)^2\ge2$ and $t$ is divisible
 by $16$ in our application.
 
-\paragraph{Circuits with separators.}
+\subsection*{Circuits with separators}
 Suppose deleting at most $k$ vertices in any induced undirected circuit
 subgraph leaves components of at most half its size. Count all $s$
 vertices including sources. Then $D\le(k+1)\lfloor\log s\rfloor$.
@@ -205,7 +203,7 @@ invariant persists. Each continuation stays within one component,
 halving size, so there are at most $\lfloor\log s\rfloor$ rounds.
 A constant positive gap therefore requires $(k+1)\log s=\Omega(t)$.
 
-\paragraph{Boolean formulas.}
+\subsection*{Boolean formulas}
 A sharper direct estimate holds for AND and OR. At OR partition accepting
 rows between the children, restricting both to the parent's rejecting
 columns. The two outputs have disjoint row supports. At AND partition
@@ -217,7 +215,6 @@ rejecting columns and apply the same argument to the adjoint. Thus
 for a formula with $s$ bit or constant leaves. At a shared gate this
 induction counts occurrences in the unfolded tree.
 
-\newpage
 \section{An explicit binary span problem}
 For a binary matrix $A$ with $m$ columns and target $u$ write
 $f_{A,u}(x)=[u\in\Span_{\F_2}\{A_j:x_j=1\}]$. Use sufficiently large
@@ -237,7 +234,7 @@ vector $z$ supported on enabled data bits, the first block forces
 middle coefficients $Cz$. Thus the remaining condition is exactly
 $Az=u$ with $A=B\operatorname{diag}(r)C$. This realizes $f_{A,u}$.
 
-\paragraph{A good restriction.}
+\subsection*{A good restriction}
 Choose $r,u$ independently uniformly. For fixed nonzero $\lambda,z$,
 $\lambda^\top Az$ is a fair bit by intersection. Hence $Az$ is uniform
 for each $z\ne0$. Given a fixed set $x$, let $Z$ count the subsets
@@ -269,7 +266,7 @@ Conditioning changes acceptance by at most $2^{-16t}$. For $t\ge16$,
 Section~3 bounds accuracy by $1/2+2^{-1-t/4}$. Since $N<1024m$, this
 implies the resource bounds.
 
-\paragraph{Sampling without advice.}
+\subsection*{Sampling without advice}
 Draw $r,u$ independently uniformly and set the pairs as above.
 For a positive input draw the $m$ data bits independently with
 bias $1/16$. If the span test fails, substitute the full $N$-bit
@@ -288,11 +285,11 @@ Their sum with the preceding gap is at most $2^{-t/4}$ for $t\ge16$.
 Taking the balanced mixture proves the sampling assertion.
 \end{proof}
 
-\paragraph{Constructing the encoder.}
+\subsection*{Constructing the encoder}
 \input{encoder}
 
-\paragraph{Formal verification and the shared-gate bound.}
-For $N\ge2^{25}$, \texttt{SharpSpan.Joint.formula} verifies the
+\subsection*{Formal verification and the shared-gate bound}
+For every $N\ge2^{25}$ the Lean theorem \texttt{SharpSpan.Joint.formula} verifies the
 fixed-restriction distributional bound for the specified matrix,
 including the real comparison inequality, the construction of $C$
 and the padding. This covers depth at most $t/8$ or at most
@@ -314,11 +311,10 @@ conclusions using only mathlib definitions. The Lean sources are public at
 \url{https://github.com/bartcortooms/math-papers}, in the directory
 \texttt{binary-span}.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 
-\newpage
 \section{Applications to proof complexity}
 \begin{thm}\label{cp}
 For all sufficiently large $n$ there are polynomial-time constructible
@@ -328,7 +324,7 @@ Stabbing Planes. Tree-like binary semantic Cutting Planes requires
 $2^{\Omega(n)}$ lines.
 \end{thm}
 
-\paragraph{The contradiction.}
+\subsection*{The contradiction}
 The appendix gives a binary matrix $M$ and target $\tau$ with $O(m)$
 rows, $\Theta(m)$ columns and $O(m)$ nonzero entries. Its span predicate
 restricts to \eqref{embed} for an intersecting encoder of length $O(m)$.
@@ -352,7 +348,7 @@ dyadic $m\ge 2^{43}$ with $2^{59}m\le n$ by the appendix.
 Pad to $n$ with private unit clauses. Thus $m=\Theta(n)$, with the
 first padding scale at $2^{102}$.
 
-\paragraph{The input split.}
+\subsection*{The input split}
 Given a positive row and a negative column on the restriction, extend
 them to full shared inputs $s^+,s^-$. Use $s^+$, its left witness and
 the right witness for $s^-$ as one combined assignment. Choose witnesses
@@ -362,7 +358,7 @@ identifies a free directed disagreement. Testing any linear inequality
 on this assignment costs one comparison, since its two private
 contributions and the shared bits split by party.
 
-\paragraph{Cutting Planes.}
+\subsection*{Cutting Planes}
 Axioms are clause inequalities and Boolean bounds. A line is any real
 linear inequality implied on Boolean points by at most two premises.
 The root $0\ge1$ is false. Every false conclusion has a false premise.
@@ -371,7 +367,7 @@ tree argument of Section~3 find a false axiom with at most the proof
 depth or, for trees with $s$ leaves, $\lceil\log_{3/2}s\rceil$
 comparisons. Theorem~\ref{compare} proves both bounds.
 
-\paragraph{Stabbing Planes.}
+\subsection*{Stabbing Planes}
 Follow each split $A\ge b$ versus $A\le b-1$ with one comparison.
 Integrality gives a unique branch. At a leaf the clauses, bounds and
 path inequalities are infeasible over the reals \cite{sp}. Fix Farkas
@@ -382,7 +378,6 @@ Bounds and path conditions hold, so the negative slack identifies a
 false clause. At depth $D$ the list has $O(n+D)$ entries. Hence
 $D+O(\log(n+D))=\Omega(n)$, giving linear depth whether $D<n$ or
 $D\ge n$. This yields no exponential size bound for unbalanced trees.
-\newpage
 \section{Unbounded fan-in multislices}
 A \emph{multislice} of width $w$ is a monotone Boolean gate with some
 $k$ such that it is zero below weight $k$ and one above weight $k+w$.
@@ -445,7 +440,6 @@ The outside exponents are nonnegative by the two layer conditions.
 Those factors act by diagonal contractions. Therefore
 $\|F(z)\|_4\le\|X\|_4$ on both the disk and the interval.
 
-\newpage
 On the disk apply the maximum principle to $F(z)/z^{w+2}$ paired
 with any norm-one dual functional. The singularity at zero is removable.
 For $0\le z\le1/2$ this gives
@@ -459,7 +453,7 @@ $2^{w+3}z$ times $\|X\|_4$ and on the second by $2^{w+1}/z$ times
 that norm. The triangle inequality finishes the proof.
 \end{proof}
 
-\paragraph{Balancing while retaining masks.}
+\subsection*{Balancing while retaining masks}
 Let $G$ be the formula output. Start with $D_G$ from Section~2.
 A subproblem retains the current matrix with all masks imposed so far.
 It has a violated root and some subtrees cut off at nonviolated nodes.
@@ -512,7 +506,6 @@ $(w+1)\log s\le T/400$, using $L\le3\log s$ for $s\ge2$ and $L=0$
 for $s=1$. Conditioning the rows as before proves the result.
 \end{proof}
 
-\newpage
 \section{Real leaves with simple cuts}
 Return to $m=4096t$ and bias $1/16$.
 \begin{prop}\label{scores}
@@ -557,7 +550,7 @@ upper bound on the gap. This proves the assertion after the same
 conditioning step as before.
 \end{proof}
 
-\paragraph{Relation to earlier bounds.}
+\subsection*{Relation to earlier bounds}
 Pitassi and Robere \cite{pr} proved a strongly exponential lower bound
 for ordinary monotone formulas. Their real span programs use linear
 algebra over the reals. The real gates here are arbitrary nondecreasing
@@ -572,7 +565,7 @@ $\Omega(n/\log^2 n)$ and the search reduction. Linear depth for
 semantic Cutting Planes already has a precedent for Tseitin in
 \cite[Theorem 1.6]{fg}. We make no claim of priority.
 
-\paragraph{Limit of the argument.}
+\subsection*{Limit of the argument}
 A directed acyclic graph can represent exponentially many paths.
 The proof pays for each comparison on a path, even if the same
 subcircuit is reached under other transcripts. The formula induction
@@ -580,14 +573,12 @@ works because cutting off a subtree removes those occurrences from
 the remaining search. There is no analogous decrease in the number
 of distinct gates for an unrestricted circuit.
 
-\newpage
 \appendix
 \section{Sparse encoding for Theorem~\ref{cp}}
 We give the construction to account for all variables in Section~5.
 Use $d=m/32$. The constants here affect only the proof complexity application.
 \input{sparse}
 
-\newpage
 \begingroup
 \small
 \begin{thebibliography}{99}

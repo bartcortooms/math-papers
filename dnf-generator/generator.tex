@@ -1,11 +1,9 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{104C59}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
-\hypersetup{pdftitle={A short seed for DNFs and CNFs from small-bias distributions}}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={A short seed for DNFs and CNFs from small-bias distributions},pdfauthor={Bart Cortooms}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\TV}{d_{\rm TV}}
@@ -14,22 +12,17 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\F}{\mathbb F}
 \newcommand{\Err}{\mathrm{Err}}
-\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
 \newtheorem{thm}{Theorem}
 \newtheorem{cor}{Corollary}
 \newtheorem{lem}{Lemma}
 \newtheorem{prop}{Proposition}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\raggedbottom
-\ifdefined\reviewlayout\pagestyle{empty}\fi
+\setlength{\emergencystretch}{1.5em}
+\title[A short seed for DNFs and CNFs]{A short seed for DNFs and CNFs from small-bias distributions}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
+\date{16 December 2026}
 \begin{document}
-\noindent{\color{ink}\huge\bfseries A short seed for DNFs and CNFs\\[2pt]from small-bias distributions\par}
-\vspace{7pt}
-\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
-\par\medskip
-\noindent
+\begin{abstract}
 For constant error, a width-$w$ decision list on fair bits is fooled by
 every distribution whose parities on at most $O(w\log^2(2w))$ coordinates
 have bias $\exp(-O(w\log^3(2w)))$, independently of the length of the list.
@@ -41,8 +34,10 @@ $O(\log n+\log s\,(\log\log s)^3)$. For polynomial size this is
 $O(\log n\,(\log\log n)^3)=o(\log^2n)$. The proof adapts the signed kernel
 of the bounded-independence argument for decision lists \cite{dl}.
 The finite statements are verified in Lean.
+\end{abstract}
+\maketitle
 
-\sectiontitle{1\quad Statements}
+\section{Statements}
 We work on $n$ bits $x\in\{0,1\}^n$ and write $[n]$ for the set of
 coordinates. For $S\subseteq[n]$ put
 $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$, and write $\chi_i=\chi_{\{i\}}$.
@@ -217,7 +212,7 @@ Section 6 records pointwise sandwiching polynomials. Section 7 treats
 size and error, Section 8 the generator. Section 9 compares with earlier
 work and Section 10 describes what Lean checks.
 
-\sectiontitle{2\quad Two estimates from one restriction}
+\section{Two estimates from one restriction}
 For $f\colon\{0,1\}^n\to\mathbb R$ write
 $\widehat f(S)=\E_Qf\chi_S$. The characters are orthonormal under $Q$,
 since $\chi_S\chi_{S'}=\chi_{S\triangle S'}$ and a nonempty parity has
@@ -252,14 +247,14 @@ Moreover
 The restriction and the tree below follow \cite[Section 3]{dl}, specialized
 to fair bits.
 
-\paragraph{The restriction.}
+\subsection*{The restriction}
 Set $\rho=1/(128w)$. Leave each bit live independently with probability
 $\rho$, and otherwise fix it to an independent fair bit. A restriction $R$
 thus consists of a live set $\Lambda\subseteq[n]$ and values
 $z\in\{0,1\}^{[n]\setminus\Lambda}$. For a function $f$ on $\{0,1\}^n$ we
 write $f|_R$ for the resulting function of the live bits.
 
-\paragraph{One tree for the whole index.}
+\subsection*{One tree for the whole index}
 Given $R$, compute the winner by a decision tree on the live bits. Find
 the first term with no false literal among the bits fixed so far. If all
 its bits are fixed, return its index. It is the first satisfied rule,
@@ -308,7 +303,7 @@ $2^L=1+\sum_{t=1}^{L}2^{t-1}$,
 \]
 This proves \eqref{moment}.
 
-\paragraph{Coefficients after restriction.}
+\subsection*{Coefficients after restriction}
 Fix the live set $\Lambda$. Splitting each $B\subseteq[n]$ as $B=S\cup J$
 with $S\subseteq\Lambda$ and $J\subseteq[n]\setminus\Lambda$ gives, for
 $S\subseteq\Lambda$,
@@ -327,7 +322,7 @@ $\rho^{|S|}(1-\rho)^{|B|-|S|}$. Averaging over $\Lambda$ therefore gives
   =\sum_B(1+\rho)^{|B|}\,|\widehat f(B)|^2 .
 \end{equation}
 
-\paragraph{Proof of \eqref{tail}.}
+\subsection*{Proof of \eqref{tail}}
 The value $g_{c,V}(x)$ is determined by $I(x)$. After the restriction,
 $I$ is computed by the tree, so each restricted $g_{c,V}$ is a sum over
 leaves of constants times path indicators and has degree at most $L$.
@@ -343,7 +338,7 @@ has weight at least $(1+\rho)^d\ge\exp(\rho d/2)$, since
 $\ln(1+\rho)\ge\rho/2$. Therefore the left side of \eqref{tail} is at
 most $2\exp(-d/(256w))\binom wv=\beta^2\binom wv$.
 
-\paragraph{Proof of \eqref{ell1}.}
+\subsection*{Proof of \eqref{ell1}}
 Average \eqref{restrict} over $z$ without squaring. Only $J=\varnothing$
 survives, so $\widehat f_i(S)$ is the mean of $\widehat{f_i|_R}(S)$
 conditional on $S\subseteq\Lambda$. This event has probability
@@ -369,10 +364,10 @@ $|\widehat g_{c,V}(S)|\le E(S)$ for every $V$, and
 \]
 This proves Lemma~\ref{two}. \hfill$\square$
 
-\sectiontitle{3\quad The kernel and the grouping of its terms}
+\section{The kernel and the grouping of its terms}
 From here on $w\ge1$, $d\ge400w\HH^2$ is an integer and $D=2d+2w$.
 
-\paragraph{A cutoff with bounded differences.}
+\subsection*{A cutoff with bounded differences}
 As in \cite[Section 2]{dl}, take independent $U_r$ uniform on
 $\{0,\ldots,L_r-1\}$ with
 \[
@@ -397,7 +392,7 @@ constant through $d$,
  (\Delta^h\phi)(q)=0\qquad\text{for }h\ge1\text{ and }q\le d .
 \end{equation}
 
-\paragraph{A signed kernel.}
+\subsection*{A signed kernel}
 For $x,y\in\{0,1\}^n$ put $W=T(x)\cup T(y)$ and define
 \begin{align*}
  K(x,y)&=\sum_{S\subseteq[n]}\phi(|S\setminus W|)\chi_S(x)\chi_S(y)\\
@@ -417,7 +412,7 @@ and also, for every fixed $x$,
                a(x)\,\E[K(x,Y)]=\E[a(Y)K(x,Y)] .
 \end{equation}
 
-\paragraph{Expansion by marks.}
+\subsection*{Expansion by marks}
 On either side of \eqref{equal} write the extra factor as $b(X)c(Y)$,
 where $(b,c)$ is $(a,1)$ or $(1,a)$. Both are labellings pulled back
 along $I$. The empty set $S$ contributes $\E b(X)\,\E c(Y)$, which is
@@ -464,7 +459,7 @@ triple and on $c$, which we suppress. They come from the uniform side
 only. In \cite{dl} the triple $h=0$ contributes nothing above the empty
 set. Under local bias it must be retained.
 
-\paragraph{The second moment of the coefficients.}
+\subsection*{The second moment of the coefficients}
 Fix a triple with $h\ge1$. By \eqref{vanish} the coefficients
 \eqref{kappa} vanish for $|S|\le d$. For fixed $U,S$ there are at most
 $\binom{i+\ell}\ell\binom Dj$ choices of $V$. For fixed $V,S$ there are at
@@ -497,7 +492,7 @@ sum over $h\ge1$:
 Here $D\le3d$, and $d\ge400w\HH^2$ bounds the ratio by
 $4\sqrt3/20+2/400<1/2$.
 
-\sectiontitle{4\quad Soft thresholding: proof of Theorem~\ref{main}}
+\section{Soft thresholding: proof of Theorem~\ref{main}}
 Write $t=\sqrt\eta\le1$ and
 $\beta_0=\sqrt2\exp(-d/(1024w))$, which is at least $\beta$. We bound
 the absolute contribution of all nonempty supports on each side of
@@ -535,7 +530,7 @@ Expanding,
 Since $1+2y>0$, this gives $B\le\mu$.
 \end{proof}
 
-\paragraph{Shrinking the coefficients on the side of $P$.}
+\subsection*{Shrinking the coefficients on the side of $P$}
 Fix one side of \eqref{equal}, with its pair $(b,c)$. For
 $U\subseteq S$ and $1\le|S|\le D$ let $u_{U,S}=\E_P[g_{b,U}\chi_S]$ be
 the raw coefficient in \eqref{term}, and let $v_{U,S}$ be its shrunk
@@ -550,7 +545,7 @@ $\sum_{|U|=k}g_{b,U}^2\le\binom wk$ pointwise,
  \sum_{|U|=k}\ \sum_{d<|S|\le D}v_{U,S}^2\le\binom wk .
 \end{equation}
 
-\paragraph{The main part.}
+\subsection*{The main part}
 Replace $u_{U,S}$ by $v_{U,S}$ in every term \eqref{term}. For a triple
 with $h\ge1$ only $d<|S|\le D$ occurs, by \eqref{vanish}, and the
 replaced sum is $\sum_{|U|=i+\ell}\sum_Sv_{U,S}\kappa_{U,S}$.
@@ -563,7 +558,7 @@ $\widehat c(S)$ is zero, and if $b=1$ the raw coefficient
 $u_{\varnothing,S}=\E_P\chi_S$ has magnitude at most $t^2\le t$, so it
 shrinks to zero.
 
-\paragraph{The cost of the replacements.}
+\subsection*{The cost of the replacements}
 Each replacement changes a raw coefficient by at most $t$. By
 Lemma~\ref{two}, every $|\widehat g_{c,V}(S)|\le E(S)$ and
 $\sum_{|S|\le D}E(S)\le2(128w)^D$. At fixed $h$ and $S$ there are at most
@@ -580,11 +575,11 @@ Theorem~\ref{main}. \hfill$\square$
 The proof gives \eqref{mainbound} with $512$ in place of $1024$. We
 state the weaker constant because it is the one in the Lean statement.
 
-\sectiontitle{5\quad Transferring second moments: proof of Theorem~\ref{grouped}}
+\section{Transferring second moments: proof of Theorem~\ref{grouped}}
 We again bound the nonempty supports on each side of \eqref{equal},
 now using the form \eqref{poly}.
 
-\paragraph{Transferring just these polynomials.}
+\subsection*{Transferring just these polynomials}
 By Cauchy--Schwarz over $X$ and $U$, and the pointwise bound
 $\sum_{|U|=i+\ell}g_{b,U}^2\le\binom w{i+\ell}$, the absolute value of
 each triple \eqref{poly} is at most
@@ -604,7 +599,7 @@ off-diagonal has magnitude at most
 Take square roots and use the triangle inequality. This step uses no
 bound on a sum of squares of Fourier coefficients computed under $P$.
 
-\paragraph{The terms without $\eta$.}
+\subsection*{The terms without $\eta$}
 For $h\ge1$, \eqref{triple} and \eqref{geometric} show that the first
 term of \eqref{cs}, summed over all triples, costs at most $\beta$. For
 $h=0$, if $c=1$ the coefficients
@@ -615,7 +610,7 @@ $\sqrt\eta\sum_S|\kappa_{\varnothing,S}|$, using the bias assumption and
 $|\E_P\chi_S|\le1$, which together give $|\E_P\chi_S|\le\sqrt\eta$. This
 removes the first term of \eqref{cs} also in that case.
 
-\paragraph{The bias term.}
+\subsection*{The bias term}
 For any fixed $S$ and $V$ there are at most $2^D$ choices of
 $U\subseteq S$. By \eqref{diff}, $|\Delta^h\phi|\le2^h$. As
 $h\le2w\le D$, \eqref{ell1} gives
@@ -644,7 +639,7 @@ $\HH\le1+\ln(2w)$, the order $2D$ is
 $O(w(\log^2(2w)+\log(1/\eps)))$ and
 $\log(1/\eta)=2D\log(2^{14}w)+2\log(2/\eps)$.
 
-\sectiontitle{6\quad Explicit sandwiching polynomials}
+\section{Explicit sandwiching polynomials}
 The same calculation gives pointwise sandwiches of small Fourier norm.
 
 \begin{prop}\label{sandwich}
@@ -699,7 +694,7 @@ $2(2w+1)^3$ and $e_\tau\le2\beta$. Altogether the norm of $M$ is
 $\exp(O(D\log(2w)))$.
 \end{proof}
 
-\sectiontitle{7\quad The dependence on size and error}
+\section{The dependence on size and error}
 A conjunction of $k$ literals on distinct variables is a product of $k$
 factors $(1\pm\chi_i)/2$. It has Fourier norm one and constant coefficient
 $2^{-k}$. If $P$ has bias at most $\eta$ through order $k$, the
@@ -745,8 +740,8 @@ $\log(4s/\eps)=O(\log(2s))$, the stated $\log(1/\eta)$.
 The deletion argument does not use $\eps\ge1/s$. For $\eps<1/s$ it
 applies with the displayed $w$, which is then $O(\log(1/\eps))$.
 
-\sectiontitle{8\quad The generator}
-\paragraph{Full bias from two field elements.}
+\section{The generator}
+\subsection*{Full bias from two field elements}
 The ingredients of the following sampler are standard, see
 \cite[Sections 2.1--2.2]{hh}.
 \begin{lem}\label{sampler}
@@ -821,7 +816,7 @@ and uniform on $\F$. The output is therefore the vector \eqref{bits}, and
 Theorem~\ref{gen} applies.
 \end{proof}
 
-\paragraph{Constructing the field.}
+\subsection*{Constructing the field}
 Fields of characteristic two whose degree is a power of two can be built
 uniformly by a quadratic tower. Start from the field of two elements.
 Given a field $\F'$ of $2^k$ elements, represented by $k$ bits with
@@ -859,14 +854,14 @@ For each specified polynomial size bound this is
 $O(\log n\,(\log\log n)^3)=o(\log^2n)$ as $n$ grows.
 \end{proof}
 
-\paragraph{One family for all polynomial bounds.}
+\subsection*{One family for all polynomial bounds}
 A single family that eventually covers every polynomial size bound can use
 $s=n^{\lceil\log\log(4n)\rceil}$. Its seed length is still
 $O(\log n\,(\log\log n)^4)$. An integer implementation can replace that
 exponent by the binary digit count of the binary digit count of $4n$. The
 extra iterated logarithm is unnecessary when the size bound is specified.
 
-\paragraph{Sampling local bias.}
+\subsection*{Sampling local bias}
 Theorems \ref{main} and \ref{grouped} need small bias only through order
 $r=2D$. For completeness, here is the standard sampling argument for
 local bias. Let $n,r\ge1$ and $0<\eta<1/2$. Choose a field of
@@ -902,7 +897,7 @@ DNF, and complementation gives CNFs. In this regime one can even use
 full bias by outputting $Y$ directly with $k=n$ in the second field
 construction. That is the sampler of Theorem~\ref{gen}.
 
-\sectiontitle{9\quad Comparison with earlier work}
+\section{Comparison with earlier work}
 De, Etesami, Trevisan and Tulsiani \cite[Theorems 4.1--4.2]{detl} give
 width and size bounds for DNFs under full bias. Gopalan, Meka and
 Reingold \cite[Section 3]{gmr} already use local bias and obtain a
@@ -936,7 +931,7 @@ We compare only with the cited statements. No specialist has confirmed
 that the results here are new, and these comparisons make no assertion of
 priority.
 
-\sectiontitle{10\quad What Lean checks}
+\section{What Lean checks}
 Five Lean files state the finite conclusions and collectively import
 only mathlib. Their names are \texttt{ExpectedBias}, \texttt{ExpectedSampler},
 \texttt{ExpectedGenerator}, \texttt{ExpectedTenth} and
@@ -949,7 +944,7 @@ the bit value one, which changes $\E_P\chi_S$ by the fixed sign
 $(-1)^{|S|}$. No switching, Fourier or fooling bound is a hypothesis of
 any of the statements below.
 
-\paragraph{First satisfied rule.}
+\subsection*{First satisfied rule}
 \texttt{SmallBias.winners} proves Theorem~\ref{main}: for every set $A$
 of indices, the probabilities that the first satisfied index lies in $A$
 differ by at most $\Err(w,d,t)$ as defined in \eqref{errdef}. It suffices
@@ -957,11 +952,11 @@ that the rules cover the cube. An empty last rule ensures this. The
 underlying statement permits any real labelling of the indices in
 $[-1,1]$. The proof uses soft thresholding as in Section 4.
 
-\paragraph{DNFs of arbitrary width.}
+\subsection*{DNFs of arbitrary width}
 \texttt{SmallBias.dnfs} proves the DNF case of Corollary~\ref{dnf} with
 the bound \eqref{dnfbound}, for $s$ terms of arbitrary widths.
 
-\paragraph{The sampler and the generator.}
+\subsection*{The sampler and the generator}
 Lemma~\ref{sampler} is \texttt{Sampler.full\_bias}. From the DNF
 statement, \texttt{SmallBias.with\_sampler} derives
 Proposition~\ref{direct}. The declaration \texttt{SmallBias.tenth} proves the displayed bound of
@@ -976,7 +971,7 @@ The proof derives the field threshold and constructs the character. The
 Lean statements use the integer logarithm with value zero at zero, and
 also allow $n=0$ and $s=0$.
 
-\paragraph{Paper arguments.}
+\subsection*{Paper arguments}
 The following are not formalized: the construction of the encoded fields
 in polynomial time and the running time of the generator; the padding of
 shorter DNFs and the reduction from CNFs; the asymptotic simplification of
@@ -993,7 +988,7 @@ depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
 \url{https://github.com/bartcortooms/math-papers}, in the directory
 \texttt{dnf-generator}.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 

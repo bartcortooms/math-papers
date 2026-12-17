@@ -1,11 +1,9 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{104C59}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
-\hypersetup{pdftitle={Sharp robustness of Chow parameters},pdfsubject={Halfspaces on the uniform Boolean cube}}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Sharp robustness of Chow parameters},pdfauthor={Bart Cortooms}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
@@ -18,20 +16,13 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\raggedbottom
-\ifdefined\reviewlayout\pagestyle{empty}\fi
+\setlength{\emergencystretch}{1.5em}
+\title[Sharp robustness of Chow parameters]{Sharp robustness of Chow parameters}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
+\date{16 December 2026}
 \begin{document}
-\noindent{\color{ink}\huge\bfseries Sharp robustness of Chow parameters\par}
-\vspace{5pt}
-\noindent{\large Compressing the scores of halfspaces on the Boolean cube}\par
-\vspace{8pt}
-\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
-\medskip
-
-\noindent\textbf{Abstract.}
+\begin{abstract}
 How accurately do the mean and the individual bit correlations determine a halfspace?
 For Chow error $\delta$ we show that the dimension-free worst-case distance
 is $\exp(-\Theta(s/\log s))$, where $s=\log(1/\delta)$. The upper bound is
@@ -44,6 +35,8 @@ frequencies with large characteristic function and then among input values
 where the score constraints are tight. The determinants from the two counts
 cancel. We also obtain matching joint dependence on dimension and accuracy,
 up to constants in the exponent, for approximation by integer weights.
+\end{abstract}
+\maketitle
 
 \section{Results}
 
@@ -85,7 +78,6 @@ sufficiently large $s$. Then $L^{-150L}\ge e^{-s/2}>\delta$.
 For the equivalent lower bound on Chow distance take
 $L=\lceil\log_2(8/\eps)\rceil$. Section~\ref{sec:lower} proves sharpness.
 Throughout the paper logarithms without subscripts are natural.
-\newpage
 
 \subsection{Integer weights and reconstruction}
 
@@ -113,7 +105,7 @@ particular restriction and a hard threshold on the remaining variables.
 The latter must then be represented with a margin on the scale forced by
 the former. We give the proof in Section~\ref{sec:joint}.
 
-\paragraph{Reconstruction from approximate parameters.}
+\subsection*{Reconstruction from approximate parameters}
 Combine Theorem~\ref{thm:finite} with the algorithm of De, Diakonikolas,
 Feldman and Servedio \cite[Theorem 10]{DDFS}. Given the Chow vector of an
 unknown $n$-bit halfspace to Euclidean error at most
@@ -163,7 +155,6 @@ $\exp(O(L^2))$. The next sections explain why a pair of determinants
 gives $\exp(O(L\log L))$ instead. The upper and lower bounds use only
 elementary finite arguments apart from the stated algorithmic application.
 
-\newpage
 \section{Compressing a threshold score}\label{sec:compression}
 
 Write $\clip_r(t)=\max(-r,\min(r,t))$, $\eta=2^{-L}$ and $K=2^{20L}$.
@@ -231,7 +222,6 @@ Set $Y=B^\top X$. Then $S=\langle r,X\rangle+\langle v,Y\rangle$.
 Our task is to change $v$ while controlling $\|Bv\|_2$ in the new
 representation. The integer structure of $Y$ will be used twice.
 
-\newpage
 \section{Counting frequencies and input values}\label{sec:count}
 
 \begin{lemma}[A determinant count]\label{lem:count}
@@ -295,7 +285,6 @@ put $V=H/p$. Equation (1) gives at most $2(30L)^d|\det V|$ per atom,
 which suffices. Empty matrices have determinant one, so this also covers $d=0$.
 \end{proof}
 
-\newpage
 \section{Replacing the large coefficients}\label{sec:replace}
 
 For a finite spanning set $\mathcal S\subset\Z^d$, consider the following
@@ -357,10 +346,9 @@ of (2). In the other two cases both scores have the same sign and absolute
 value at least one, with the original absolute value strictly larger than one.
 \end{proof}
 
-\newpage
 \section{From scores to Chow distance and integer weights}\label{sec:deductions}
 
-\paragraph{A tie-free homogeneous representation.}
+\subsection*{A tie-free homogeneous representation}
 Move the threshold slightly down, preserving every label, so that
 $\langle a,x\rangle-t$ is never zero. This is possible by finiteness,
 including for constant functions. With a fresh independent uniform sign $Z$
@@ -416,11 +404,9 @@ $(n+1)^{(n+1)/2}$ in absolute value. Taking the better bound, with
 $L=\max(1000,\lceil\log_2(8/\eps)\rceil)$, proves the assertion.
 \end{proof}
 
-\newpage
 \input{lower}
 
 
-\newpage
 \section{Verification and dependencies}
 
 The accompanying Lean 4.28.0 development has separate statements that import
@@ -453,7 +439,7 @@ a published algorithm. All main Lean declarations depend only on the axioms
 sources are public at \url{https://github.com/bartcortooms/math-papers}, in
 the directory \texttt{robust-chow}.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 

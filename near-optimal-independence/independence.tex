@@ -1,11 +1,9 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{104C59}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
-\hypersetup{pdftitle={Near-optimal bounded independence for constant-depth circuits}}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Near-optimal bounded independence for constant-depth circuits},pdfauthor={Bart Cortooms}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\one}{\mathbf 1}
 \newcommand{\Pp}{\mathbb P}
@@ -15,22 +13,17 @@
 \newcommand{\cB}{\mathcal B}
 \newcommand{\Hi}{\Pi^{+}}
 \newcommand{\nb}{\nabla}
-\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
 \newtheorem{thm}{Theorem}
 \newtheorem{cor}{Corollary}
 \newtheorem{lem}{Lemma}
 \newtheorem{prop}{Proposition}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\raggedbottom
-\ifdefined\reviewlayout\pagestyle{empty}\fi
+\setlength{\emergencystretch}{3em}
+\title[Near-optimal bounded independence]{Near-optimal bounded independence for constant-depth circuits}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
+\date{16 December 2026}
 \begin{document}
-\noindent{\color{ink}\huge\bfseries Near-optimal bounded independence\\[2pt]for constant-depth circuits\par}
-\vspace{7pt}
-\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
-\medskip
-\noindent
+\begin{abstract}
 For every fixed depth $d\ge2$, every $q$-wise independent distribution on
 $n$ fair bits fools every AND/OR circuit of depth $d$ with $m$ gates to
 error $\eps$, where
@@ -49,9 +42,11 @@ at every error and with constants of its own, and the key lemma, a
 simultaneous bound for mixed Fourier derivatives of the children of the
 output gate, are verified in Lean; the small-bias theorem is a written
 proof.
+\end{abstract}
+\maketitle
 
-\sectiontitle{1\quad Statements}
-\paragraph{Conventions.}
+\section{Statements}
+\subsection*{Conventions}
 We work on the cube $\{-1,1\}^n$ and write $[n]$ for the set of
 coordinates. For $S\subseteq[n]$ put $\chi_S(x)=\prod_{j\in S}x_j$.
 Throughout, $Q$ is the uniform law on $\{-1,1\}^n$, called the fair law.
@@ -82,7 +77,7 @@ is the largest number of AND and OR gates on a path. A circuit computes a
 function $F\colon\{-1,1\}^n\to\{0,1\}$. A law $P$ \emph{$\eps$-fools} $F$ if
 $|\E_PF-\E_QF|\le\eps$.
 
-\paragraph{Parameters.}
+\subsection*{Parameters}
 Fix integers $d\ge2$ and $m\ge2$ and a real $0<\eps<1/2$. Put
 \begin{equation}\label{par1}
  s=d-1,\qquad L=\lceil\ln(100m/\eps)\rceil,\qquad
@@ -201,7 +196,7 @@ $(\log_2m)^{d+24c}\ln(1/\eps)$. In this range of depths the bound
 $(\log m)^{d+O(1)}\log(1/\eps)$. For larger depths we do not claim a
 bound of that literal form with an absolute multiplier.
 
-\paragraph{The lower bound.}
+\subsection*{The lower bound}
 For fixed $d\ge2$, parity on $\Theta_d(\ln^{d-1}m)$ bits has a depth-$d$
 circuit with at most $m$ gates, and conditioning the fair law on the value
 of that parity preserves all proper marginals. Hence independence of
@@ -212,12 +207,12 @@ With the dependence on the error, the known lower bound is
 $\Omega((\log m)^{d-1}\log(1/\eps))$. At fixed error Theorem~\ref{fixed}
 exceeds the lower bound by the factor $O_{d,\eps}((\ln\ln(4m))^2)$.
 
-\paragraph{Constants.}
+\subsection*{Constants}
 The constants in \eqref{par1}--\eqref{par4} are sufficient for the proof
 below. No attempt was made to optimize them, and they are large. For
 example $C_2=4\cdot214\cdot2^{19}=448790528$ and $C>10^{14}$.
 
-\sectiontitle{2\quad Overview of the proof}
+\section{Overview of the proof}
 After a normalization the circuit is a disjunction
 $F=\bigvee_{i=1}^Nf_i$ of $N\le2m+1$ children of depth at most $d-1$. Let
 $a_i=f_i\prod_{j<i}(1-f_j)$ be the indicator that $f_i$ is the first true
@@ -276,8 +271,8 @@ shows that the functions involved have exponentially small mass there.
 For $\eps<1/m$ the preliminary bound of order
 $\ln^{d-1}(2m)\ln(m/\eps)$ already has the required order.
 
-\sectiontitle{3\quad The simultaneous derivative lemma}
-\paragraph{Statement.}
+\section{The simultaneous derivative lemma}
+\subsection*{Statement}
 Let $I$ be a finite nonempty index set. For a set $A\subseteq[n]$, an
 integer $b\ge0$ and a real function $p$ on the cube put
 \begin{equation}\label{marked}
@@ -346,7 +341,7 @@ coefficients for an arbitrary selector (Proposition~\ref{coef}) and the
 conclusion \eqref{simbound} when exact matching is replaced by a small
 bias (Proposition~\ref{energy}).
 
-\paragraph{Noise, auxiliary signs and a grid.}
+\subsection*{Noise, auxiliary signs and a grid}
 Let $\Lambda\subseteq[n]$, $z\in\{-1,1\}^n$ and $u\in[-1/2,1/2]$. Let $V$
 be a random sign vector with $V_j=1$ for $j\notin\Lambda$ and with
 independent entries of mean $u+z_j/2$ for $j\in\Lambda$. For a real
@@ -396,8 +391,10 @@ that \emph{(Approx)} and \emph{(Joint)} hold with $R$ in place of $P$,
 and assume \emph{(Restricted)} with $\alpha=210$, $\eta=1/2$. Assume
 also that there is $\beta\ge0$ with
 \begin{equation}\label{gramhyp}
+\begin{gathered}
  \E_R\mathfrak p^2\le\E_Q\mathfrak p^2+\beta A(\mathfrak p)^2\ \text{ for all polynomials $\mathfrak p$ of degree
- at most $W$},\qquad \beta\max_iA(p_i)^2\le e^{-200W}.
+ at most $W$},\\ \beta\max_iA(p_i)^2\le e^{-200W}.
+\end{gathered}
 \end{equation}
 Let $1\le r\le2W$ and $\delta=\xi r/W$ in \eqref{Bj}. Then for every map
 $x\mapsto i(x)\in\{1,\dots,N\}$ and every $0\le j\le W$,
@@ -593,8 +590,8 @@ recurrence. The general constants $\alpha,\eta,\tau$ enter as follows:
 the primary mask has density $2\eta L/W$, it is thinned at rate
 $\tau r/(2L)$, and $\delta=\eta\tau r/W$.
 
-\sectiontitle{4\quad The three inputs for circuits}
-\paragraph{Normalization.}
+\section{The three inputs for circuits}
+\subsection*{Normalization}
 A circuit is in \emph{negation normal form} if it has no negations, so
 that all negations sit in the literals. Given any circuit of size at most
 $m$, keep for each gate both the gate and its dual, in which AND and OR
@@ -638,7 +635,7 @@ $g$ and $a_i$ are as in Lemma~\ref{norm}. Then
  \sum_ia_i=F,\qquad a_if_i=a_i,\qquad f_ig=0,\qquad a_ia_j=0\ \ (i\ne j).
 \end{equation}
 
-\paragraph{Switching for one ordered list.}
+\subsection*{Switching for one ordered list}
 A \emph{labelled list} is a sequence of terms $t_1,\dots,t_K$, each a
 conjunction of literals on distinct coordinates, with labels
 $\beta_1,\dots,\beta_K$ and a default label. Its value at an input is the
@@ -745,7 +742,7 @@ $\lambda_0$-restriction followed by a $(\lambda/\lambda_0)$-restriction of
 the free coordinates, which does not increase the depth.
 \end{proof}
 
-\paragraph{Tal's Fourier bounds.}
+\subsection*{Tal's Fourier bounds}
 Recall $A(h)=\sum_S|\widehat h(S)|$ from Section~3. For a function $h$
 on the cube write also
 \[
@@ -805,7 +802,7 @@ increase with $T'$. The nonconstant coefficients of $G$ are $-\tfrac12$
 times those of $1-2G$. Finally $A_0(G)=|\E_QG|\le1$ in all cases.
 \end{proof}
 
-\paragraph{Truncation under small bias.}
+\subsection*{Truncation under small bias}
 Let $\Pi_w$ denote the orthogonal projection in $L^2(Q)$ onto polynomials
 of degree at most $w$. The next proposition is the preliminary bound. Its
 proof uses the expansion of \cite{cd}: the two identities
@@ -925,7 +922,7 @@ Lemma~\ref{tal}. With $|\E_P(f-\Pi_wf)|\le\|f-\Pi_wf\|_{L^2(P)}$ and
 $\gamma\le\sqrt\gamma$ this gives \eqref{B2}.
 \end{proof}
 
-\paragraph{The inputs at the parameters of Section~1.}
+\subsection*{The inputs at the parameters of Section~1}
 Recall \eqref{par1}--\eqref{par4}. Put
 \begin{equation}\label{MB}
  M=1+4mL,\qquad T_j=2^{19j}(2L)^{j-1},\qquad B=4\,(2T_{d+1})^J .
@@ -1007,7 +1004,7 @@ $1+\sum_{j=1}^J2(2T_{d+1})^j\le1+\tfrac83(2T_{d+1})^J\le4(2T_{d+1})^J=B$,
 since $2T_{d+1}\ge4$.
 \end{proof}
 
-\sectiontitle{5\quad The fixed-error transfer}
+\section{The fixed-error transfer}
 The following proposition is stated for a law with small bias. For
 Theorem~\ref{fixed} it is used with $\gamma=0$.
 
@@ -1214,7 +1211,7 @@ Here $\gamma B\le tB^2\le \eps_J\le e^{-600L}$ and $N\le e^{2L}$, so the last
 three terms sum to at most $11e^{-198L}$.
 \end{proof}
 
-\paragraph{Proof of Theorem~\ref{fixed}.}
+\subsection*{Proof of Theorem~\ref{fixed}}
 Let $P$ be $q_1$-wise independent, where $q_1=2J$ and $J=2k_1+W$. By
 Lemma~\ref{norm} it suffices to treat $F=\bigvee_{i\le N}f_i$. Apply
 Proposition~\ref{transfer} with $k=k_1$, $\gamma=0$, $p_i=\Pi_Wf_i$ and
@@ -1233,8 +1230,8 @@ $W=O_{d,\eps}(\ln^{d-1}(2m))$ and
 $H\le1+\ln(2W)=O_{d,\eps}(\ln\ln(4m))$, which gives the order of
 $q_1=4k_1+2W$. \hfill$\square$
 
-\sectiontitle{6\quad All errors}
-\paragraph{The case $\eps<1/m$ and the bound \eqref{crude}.}
+\section{All errors}
+\subsection*{The case $\eps<1/m$ and the bound \eqref{crude}}
 Let $0<\eps<1/2$ be arbitrary and let $T$, $C_0$, $w$ be as in
 Theorem~\ref{all}(b). Apply Proposition~\ref{trunc} to the circuit itself,
 with $d'=d$ and $M=m$. If $P$ has bias at most
@@ -1255,7 +1252,7 @@ $q_2=2w=O_d(\ln^{d-1}(2m)\ln(1/\eps))$, which is \eqref{order} in case (b).
 For the bias, $\ln(1/\gamma)=2\ln(2(C_0+4)/\eps)+2w\ln(2T)$ and
 $\ln(2T)=O_d(\ln\ln(4m))$, so $\ln(1/\gamma)=O_d(q_2\ln\ln(4m))$.
 
-\paragraph{The case $\eps\ge1/m$: setting.}
+\subsection*{The case $\eps\ge1/m$: setting}
 For the rest of this section let $k=k_2=\lceil C_*W(H^2+\ell)\rceil$,
 $J=2k+W$, and let $P$ have bias at most $\gamma\le\gamma_k$ through order
 $2J$, with $t=\sqrt\gamma$. Let $F$, $f_i$, $a_i$, $g$, $p_i=\Pi_Wf_i$
@@ -1443,7 +1440,7 @@ Finally $4^a\cdot64\cdot9^r\le2304^r\le(2304^2)^{a/2+b}$, and
 $C=2304^2/\xi$.
 \end{proof}
 
-\paragraph{The two orderings.}
+\subsection*{The two orderings}
 We bound the pairings in \eqref{grouped}, with the coefficients $c_S$
 set to zero below level $j_0$. For $r>L$ we use \eqref{pair}, which
 gives $\theta^r$ for each pair. This split is made for convenience; the
@@ -1471,7 +1468,7 @@ $Q$,
 \]
 again by the computation in \eqref{pair}.
 
-\paragraph{Conclusion.}
+\subsection*{Conclusion}
 There are at most $r+1\le2^r$ pairs with $a+b=r$, and
 $2\theta\le1/32$ by \eqref{thetasmall}. Summing both orderings and using
 \eqref{twosided} and \eqref{grouped},
@@ -1484,7 +1481,7 @@ Each of $e^{-198L}$, $e^{-24\ell}$ and $32^{-L}$ is at most
 $e^{-\ell}\le\eps/100$, so the right side of \eqref{final} is at most
 $\eps$.
 
-\paragraph{Proof of Theorem~\ref{all}.}
+\subsection*{Proof of Theorem~\ref{all}}
 Case (b) was proved at the beginning of this section. In case (a) let
 $P$ be $q_2$-wise independent, $q_2=2J$. Then $\gamma=0$, and (T3) holds
 for $P$ and $Q$ by Lemma~\ref{sim}, as in the proof of
@@ -1494,14 +1491,14 @@ $L\le\ln(100m^2)+1=O(\ln(2m))$, hence $W=O_d(\ln^{d-1}(2m))$ and
 $H\le1+\ln(2W)=O_d(\ln\ln(4m))$. Also $\ell\le\ln(100/\eps)+1=O(\ln(1/\eps))$.
 So $q_2=4k_2+2W$ satisfies \eqref{order}. \hfill$\square$
 
-\paragraph{Proof of Corollary~\ref{open}.}
+\subsection*{Proof of Corollary~\ref{open}}
 The first two claims were derived from \eqref{order} after the statement.
 The bound \eqref{crude} was proved at the beginning of this section; a
 $q$-wise independent law is $q'$-wise independent for every $q'\le q$.
 \hfill$\square$
 
-\sectiontitle{7\quad Small bias}
-\paragraph{Proof of Theorem~\ref{bias}.}
+\section{Small bias}
+\subsection*{Proof of Theorem~\ref{bias}}
 Part (ii) was proved in Section~6. For part (i) let $k=k_1$ or $k=k_2$,
 $J=2k+W$, and let $P$ have bias at most $\gamma\le\gamma_k$ through order
 $2J$. Proposition~\ref{transfer} and the argument of Section~6 were
@@ -1535,7 +1532,7 @@ $\ln(1/\gamma_{k_2})=O_d(q_2\ln\ln(4m))$. For fixed $\eps$ and $k=k_1$ the
 same holds with a constant depending on $d$ and $\eps$. The case
 $\eps<1/m$ was treated in Section~6. \hfill$\square$
 
-\sectiontitle{8\quad Comparison with earlier work}
+\section{Comparison with earlier work}
 All statements in this section concern laws that match the fair law on
 small sets, or have small bias there, and circuits of depth $d$ with $m$
 gates.
@@ -1594,12 +1591,12 @@ complexity from 2024 through 16 December 2026 did not locate an earlier
 result of the order of Theorem~\ref{all}. We make no assertion of
 priority beyond the works compared.
 
-\sectiontitle{9\quad What Lean checks and what it does not}
+\section{What Lean checks and what it does not}
 In summary, the theorem at exact matching, at every error, and the key
 lemma are verified in Lean; the small-bias theorem is a written proof.
 The details follow.
 
-\paragraph{Checked: the key lemma.}
+\subsection*{Checked: the key lemma}
 Lemma~\ref{sim} is verified in Lean. Its statement is the proposition
 \texttt{Witness.Simultaneous} of the module \texttt{ExpectedWitness}, with
 the hypotheses \texttt{Match}, \texttt{Approx}, \texttt{Joint} and
@@ -1623,7 +1620,7 @@ with Lean 4.28.0 against mathlib v4.28.0. The five theorems named above
 depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}.
 
-\paragraph{Checked: the fixed-error theorem at exact matching.}
+\subsection*{Checked: the fixed-error theorem at exact matching}
 The fixed-error theorem for laws that match the fair law exactly has
 since been formalized from beginning to end. The
 Lean theorem \texttt{AC.bounded\_independence} proves the proposition
@@ -1704,7 +1701,7 @@ The unrolled class is larger than the class of circuits, because the
 children of different occurrences are chosen independently and the total
 number of gates is not bounded.
 
-\paragraph{Checked: every error at exact matching.}
+\subsection*{Checked: every error at exact matching}
 The Lean theorem \texttt{AC.all\_errors} proves the proposition
 \texttt{AC.AllErrors} of the file \texttt{ExpectedFull}, which imports
 only mathlib, \texttt{ExpectedGain}, \texttt{ExpectedRate} and
@@ -1757,7 +1754,7 @@ Lean sources are public at
 \url{https://github.com/bartcortooms/math-papers}, in the directory
 \texttt{near-optimal-independence}.
 
-\paragraph{Not checked.}
+\subsection*{Not checked}
 Theorem~\ref{bias} is a written proof and is not machine-checked. For
 Theorems~\ref{fixed} and~\ref{all}, what is machine-checked are the two
 statements displayed above, with $q_0$, $q_3$ and the unrolled class; the
@@ -1781,7 +1778,7 @@ cover a law with nonzero bias, and the final Lean statements do not
 export the coefficient bound \eqref{A} that Section~6 uses under the fair
 law.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 

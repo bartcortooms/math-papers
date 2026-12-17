@@ -1,4 +1,4 @@
-\paragraph{A mixing graph.}
+\subsection*{A mixing graph}
 We use two sizes of the same graph family. Put
 $q=2^{24}$, $D=q^2=2^{48}$, $\epsilon=1/272$ and $\lambda=1/128$.
 For every power of two $v\ge1$ construct a $D$-regular bipartite
@@ -45,7 +45,7 @@ $D^2$ remains, then grow back to $v$. Take left and right copies
 with this adjacency between them. The claim follows by centering
 the two indicators and applying Cauchy--Schwarz.
 
-\paragraph{A code with sparse defining equations.}
+\subsection*{A code with sparse defining equations}
 Take dyadic $m\ge2^{43}$, $h=32m$ and $v=h/D$. Following Sipser
 and Spielman \cite{ss}, put a bit on each of the $h$ edges. At each
 vertex impose the same $31D/64$ binary checks with local distance
@@ -68,7 +68,7 @@ of fractions above $\lambda$, so mixing gives an edge between them.
 At that edge both triples have weight two and share a one.
 Thus $P$ is intersecting on $W$ with output length $p=3Dh$.
 
-\paragraph{The sparse matrix.}
+\subsection*{The sparse matrix}
 Take as columns of $M$ the coefficient columns of the following
 system over $\F_2$. Write $\tau$ for its right hand side.
 \[
@@ -82,7 +82,7 @@ its own input bit enabling its column. A disabled variable must be zero.
 There are fewer than $7Dh$ columns, $4Dh$ rows and $17Dh$ nonzero
 entries, since $H,P$ have at most $Dh,4Dh$ entries equal to one.
 
-\paragraph{Scale of the contradiction.}
+\subsection*{Scale of the contradiction}
 In the parity-chain encoding, count one shared and
 two coefficient bits per column and one dual bit per row. The two
 matrix products need at most $34Dh$ XOR outputs and the target
@@ -91,7 +91,7 @@ is between $6Dh$ and $64Dh=2^{59}m$. The lower bound counts just
 the two $a$ blocks of shared bits. These are asymptotic constructions
 with very large constants, even before the fixed searches above.
 
-\paragraph{The restriction.}
+\subsection*{The restriction}
 Choose a set $I$ of $\dim W$ coordinates on which projection from $W$
 is bijective, using pivot rows of a generator matrix with basis vectors
 as columns. For an ordered subset $J\subseteq I$ of size $m$, let

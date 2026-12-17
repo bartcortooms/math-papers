@@ -28,7 +28,7 @@ that lemma throughout.
 Pinning inputs costs no gates. The span function of $M,\tau$ therefore
 requires more than $2^{L/256}$ monotone real gates.
 
-\paragraph{The contradiction.}
+\subsection*{The contradiction}
 Use shared bits $s$ for the columns of $M$. The left side asserts the
 existence of a binary vector $c$ with $Mc=\tau$ and $c_j\le s_j$.
 The right side asserts the existence of a binary vector $y$ with
@@ -48,7 +48,7 @@ The total number of variables and clauses is $O(m)$ by sparsity,
 including the parity of $\tau^{\mathsf T}y$. The shared bits alone
 give $n=\Omega(m)$.
 
-\paragraph{Interpolation.}
+\subsection*{Interpolation}
 For completeness we specialize the argument of Hrube\v{s}
 \cite[Theorem 1]{hrubes}. Fix $s$ and write each proof line as
 \[
@@ -86,7 +86,7 @@ fresh left-private variables forced to one by unit clauses.
 This keeps $L=\Theta(\sqrt n)$ and the same interpolation argument
 applies, proving Theorem~\ref{cpresult}.
 
-\paragraph{More premises.}
+\subsection*{More premises}
 For a power of two $2\le k\le L/256$, allow up to $k$ premises per
 semantic inference. Minimize over the assignments meeting all their
 thresholds. The same induction applies, with one monotone real gate
@@ -95,7 +95,7 @@ arity bounds of Theorem~\ref{sep} and Lemma~\ref{embed} give
 $2^{\Omega(\sqrt n/k)}$ lines. In particular every fixed premise
 bound preserves the square-root exponent, by rounding up to a power of two.
 
-\paragraph{A short algebraic refutation.}
+\subsection*{A short algebraic refutation}
 The same formulas have polynomial-size, degree-three Polynomial Calculus
 refutations over $\F_2$. Represent each clause by the product of its
 literal falsity indicators, set equal to zero. Adding the four clause

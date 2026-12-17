@@ -1,9 +1,9 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[margin=1.04in]{geometry}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Limited independence and a square-root lower bound for monotone real circuits},pdfdisplaydoctitle=true}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Limited independence and a square-root lower bound for monotone real circuits},pdfauthor={Bart Cortooms}}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
@@ -15,12 +15,11 @@
 \newcommand{\Span}{\operatorname{span}}
 \newcommand{\ind}{\mathbf 1}
 \setlength{\emergencystretch}{1.5em}
-\raggedbottom
-\title{Limited independence and a square-root lower bound\\for monotone real circuits}
-\author{Bart Cortooms\\{\small ORCID 0009-0008-6990-7790}}
+\title[A square-root lower bound for monotone real circuits]{Limited independence and a square-root lower bound for monotone real circuits}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
 \date{16 December 2026}
 \begin{document}
-\maketitle
 \begin{abstract}
 We prove a $2^{\Omega(\sqrt N)}$ gate lower bound for an explicit total
 monotone function in uniform $\mathsf{NC}^2$ on $N$ input bits, even for binary
@@ -44,6 +43,7 @@ one satisfied term intact. Lean verifies the finite probability bounds,
 the deterministic encoder and the circuit bound for a specified
 matrix at every sufficiently large length.
 \end{abstract}
+\maketitle
 
 \section{Statements and context}
 All logarithms are base two unless written $\ln$. A monotone real gate
@@ -83,7 +83,7 @@ decides the total function in polynomial time. Section~\ref{cp}
 gives a proof complexity consequence. Section~\ref{scope} records
 the stronger uniform $\mathsf{NC}^2$ upper bound.
 
-\paragraph{Prior work.}
+\subsection*{Prior work}
 The separation of span programs from monotone circuits has precedents
 in lifting \cite{gkrs}. Cavalar, Fabris, Mukhopadhyay, Srinivasan and
 Yehudayoff \cite[Theorem 1.5 and Section 4]{cf} use random binary
@@ -101,7 +101,7 @@ history, including for clique \cite[Section 1]{rossman}. Our two laws
 are highly correlated within a sample. We give no uniform-input
 correlation bound and make no claim of priority.
 
-\paragraph{Spread and hitting.}
+\subsection*{Spread and hitting}
 A random set $Z$ is $r$-spread through order $a$ if
 $\Pr[S\subseteq Z]\le r^{-|S|}$ whenever $|S|\le a$. Without a
 qualification we require this for all $S$. A family has width $w$
@@ -155,7 +155,7 @@ since $r>1$. Thus the intersection of the chosen terms is exactly $S$.
 Apply Theorem~\ref{hit} to the residuals, including the case in which
 one residual is empty.
 
-\paragraph{Why width one needs a separate estimate.}
+\subsection*{Why width one needs a separate estimate}
 For $w/\delta\ge2$ we have $\log(4w/\delta)\le3\log(w/\delta)$.
 Otherwise $w=1$ and $\delta>1/2$. Here $\log(1/\delta)$ tends to
 zero as $\delta$ tends to one, so the second statement needs its own
@@ -171,7 +171,7 @@ since $(1-\delta)/\delta\le2(1-\delta)\le2\ln(1/\delta)$. The
 whole family works.
 \end{proof}
 
-\paragraph{Overview.}
+\subsection*{Overview}
 The proof has three separate steps. We transfer a product hitting
 estimate by an orthogonal expansion. We then approximate each real
 gate by a maximum of scores on short terms. A triangular rank argument
@@ -192,7 +192,7 @@ We use the encoding argument behind the spread lemma, as quoted in
 width reduction after an unusually large loss. The state needs only
 the sampled set $C$ and a width cap $s$.
 
-\paragraph{One round.}
+\subsection*{One round}
 Keep the original term masses throughout. A label $L\in\mathcal T$
 is live at $(C,s)$ if some $T\in\mathcal T$ has
 $T\setminus C\subseteq L$ and $|T\setminus C|\le s$.
@@ -223,7 +223,7 @@ the product law, their contribution is at most
 The last step uses $2|F|\ge s+1$. Sum over the at most $2^s$ choices
 and then over $V$ to prove the claim.
 
-\paragraph{Retries.}
+\subsection*{Retries}
 Require the mass of nonlive labels to be strictly below $2^{-s}$.
 For $s>0$ always add $W$ to $C$. If $D(W)<2^{-s}$ halve the cap,
 rounding down. This preserves the requirement since
@@ -324,7 +324,7 @@ Here $w\le b$ gives $2^{j+3w}\theta^j\le4^{-j}$ for $j>b$,
 while $4^{-b}\le\delta$ and $\varepsilon\le\delta/8$.
 \end{proof}
 
-\paragraph{Scope of the formal proof.}
+\subsection*{Scope of the formal proof}
 The accompanying Lean declarations \texttt{SharpSpan.hitting},
 \texttt{SharpSpan.sunflower} and \texttt{SharpSpan.question\_one}
 prove the finite statements above, including the product estimate.
@@ -406,7 +406,7 @@ has width at most $w$. Its value is exactly $g$ of the children's
 approximations, since a tuple of their individual maxima attains the
 upper bound from monotonicity.
 
-\paragraph{A short offer with a controlled error.}
+\subsection*{A short offer with a controlled error}
 We first prove a claim for any list $H$ of width at most $w$.
 Call $(S,c)$ safe for $H$ if
 \[
@@ -429,7 +429,7 @@ it contains the corresponding winning term and $H(Y)\ge H(x)$.
 The error event is contained in the \emph{unconditional} miss event
 for this residual family. This proves the claim even for $S=\varnothing$.
 
-\paragraph{Decreasing the width.}
+\subsection*{Decreasing the width}
 For each $|S|\le t$ offer the largest score in the range of $H$
 that is safe on $S$. The minimum score $H(\varnothing)$ always works.
 Let $K$ be the resulting list. If $\Pr[K(X)<H(X)]>16^{-(t+1)}$,
@@ -437,7 +437,7 @@ apply the claim to this event with $s=t$. At the resulting $x$,
 the list offers at least $H(x)$, a contradiction. Thus the local
 probability of a decrease is at most $16^{-(t+1)}\le2^{-A-4}$.
 
-\paragraph{Bounding an increase on $Y$.}
+\subsection*{Bounding an increase on $Y$}
 Apply Lemma~\ref{prune} to $K$ with $b=A+4$, only for analysis.
 If $K(Y)>H(Y)$ and its winner was kept, the error event for that
 safe offer occurs. Summing over the retained entries bounds the
@@ -448,7 +448,7 @@ chance of an increase by
 Indeed $16t+17A+84\le L$ since $t\le L/64$, $A\le L/256$,
 and $L\ge256$. All entries remain in the lists passed to later gates.
 
-\paragraph{Output.}
+\subsection*{Output}
 Outside all local losses on $X$, induction in gate order puts
 the approximations at least as high as the circuit values. Outside
 all local increases on $Y$ it puts them at most as high. The same
@@ -460,7 +460,7 @@ least one, so the list scores below one on $Y$ with probability at
 most $\xi$. The circuit therefore accepts $Y$ with probability at
 least $1-\xi-1/8>1/2$.
 
-\paragraph{The fourth power.}
+\subsection*{The fourth power}
 For binary gates $t=4A$, $L=256A$ and $A\ge1$. Repeat the
 increase estimate with $b=2A+5$ instead of $A+4$ and put
 $\gamma=2^{-A}/32$. Both $16^{-(t+1)}$ and $2^{16(t+b+1)}\xi$
@@ -546,7 +546,7 @@ gives the fourth-power estimate on this pair and a gate count
 exceeding $2^{L/256}$ in the binary model and $2^{L/(256k)}$
 for the stated larger arities.
 
-\paragraph{Where the logarithm went.}
+\subsection*{Where the logarithm went}
 Independence requires $d\ge\log\binom mL$, since sums of distinct
 $L$-sets are distinct. A basis of size $d$ cannot have singleton
 spread greater than $m/d$. Short solutions have size $a$ of order $L$
@@ -601,7 +601,7 @@ meaning, including those enabling both columns of a pair.
 \begin{proof}[Proof of Theorem~\ref{main}]
 \input{encoder}
 
-\paragraph{One matrix for both bounds.}
+\subsection*{One matrix for both bounds}
 To specify the unpinned family, set $m_*=2^{\lfloor\log N\rfloor-9}$
 and $d_*=m_*/32$ for $N\ge2^{25}$. Use the construction of
 Lemma~\ref{embed} with these larger dimensions and the encoder on
@@ -624,7 +624,7 @@ This proves the fixed-law assertion with $A=L/256$ by applying
 Theorem~\ref{sep} on a good restriction. In particular every exact
 circuit needs more than $2^A$ gates.
 
-\paragraph{Efficient sampling without finding a good restriction.}
+\subsection*{Efficient sampling without finding a good restriction}
 Keep the preceding pins. Draw a uniform seed $s$ and a uniform
 $a$-subset $X$ of the $m$ data columns, independently. Set
 $u=A_s\ind_X$ and pin the remaining pairs to $s,u$ as in
@@ -659,14 +659,14 @@ Equal mixing gives the asserted accuracy. The whole sampler takes
 polynomial time and at most $1+h+2a\log m+d$ bits.
 \end{proof}
 
-\paragraph{Why the two assertions differ.}
+\subsection*{Why the two assertions differ}
 The fourth power applies before averaging over the restriction.
 It fails for the sampler. A single input testing the one-selector of
 a seed bit has positive acceptance $1/2$ and negative acceptance
 at most $1/2$. For $A\ge2$ that contradicts a fourth-power bound
 with error $2^{-A}$. The sampled acceptance gap is one-sided as well.
 
-\paragraph{What Lean checks.}
+\subsection*{What Lean checks}
 The declaration \texttt{SharpSpan.Joint.combined} proves the
 finite bounds for a single matrix specified by $N$ alone, for
 $N\ge2^{59}$. Lean checks the tower, all greedy choices, the
@@ -689,16 +689,15 @@ conclusions using only mathlib definitions. The Lean sources are public at
 \url{https://github.com/bartcortooms/math-papers}, in the directory
 \texttt{binary-span}.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 
-\newpage
 \input{cutting}
 
 
 \section{Scope and limitations}\label{scope}
-\paragraph{Parallel upper bound.}
+\subsection*{Parallel upper bound}
 On input $X$, form the system
 $M\operatorname{diag}(\ind_X)z=v$ over $\F_2$. It is feasible exactly
 when the enabled columns span the target. Entry access in Section~5
@@ -710,7 +709,7 @@ Indeed, pad accepting paths to a common polynomial length by
 deterministic steps. Repeated squaring of the configuration transition
 matrix over $\F_2$ counts them modulo two in depth $O(\log^2 N)$.
 
-\paragraph{The square-root scale.}
+\subsection*{The square-root scale}
 Unrestricted negations are outside the circuit result.
 There is a simple obstruction to improving the exponent by adjusting the
 spread parameters alone. Suppose the positive sets all have size $a$,
@@ -733,7 +732,6 @@ The accompanying \texttt{check.py} tests the biased second moment,
 winner rank and both span reductions on small instances. These checks
 do not certify the asymptotic arguments.
 
-\newpage
 \begin{thebibliography}{99}
 \small\raggedright
 \setlength{\itemsep}{1pt}

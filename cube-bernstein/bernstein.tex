@@ -1,32 +1,25 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{104C59}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
-\hypersetup{pdftitle={Bernstein--Markov inequalities on the discrete cube at even exponents}}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Bernstein--Markov inequalities on the discrete cube at even exponents},pdfauthor={Bart Cortooms}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\C}{\mathbb C}
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\im}{\operatorname{Im}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
 \newtheorem{thm}{Theorem}
 \newtheorem{cor}[thm]{Corollary}
 \newtheorem{lem}[thm]{Lemma}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\raggedbottom
-\ifdefined\reviewlayout\pagestyle{empty}\fi
+\setlength{\emergencystretch}{1.5em}
+\title[Bernstein--Markov inequalities on the discrete cube]{Bernstein--Markov inequalities on the discrete cube at even exponents}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
+\date{16 December 2026}
 \begin{document}
-\noindent{\color{ink}\huge\bfseries Bernstein--Markov inequalities on the\\[2pt]discrete cube at even exponents\par}
-\vspace{7pt}
-\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
-\par\medskip
-\noindent
+\begin{abstract}
 Let $D$ be the generator of the heat semigroup on a finite product
 probability space, and let $f$ have degree at most $d$. We prove
 $\|Df\|_p\le16md\,\|f\|_p$ when $p=2m$ with $m$ odd, and a bound with an
@@ -35,8 +28,10 @@ same as on the left. The proof compares an edge difference of the nonlinear
 map $u\mapsto|u|^{p-2}u$ with the quadratic energy of a polynomial of
 degree $m$ in $f$ and $\bar f$. The case of odd $m$ on the uniform Boolean
 cube is verified in Lean.
+\end{abstract}
+\maketitle
 
-\sectiontitle{1\quad Statements}
+\section{Statements}
 Let $X=(X_1,\ldots,X_n)$ consist of independent variables, where $X_j$
 takes values in an arbitrary finite set $\Omega_j$ with law $\mu_j$. Delete
 the values of probability zero, so that every point of
@@ -101,7 +96,7 @@ On uniform signs the factor $2$ under the radical may be omitted.
 On uniform signs a character of order $d$ has $|\nabla\chi|=\sqrt d$,
 so the ratio in \eqref{gradbound} is at least $\sqrt d$.
 
-\paragraph{What is and is not claimed.}
+\subsection*{What is and is not claimed}
 The bound linear in $d$ is proved only for $p\equiv2\pmod 4$. For $p$
 divisible by four the bound has a logarithmic loss, and we do not know
 whether the loss is necessary. Nothing is claimed for odd or non-integer
@@ -111,7 +106,7 @@ the linear bound for every $1<p<\infty$ and every $K$-convex target space.
 It remains open for $p>2$ outside the cases here and for general targets.
 For $1<p<2$ the note \cite{hi} gives counterexamples on the cube.
 
-\paragraph{Earlier use of odd powers.}
+\subsection*{Earlier use of odd powers}
 The idea of bounding $L^p$ quantities at $p=2m$, $m$ odd, through the
 quadratic energy of the polynomial $f^m$ is not new. For product measures
 on continuous spaces it is used by Kosov \cite{kosov}. On the cube it
@@ -134,7 +129,7 @@ pairing of $Df$ with $J(f)$, together with the resolvent argument of
 Section~5, and from the treatment of even $m$ and of general product
 spaces.
 
-\paragraph{The idea.}
+\subsection*{The idea}
 Put $J(u)=|u|^{p-2}u$, so that $\ip{J(f)}{f}=\|f\|_p^p$. The proof turns
 an edge difference of $J(f)$ into the quadratic energy of a polynomial in
 $f$ and $\bar f$. At exponents twice an odd integer this controls the full
@@ -142,7 +137,7 @@ complex pairing $\ip{J(f)}{Df}$. At exponents divisible by four we control
 only its imaginary part, which is insensitive to an edge joining opposite
 values. The difference matters even on one edge.
 
-\sectiontitle{2\quad Background and comparison}
+\section{Background and comparison}
 On the uniform cube the linear bound and the corresponding heat lower
 bound were conjectured by Eskenazis and Ivanisvili
 \cite[\S\S1.2.2--1.2.3]{ei}, for every $1<p<\infty$ and every $K$-convex
@@ -178,7 +173,7 @@ A search through the cited papers and recent preprints turned up no
 identical result. This comparison cannot certify priority, and priority
 has not been confirmed by a specialist.
 
-\sectiontitle{3\quad Products and quadratic energy}
+\section{Products and quadratic energy}
 For each coordinate $j$ choose a basis of the complex functions on
 $\Omega_j$ that is orthonormal in $L^2(\mu_j)$ and contains the constant
 one. Products of basis elements, one for each coordinate, are orthonormal
@@ -226,7 +221,7 @@ On the sign cube $X^{(j)}$ differs from $X$ with probability $1/2$, so in
 \eqref{dirichlet} one can also sum over all flips, with coefficient $1/4$
 in place of $1/2$.
 
-\sectiontitle{4\quad Two edge inequalities}
+\section{Two edge inequalities}
 Put $J(u)=|u|^{2m-2}u$ for $u\in\C$. Powers of exponent zero are one.
 
 \begin{lem}\label{edge}
@@ -324,7 +319,7 @@ A real-part version of \eqref{even} with $V$ fails at $v=-u\ne0$: the
 right side vanishes, whereas
 $\overline{(J(u)-J(v))}(u-v)=4|u|^{2m}$.
 
-\sectiontitle{5\quad Exponents twice an odd integer}
+\section{Exponents twice an odd integer}
 Let $m$ be odd, let $f$ be a complex function of degree at most $d$ and
 set $a=4md$. For $|z|\le(2a)^{-1}$ define
 \begin{equation}\label{resolvent}
@@ -351,14 +346,14 @@ inequality for the norm give
 \end{equation}
 This is the first case of \eqref{bern}.
 
-\sectiontitle{6\quad Exponents divisible by four}
+\section{Exponents divisible by four}
 Let $m$ be even, let $f$ be a complex function of degree at most $d$ and
 put $a=2md$. Note that $a\ge4$. Define the polynomial
 \begin{equation}\label{poly}
  P(z)=\sum_{k=0}^dz^kf_k ,\qquad P(1)=f,\qquad P'(1)=Df .
 \end{equation}
 
-\paragraph{Growth along the circle.}
+\subsection*{Growth along the circle}
 Fix any $h$ of degree at most $d$ and let
 $g(\theta)=\sum_ke^{ik\theta}h_k$, which has degree at most $d$ and
 satisfies $g'=iDg$. Put $N(\theta)=\|g(\theta)\|_p^p=\E(g\bar g)^m$.
@@ -375,7 +370,7 @@ zero, and $\|g(\theta)\|_p\le e^{a|\theta|}\|h\|_p$. Taking $h=f$,
  -\pi\le\theta\le\pi .
 \end{equation}
 
-\paragraph{Radial contraction.}
+\subsection*{Radial contraction}
 For $0\le\rho\le1$ the function $P(\rho)$ is the conditional average of
 $f$ when each coordinate is independently kept with probability $\rho$ and
 otherwise replaced by an independent draw from its law. Indeed this
@@ -387,7 +382,7 @@ $\|P(\rho)\|_p\le\|f\|_p$. Taking $h=P(\rho)$ in the previous paragraph,
  0\le\rho\le1,\ -\pi\le\theta\le\pi .
 \end{equation}
 
-\paragraph{A lacunary polynomial.}
+\subsection*{A lacunary polynomial}
 The rest is elementary complex analysis that converts \eqref{circle}
 into the logarithmic loss. Let $J_0=\lceil\log_2a\rceil$ and
 \begin{equation}\label{lac}
@@ -428,7 +423,7 @@ Therefore, for $|w|\le1$,
  \le e^{1+10a(J_0+1)|1-w|}\,\|f\|_p .
 \end{equation}
 
-\paragraph{A small circle around one.}
+\subsection*{A small circle around one}
 Take
 \begin{equation}\label{delta}
  \delta=\frac1{20a(J_0+1)} .
@@ -454,8 +449,8 @@ Finally $a\ge4$ gives $J_0+1\le\log_2a+2\le2\log_2a$, so
 \]
 This is the second case of \eqref{bern}.
 
-\sectiontitle{7\quad Powers, heat flow and Hilbert-valued functions}
-\paragraph{Powers and heat flow.}
+\section{Powers, heat flow and Hilbert-valued functions}
+\subsection*{Powers and heat flow}
 By \eqref{level} the operator $D$ maps the space of functions of degree
 at most $d$ into itself. Iterating \eqref{bern} on this space gives the
 first assertion of \eqref{powers}. Summing the exponential series, every
@@ -467,7 +462,7 @@ $g$ of degree at most $d$ satisfies
 Applying \eqref{expo} to $g=e^{-tD}f$ gives the second assertion of
 \eqref{powers}. In the constant case $d=0$ we have $Df=0$.
 
-\paragraph{Hilbert-valued functions.}
+\subsection*{Hilbert-valued functions}
 Let $f$ take values in a Hilbert space $H$ and have degree at most $d$.
 Since $\Omega$ is finite, the values of $f$ span a finite-dimensional
 subspace $H_0$, which also contains the values of $Df$. Let $\gamma$ be a
@@ -485,7 +480,7 @@ it to the power $p$ and average over $\gamma$:
 This proves the Hilbert-space case of Theorem~\ref{main}. The arguments
 for \eqref{powers} then apply without change. \hfill$\square$
 
-\sectiontitle{8\quad Gradients}
+\section{Gradients}
 \begin{proof}[Proof of Corollary~\ref{gradcor}]
 Write $T_\rho=\rho^D$ for $0<\rho<1$, the operator that multiplies level
 $k$ by $\rho^k$. We first prove, for an arbitrary scalar or Hilbert-valued
@@ -540,7 +535,7 @@ $\rho/(1-\rho)=1/(e^t-1)\le1/t=2B$, and on uniform signs
 $\rho^2/(1-\rho^2)=1/(e^{2t}-1)\le1/(2t)=B$.
 \end{proof}
 
-\sectiontitle{9\quad What Lean checks}
+\section{What Lean checks}
 The file \texttt{ExpectedCube.lean} states two finite conclusions using
 only mathlib. A point of the cube is a function from a finite index type
 to the two Booleans. The operator \texttt{lap} sends $f$ to
@@ -551,7 +546,7 @@ most $d$. Moments are unnormalized sums $\sum_x|f(x)|^p$ over the cube.
 Both sides of each statement use the same normalization, so the
 statements are unchanged by passing to the uniform law.
 
-\paragraph{The pairing estimate.}
+\subsection*{The pairing estimate}
 \texttt{CubeBernstein.energy} proves, for all natural numbers $r,d$ and
 every complex $f$ of Walsh degree at most $d$,
 \[
@@ -561,7 +556,7 @@ every complex $f$ of Walsh degree at most $d$,
 This is the first line of \eqref{pair} with $m=2r+1$ on the uniform
 Boolean cube.
 
-\paragraph{The norm inequality.}
+\subsection*{The norm inequality}
 \texttt{CubeBernstein.bernstein} proves, under the same hypotheses,
 \[
  \sum_x|Df(x)|^{4r+2}\le\big(16(2r+1)d\big)^{4r+2}\sum_x|f(x)|^{4r+2}.
@@ -571,14 +566,14 @@ $m=2r+1$. It differs from Theorem~\ref{main} in three respects. It
 concerns only the uniform Boolean cube, only complex-valued functions,
 and only odd $m$. The Lean statement also allows $d=0$.
 
-\paragraph{How the formal proof differs.}
+\subsection*{How the formal proof differs}
 Lean replaces Cauchy's formula in \eqref{oddend} by a finite average.
 It solves the resolvent equation at the $N$th roots of unity, for $N$ a
 power of two, with $f$ replaced by $(I-(\varrho D)^N)f$ and
 $\varrho=(2a)^{-1}$, extracts the first coefficient exactly, and lets
 $N$ tend to infinity.
 
-\paragraph{Written proofs only.}
+\subsection*{Written proofs only}
 Everything else has a written proof only: general product spaces, the
 case of even $m$ with the estimates \eqref{even}, \eqref{circle} and
 \eqref{evenend}, Hilbert-valued functions, the powers and heat flow in
@@ -592,7 +587,7 @@ depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
 \url{https://github.com/bartcortooms/math-papers}, in the directory
 \texttt{cube-bernstein}.
 
-\paragraph{Numerical checks.}
+\subsection*{Numerical checks}
 The script \texttt{check.py} uses exact integer arithmetic on Gaussian
 integers. It tests \eqref{odd}, in squared form, and \eqref{even} for
 $1\le m\le12$ and all $u,v$ with real and imaginary parts in
@@ -610,7 +605,7 @@ points of the sign cube, the Walsh expansion and moment formulas of one
 explicit example of that note. No statement of this paper depends on it.
 These checks are not part of any proof.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 

@@ -1,7 +1,6 @@
-\newpage
 \section{Starting at fixed error}\label{sec:dense}
 
-\paragraph{A common starting mass.}
+\subsection*{A common starting mass}
 For every $r,j\ge0$ we can make a witness
 \[
   (r+1,\ 65538+j,\ T_r(s_r+j)).                       \tag{I}
@@ -20,7 +19,7 @@ $(r+1,k,T_r(k))$ witness from Section~\ref{sec:selector}.
 After $2+j$ steps the precision is $T_{r+1}(s_{r+1}+j)$ and the
 mass parameter is $m_0+2+j$, proving (I) at the next degree.
 
-\paragraph{Changing the starting mass.}
+\subsection*{Changing the starting mass}
 For a large target degree $d=r+2$ we can instead use $m_0=1$.
 To see this take a block of three signs with sum $p$, and put
 \[
@@ -57,7 +56,6 @@ $(d,1,65538)$. The same $2+j$ steps now cost only $3+j$ mass bits.
 For a Boolean competitor at precision $N$ use $b=N+2$ in the rounding
 at the end of Section~\ref{sec:selector}, spending the reserved $2^{-N}/2$.
 
-\newpage
 \subsection{Using the full discrepancy}\label{sec:full}
 
 Let $d=r+2\ge28\cdot65539$. The last construction actually starts
@@ -110,7 +108,7 @@ After $s$ steps the deficit is at most $2^{-s-1}+3q<2^{-s}$.
 Doubling and rounding as above proves the claim.
 \end{proof}
 
-\paragraph{Why some agreement is necessary.}
+\subsection*{Why some agreement is necessary}
 Conversely, for Boolean $g$ and any degree-$d$ threshold $f$, a
 Chow distance at most $3^{-d}$ forces agreement on at least $9^{-d}/4$
 of the cube. Normalize the score to $\|p\|_2=1$, using $p=1$ for
@@ -126,7 +124,6 @@ Thus H\"older gives $\E|p|\ge3^{-d}$, and
 Hence the exponential scale of the agreement in Corollary~\ref{cor:primitive}
 is necessary up to the constant in its exponent.
 
-\newpage
 \section{Conversion to the Ackermann function}\label{sec:comparison}
 
 Both comparisons preserve the index up to the same fixed offset.

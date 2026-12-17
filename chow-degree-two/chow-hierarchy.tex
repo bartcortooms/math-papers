@@ -1,12 +1,9 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{104C59}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
-\hypersetup{pdftitle={The precision of Chow parameters beyond degree one},
- pdfsubject={Polynomial threshold functions on the uniform Boolean cube}}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={The precision of Chow parameters beyond degree one},pdfauthor={Bart Cortooms}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
@@ -22,19 +19,13 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\raggedbottom
-\ifdefined\reviewlayout\pagestyle{empty}\fi
+\setlength{\emergencystretch}{1.5em}
+\title[Chow parameters beyond degree one]{The precision of Chow parameters beyond degree one}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
+\date{16 December 2026}
 \begin{document}
-\noindent{\color{ink}\huge\bfseries The precision of Chow parameters\\[3pt]
-beyond degree one\par}
-\vspace{7pt}
-\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
-\medskip
-
-\noindent\textbf{Abstract.}
+\begin{abstract}
 How accurately must the low-degree correlations of a polynomial threshold
 function agree with those of a bounded function to force small $L^1$ error?
 On the uniform sign cube, quasipolynomial inverse tolerance fails
@@ -45,6 +36,8 @@ degree-$(d-1)$ example. Iteration gives a hierarchy of lower bounds at
 all degrees. In the reverse direction, for quadratics, every move to
 a much rarer event pays for an increase in affine dimension. A lattice
 estimate controls the cost of each such increase.
+\end{abstract}
+\maketitle
 
 \section{Main result}
 
@@ -77,7 +70,6 @@ $2^{-CL}$ and $2^{CL}$. The theorem leaves an exponential factor in the
 number of bits. For Boolean competitors $\E|f-g|$ is twice the disagreement
 probability. Measuring the latter changes $L$ by one.
 
-\newpage
 \subsection{The question and the hierarchy}
 
 Diakonikolas and Kane \cite[Theorem 3]{DK} prove $\Delta_d(\eps)>0$
@@ -122,7 +114,7 @@ After a fixed number of initial steps the map $u\mapsto2^{u/2}$,
 iterated twice, dominates $u\mapsto2^u$. We do not give matching
 upper bounds for degrees three and above.
 
-\paragraph{Strategy.}
+\subsection*{Strategy}
 At degree one, hard examples arise from thresholds requiring large integer
 weights \cite{Hastad,Goldberg,DDFS}. We give the certificate we need
 in Section~\ref{sec:lower}. Section~\ref{sec:selector} first gives a way
@@ -132,7 +124,7 @@ and describe the rest of the score by a collection of affine forms.
 Their short integer descriptions allow one simultaneous compression,
 even when some of the conditional probabilities are extremely small.
 
-\paragraph{Verification.}
+\subsection*{Verification}
 Theorem~\ref{thm:hierarchy} and the failure of every fixed polynomial
 bit budget for degree two have complete finite Lean proofs.
 The finite upper bound for degree two also has a Lean proof, by a

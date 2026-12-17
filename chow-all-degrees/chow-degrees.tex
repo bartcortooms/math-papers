@@ -1,12 +1,9 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{104C59}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
-\hypersetup{pdftitle={Ackermann bounds for the Chow parameters of polynomial thresholds},
- pdfsubject={Polynomial threshold functions on the uniform Boolean cube}}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Ackermann bounds for the Chow parameters of polynomial thresholds},pdfauthor={Bart Cortooms}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
@@ -22,21 +19,15 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\setlength{\emergencystretch}{1.2em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\raggedbottom
-\ifdefined\reviewlayout\pagestyle{empty}\fi
 \newcommand{\A}{\mathsf A}
 \newcommand{\pr}{\mathbb P}
+\setlength{\emergencystretch}{1.5em}
+\title[Ackermann bounds for Chow parameters]{Ackermann bounds for the Chow parameters of polynomial thresholds}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
+\date{16 December 2026}
 \begin{document}
-\noindent{\color{ink}\huge\bfseries Ackermann bounds for the Chow\\[3pt]
-parameters of polynomial thresholds\par}
-\vspace{7pt}
-\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026\par
-\medskip
-
-\noindent\textbf{Abstract.}
+\begin{abstract}
 How close must the low-degree correlations of a bounded function be
 to those of a polynomial threshold to force small $L^1$ error?
 On the uniform sign cube, even a Boolean competitor disagreeing on
@@ -53,6 +44,8 @@ This rules out a quasipolynomial inverse tolerance suggested
 by Diakonikolas and Kane. The lower bound repeatedly cancels
 moments with two fresh signs. The upper bound counts short integer
 directions and stops at the first scale where a span is unchanged.
+\end{abstract}
+\maketitle
 
 \section{The precision question}
 
@@ -90,7 +83,6 @@ All statements hold also with a homogeneous degree-$d$ target
 score and a Boolean competitor.
 \end{theorem}
 
-\newpage
 \subsection{Consequences at fixed degree and fixed error}
 
 Each unit increment in the second argument applies the preceding
@@ -150,7 +142,6 @@ $\A(b+1,0)=\A(b-1,\A(b,0))\ge \A(m,d)>F(d)$.
 Apply Lemma~\ref{lem:near} below.
 \end{proof}
 
-\newpage
 \subsection{Relation to earlier bounds}
 
 Diakonikolas and Kane \cite[Theorem 3 and Section 5]{DK} prove

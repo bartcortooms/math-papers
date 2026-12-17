@@ -1,9 +1,9 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[margin=1.04in]{geometry}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Bounded independence for constant-depth circuits via a single Fourier layer}}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Bounded independence for constant-depth circuits via a single Fourier layer},pdfauthor={Bart Cortooms}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\eps}{\varepsilon}
@@ -14,12 +14,11 @@
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{cor}[thm]{Corollary}
 \setlength{\emergencystretch}{1.5em}
-\raggedbottom
-\title{Bounded independence for constant-depth circuits\\via a single Fourier layer}
-\author{Bart Cortooms\\{\small ORCID 0009-0008-6990-7790}}
+\title[Bounded independence for constant-depth circuits]{Bounded independence for constant-depth circuits via a single Fourier layer}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
 \date{16 December 2026}
 \begin{document}
-\maketitle
 \begin{abstract}
 Let $F$ be an unbounded-fan-in Boolean circuit of fixed depth $d$
 and $m$ gates. We show that matching a product distribution through
@@ -34,6 +33,7 @@ projection, gate by gate. At an input literal only one Fourier layer
 remains. Tal's Fourier tail bound pays for every path. A separate
 argument handles arbitrarily many literals and unequal biases together.
 \end{abstract}
+\maketitle
 
 \section{Statement and scope}
 Let $Q$ be a product law on $n$ bits, with $\Pr_Q[x_i=1]=p_i$.
@@ -67,7 +67,7 @@ $\E_P\Pi_k F=\E_Q\Pi_k F=\E_Q F$. For deterministic coordinates the
 conclusion about sandwiching on the whole cube uses a small additional
 device described at the end of Section~\ref{bias}.
 
-\paragraph{Comparison.}
+\subsection*{Comparison}
 Braverman \cite{brav} proved polylogarithmic independence sufficient
 for $\AC$. Tal \cite{tal} proved the Fourier estimate used here and
 gave $O(\log(2m)\log(2m/\eps))$ independence for depth two.
@@ -82,7 +82,7 @@ generator. The companion decision-list paper \cite{dl} has a stronger
 constant-error bound at depth two. Its signed kernel suggested the
 cancellation below. We use no theorem of that paper.
 
-\paragraph{Guide.}
+\subsection*{Guide}
 For the uniform case, Sections 2--3 suffice, even when literals are
 free. The only analytic input is Tal's theorem. For general product
 laws with the number of literal occurrences counted in formula size,
@@ -162,7 +162,7 @@ $2(R_i b)^2+2(R_i(x_i b))^2$, then multiply the sum of majorants
 by $M$ using Cauchy--Schwarz.
 
 \section{Uniform bits and circuits}
-\paragraph{External input.}
+\subsection*{External input}
 We use Tal's theorem \cite[Theorem 3.9]{tal}. For a Boolean circuit $G$
 of depth at most $d$ and at most $s\ge2$ gates on fair bits,
 \begin{equation}\label{tal}
@@ -180,7 +180,7 @@ or disjunction. With $t$ distinct literals its nonconstant spectral
 mass is at most $2^{-t}$ and its degree is at most $t$, which
 suffices for \eqref{tal}.
 
-\paragraph{Cost of sharing.}
+\subsection*{Cost of sharing}
 Unroll the circuit into a formula only to enumerate paths.
 For any one path the second argument at a literal can still be
 computed with sharing. It is an AND of outputs of signed proper
@@ -193,7 +193,7 @@ Complementary arguments simplify an entire gate to a constant.
 Thus a fixed sequence leading to its last gate leaves only a choice
 among that gate's distinct direct literals.
 
-\paragraph{Summing the literals.}
+\subsection*{Summing the literals}
 Write each AND as a product and each OR as one minus a product of
 complements. Within each product put direct literals last.
 For one fixed internal sequence, the multiplier at a direct literal
@@ -254,7 +254,7 @@ Lemma~\ref{biased} and summation by parts give
 \end{equation}
 This holds for all the sibling conjunctions above.
 
-\paragraph{Grouping literals.}
+\subsection*{Grouping literals}
 Fix an internal sequence as in Section 3. Each direct literal in
 the final product requires a particular bit value. Let $r_i$ be
 the probability of violating this requirement and $Z_i$ the indicator
@@ -273,7 +273,7 @@ The multiplier at $i$ is $b_i=B C_i$ where $C_i$ requires the
 later literals of this same block. No independence of $B$ from the
 block is needed.
 
-\paragraph{An operator bound.}
+\subsection*{An operator bound}
 Multiplication by $C_i$ has squared operator norm at most
 $\exp(2(e^a-1))\le e$ in $\|\cdot\|_{[a]}$.
 Indeed, for a single required value of probability $1-r$, its
@@ -307,7 +307,7 @@ $\sum_i\|\partial_i B\|_{[a]}^2
  \le a^{-1}\|B\|_{[2a]}^2$.
 This is the step that avoids a cost proportional to the number of bits.
 
-\paragraph{One polynomial for the block.}
+\subsection*{One polynomial for the block}
 By \eqref{boundary}, $D(x_i,b_i)=(x_i-p_i)U_i-\sigma_i V_i$.
 The coefficient multiplying this defect in the expansion has absolute
 value at most one, and vanishes unless all earlier literals of this
@@ -330,7 +330,7 @@ independent of $Z_i$ under $Q$. By \eqref{uv},
 In particular its square-root cost is at most
 $40\sqrt L\,e^{-k/(16L)}e^{-u/4}$, by \eqref{B} and $a=1/(8L)$.
 
-\paragraph{Conclusion.}
+\subsection*{Conclusion}
 Apply \eqref{major} across all blocks and all internal sequences.
 The resulting nonnegative polynomial $H$ has degree at most $2k+1$ and
 \[
@@ -355,7 +355,7 @@ fixed coordinates. This sum has mean zero and is at least one off
 the support, which suffices since the target is Boolean.
 This finishes the proof of Theorem~\ref{main}. \hfill$\square$
 
-\paragraph{A robustness consequence.}
+\subsection*{A robustness consequence}
 The proof gives another criterion for interior biases. Suppose
 a probability law $P$ satisfies, for some $\eta\ge0$,
 \[
@@ -421,7 +421,7 @@ axioms \texttt{propext}, \texttt{Classical.choice} and
 \url{https://github.com/bartcortooms/math-papers}, in the directory
 \texttt{constant-depth}.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 
