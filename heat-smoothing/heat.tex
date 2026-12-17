@@ -68,6 +68,12 @@ The vector in the first slot is zero where $f$ vanishes. Consequently
 \end{equation}
 \end{thm}
 
+In words: on $d$-tails the heat semigroup contracts $L^p$ at exponential
+rate at least $\lambda_{p,d}$, starting from time zero, and the generator
+is bounded below by the same number. A single character $\chi_S$ with
+$|S|=d$ decays at rate exactly $d$, so no rate larger than $d$ is possible,
+and $\lambda_{p,d}$ falls short of $d$ by the factor $256p^2L(d)^2/(p-1)$.
+
 \subsection*{Earlier work}
 Mendel and Naor \cite[Remark 5.5]{mn} asked, for scalar functions, whether
 $\|e^{-tD}f\|_p\le e^{-c_pdt}\|f\|_p$ for $d$-tails, and whether
@@ -194,8 +200,19 @@ front. The difficulty is at short times: rate $d$ means decay by a constant
 factor already at $t$ of order $1/d$. The proof above works at noise $u$
 of order $L(d)/d$.
 
+\subsection*{Organization}
+Section~2 proves the erasure estimate and Section~3 the thinning lemma.
+Section~4 proves \eqref{energy}, and Section~5 deduces
+Theorem~\ref{main} from it. Section~6 gives the second proof of
+\eqref{energy}, Section~7 the upper bound for the rate, and Section~8
+records what has been verified, and how.
+
 
 \section{Random erasures}
+This section bounds the total variation of the level distribution of the
+coefficients $\widehat f(S)\widehat h(S)$ after a random erasure of
+coordinates. Here $h$ is a power of a polynomial of low degree.
+
 Let $f$ be real with $\|f\|_p\le1$, let $g$ be a real polynomial of degree
 at most $k$ with $\|g\|_2\le1$, and put $h=M_b(g)$. Define a signed measure
 on subsets of $[n]$ by $\mu(S)=\widehat f(S)\widehat h(S)$. For
@@ -252,6 +269,11 @@ The lemma does not use any tail property. Note that
 so that $\nu_\delta(0)=\E\,h\,T_{1-\delta}f$.
 
 \section{Signed measures under thinning}
+The lemma of this section concerns signed measures on $\{0,\dots,n\}$
+only. It turns bounds for the total variation along a sequence of binomial
+thinnings into a bound for the mass at zero. We then apply it to the
+measures of Section~2.
+
 \begin{lem}\label{thin}
 Let $\sigma_0$ be a signed measure on $\{0,\dots,n\}$ supported on
 $\{d,\dots,n\}$. Obtain $\sigma_{j+1}$ from $\sigma_j$ by spreading the
@@ -291,6 +313,12 @@ is Lemma~\ref{erasure}. Hence, for every $J\ge0$,
 \end{equation}
 
 \section{A function of small energy}
+We now prove the main estimate \eqref{energy}. Two elementary facts are
+prepared first: a two-point inequality relating $\Phi$ and $M_{p/2}$, and
+its consequence \eqref{near}, that small energy keeps
+$\E\,\Phi(f)\,T_{1-u}f$ close to one. The proof then plays \eqref{near}
+against the decay \eqref{decay}.
+
 Let $f$ be a real $d$-tail with $\|f\|_p=1$, and $H$, $E$ as in
 Section~1. Put $\Phi(f)=M_{p-1}(f)=M_b(H)$, so that $\E \Phi(f)f=1$ and
 $\|\Phi(f)\|_q=1$. For real $v,w$,
@@ -318,12 +346,15 @@ $\E H(I-K)H=\tfrac12\E(H(X)-H(Y))^2$. By the upper bound in
 where the last step uses $1-(1-u)^j\le uj$ on each Fourier level.
 
 \begin{proof}[Proof of \eqref{energy}]
+\emph{Step 1: the parameters.}
 Let $J\ge0$ be maximal with $2^J(J+1)\le d$, and put $m=J+1$ and
 $u=2^{-J}$. Then $m\le L(d)$ and, by maximality,
 $d<2^{J+1}(J+2)\le4m\,2^J$, so
 \[
  \frac md\le u<\frac{4m}{d}.
 \]
+
+\emph{Step 2: decay.}
 Let $k=\lfloor d/(4m^2)\rfloor$ and let $g$ be the orthogonal projection
 of $H$ onto polynomials of degree at most $k$. Then $\|g\|_2\le1$, and
 \eqref{decay} gives
@@ -331,6 +362,8 @@ of $H$ onto polynomials of degree at most $k$. Then $\|g\|_2\le1$, and
  \bigl|\E\,M_b(g)\,T_{1-u}f\bigr|\le\exp\Bigl(u\Bigl[\frac{d}{2m}-\frac
  dm\Bigr]\Bigr)=\exp\Bigl(-\frac{ud}{2m}\Bigr)\le e^{-1/2}.
 \]
+
+\emph{Step 3: approximation.}
 On the other hand $\|H-g\|_2^2\le E/(k+1)$. The mean value theorem gives
 $|M_b(v)-M_b(w)|\le b\,|v-w|\,(|v|+|w|)^{b-1}$, and H\"older's inequality
 with $\frac1q=\frac12+\frac{b-1}{2}$ gives
@@ -338,6 +371,8 @@ with $\frac1q=\frac12+\frac{b-1}{2}$ gives
  \|\Phi(f)-M_b(g)\|_q\le b\,\|H-g\|_2\,\bigl\||H|+|g|\bigr\|_2^{\,b-1}
  \le b\,2^{b-1}\sqrt{E/(k+1)}<4\sqrt{E/(k+1)} .
 \]
+
+\emph{Step 4: conclusion.}
 Since $T_{1-u}$ is a contraction of $L^p$, \eqref{near} yields
 \[
  1\le e^{-1/2}+2uE+4\sqrt{E/(k+1)} .
@@ -349,6 +384,11 @@ $e^{-1/2}+\frac1{128}+\frac14<1$. Hence $E>d/(1024m^2)\ge d/(1024L(d)^2)$.
 \end{proof}
 
 \section{The generator and the semigroup}
+Theorem~\ref{main} follows from \eqref{energy} in three short steps: the
+pairing inequality for real functions, its extension to values in a
+Hilbert space by averaging over Gaussian directions, and integration in
+time.
+
 \begin{proof}[Proof of Theorem~\ref{main}]
 Write $x^{(i)}$ for $x$ with its $i$th sign reversed. Since
 $Dv(x)=\frac12\sum_i(v(x)-v(x^{(i)}))$, for real $u,v$ we have
@@ -649,7 +689,7 @@ With $\kappa=0$ the same functions give smaller ratios numerically, for
 example $0.538$ at $p=4$, $d=256$, where the bound with the shift is
 about $1.00$; but the proof of Lemma~\ref{corr} uses the shift.
 
-\section{Remarks}
+\section{Remarks and verification}
 \subsection*{Where $p\ge2$ is used}
 Mainly in $\|f_x\|_2\le\|f_x\|_p$ and in $2b\le4$, both in
 Lemma~\ref{erasure}; also in $b\ge1$ (Section~4), in differentiating
