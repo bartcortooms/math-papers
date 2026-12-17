@@ -33,15 +33,15 @@ $\|Df\|_p\ge\lambda\|f\|_p$. Both bounds hold for functions with values in
 a Hilbert space. The heat smoothing conjecture of Mendel and Naor asks for
 rate $c_pd$; this proves it for $p\ge2$ up to the factor $L(d)^2$. The best
 earlier bounds valid for every $d$ had $d^{1/2}$ or $d^{2-\alpha_p}$, with
-$2-\alpha_p<1$, in place of $d$. The proof tests the smoothed function
+$2-\alpha_p<1$ for $p>2$, in place of $d$. The proof tests the smoothed function
 against a power of a polynomial of low degree. A random restriction bounds
 the pairing at every noise rate, and an elementary inequality for signed
 measures under repeated binomial thinning converts these bounds into decay.
 A second proof replaces the thinning step by the maximum principle in a
-thin sector. In the other direction, no bound of this form can have rate
-larger than $(\frac2p+o(1))\,d$, so what remains is the factor $L(d)^2$ and
-an absolute constant. The main theorem, including the Hilbert space case,
-is verified in Lean~4.
+small sector with vertex at $1$. In the other direction, for each fixed $p$ no bound of this form can have
+rate larger than $(\frac2p+o(1))\,d$, so what remains is the factor
+$L(d)^2$ and an absolute constant. The heat and generator bounds, including
+the case of values in a Hilbert space, are verified in Lean~4.
 
 \sectiontitle{1\quad Statement}
 Use the uniform probability measure on $\{-1,1\}^n$. For $S\subseteq[n]$
@@ -119,6 +119,83 @@ $d$-tail. The proof does not need it to be: it tests $T_zf$, which is a
 $d$-tail, against a power of the low-degree part of $H$.
 
 Throughout, $q=p/(p-1)$ and $b=2/q$, so that $1\le b<2$ and $bq=2$.
+
+\paragraph{Idea of the proof.}
+A two-point inequality, the lower bound in \eqref{twopoint} of Section~4, reduces
+\eqref{pair} to the statement \eqref{energy} in $L^2$: the function
+$H=M_{p/2}(f)$ has large Dirichlet energy. If $H$ were a $d$-tail this
+would be trivial, with $E\ge d$. In general it is not, because taking a power destroys
+the condition on the Fourier expansion. The work lies in showing that the
+energy of $H$ still feels that $f$ is a $d$-tail.
+
+Suppose that $E$ is small. Two things follow. First, $H$ is close in $L^2$
+to its part $g$ of degree at most $k$, with error at most
+$\sqrt{E/(k+1)}$, and therefore $\Phi(f)=M_{p-1}(f)=M_b(H)$ is close in
+$L^q$ to $M_b(g)$. Secondly, a little noise hardly changes the correlation
+of $f$ with $\Phi(f)$: by \eqref{near} in Section~4,
+$\E\,\Phi(f)\,T_{1-u}f\ge1-2uE$ for $0\le u\le1$. So
+$\E\,M_b(g)\,T_{1-u}f$ is close to one as long as $uE$ and $E/(k+1)$ are
+small.
+
+The tail condition pulls the other way. For any $h$ the polynomial
+\[
+ z\mapsto\E\,h\,T_zf=\sum_S\widehat f(S)\widehat h(S)z^{|S|}
+\]
+has no terms of degree less than $d$, so one expects it to be small at $z=1-u$ once
+$ud$ is large. For $h$ in $L^2$ this is immediate, since
+$|\E\,h\,T_zf|\le|z|^d\|h\|_2\|f\|_2$. But $M_b(g)$ has norm at most one only in $L^q$, where $q\le2$ (its $L^2$
+norm can be as large as $3^k$), and decay uniform over the unit ball of
+$L^q$ is, by duality, a bound of the form \eqref{heat}, which is what we
+are trying to prove. What saves the
+argument is that $g$ has low degree. Sections~2 and~3 give \eqref{decay} in Section~3:
+the correlation of $M_b(g)$ with $T_{1-u}f$ is at most $e^{-1/2}$ when
+$u=2^{-J}$ is about $L(d)/d$ and $k$ is about $d/(4L(d)^2)$. For these $u$ and $k$ the
+two estimates contradict each other unless $E$ exceeds a constant times
+$d/L(d)^2$.
+
+The decay \eqref{decay} is proved in two steps. Let $h=M_b(g)$. The
+numbers $\mu(S)=\widehat f(S)\widehat h(S)$ form a signed measure on sets,
+and we have no useful bound for its total variation. Section~2 shows that
+the variation is controlled after a random erasure: if each coordinate is kept with
+probability $\delta$, the distribution $\nu_\delta$ of the number of
+surviving coordinates of $S$ has total variation
+$\sum_l|\nu_\delta(l)|\le e^{2k\delta}$. The
+proof restricts $f$ and $g$ to a random subcube, where the Cauchy--Schwarz
+inequality and Parseval's identity can be used, and the low degree of $g$
+enters through hypercontractivity: on a subcube spanned by a proportion
+$\delta$ of the coordinates, passing from the $L^2$ norm of $g$ to its
+$L^{2b}$ norm costs at most $(1+2\delta)^k$ in mean square. The mass of
+$\nu_\delta$ at zero is exactly $\E\,h\,T_{1-\delta}f$.
+
+Section~3 concerns signed measures on the integers only. The measure
+$\nu_1$ lives on levels at least $d$; the measures $\nu_{1/2}$,
+$\nu_{1/4}$, \dots\ arise from it by repeated binomial thinning; and
+$\nu_{2^{-j}}$ has total variation at most $\exp(2k/2^j)$. For a positive
+measure on levels at least $d$, the mass left at zero after thinning to the
+rate $2^{-J}$ is at most $(1-2^{-J})^d$ times its total mass, which
+thinning preserves; under the same hypotheses this is at most
+$\exp(2^{-J}[2k-d])$. Lemma~\ref{thin} is a substitute for signed measures,
+obtained by applying the Cauchy--Schwarz inequality to generating functions
+once for each halving.
+
+Both logarithms in the theorem come from Lemma~\ref{thin}. Compared with
+the positive case it replaces, inside the bracket, $d$ by $d/(J+1)$ and
+$2k$ by $2k(J+1)$, where $J+1$ is the number of dyadic scales between $1$
+and $u=2^{-J}$. Decay requires $u\,d/(J+1)$ to be at least a constant,
+which forces $u$ to be at least about $L(d)/d$. Since \eqref{near} costs
+$2uE$ we take $u$ as small as this allows, so $J+1$ is about $L(d)$, and
+then $k(J+1)$ may be at most about $d/(J+1)$, that is, $k$ about
+$d/L(d)^2$. The contradiction above
+bounds $E$ from below by a constant times the smaller of $k+1$ and $1/u$,
+which is $k+1$. The second proof, in Section~6, avoids Lemma~\ref{thin} and
+loses the same two logarithms in a different way.
+
+The bounds of Meyer and of Ivanisvili and Nazarov quoted above already
+have rate of order $d$ for times $t\ge1$, the latter with a constant in
+front. The difficulty is at short times: rate $d$ means decay by a constant
+factor already at $t$ of order $1/d$. The proof above works at noise $u$
+of order $L(d)/d$.
+
 
 \sectiontitle{2\quad Random erasures}
 Let $f$ be real with $\|f\|_p\le1$, let $g$ be a real polynomial of degree
@@ -324,6 +401,15 @@ and $\|T_zf\|_2\le|z|^d\|f\|_2\le|z|^d$ for $|z|\le1$, so
 \begin{equation}\label{origin}
  |F(z)|\le3^k|z|^d\qquad\text{if }|z|\le1 .
 \end{equation}
+
+Thus $F$ is bounded in the disks through $1$ that are tangent there to the
+unit circle, by a constant that is of order one only in the small disks,
+with no comparable bound in a full neighbourhood of $1$; and it is small
+where $|z|$ is appreciably less than $1$. The lemma below carries enough of
+this smallness to the point $1-s$, at distance of order $1/d$ from $1$, to
+keep $|F(1-s)|$ below a constant less than one. It uses the maximum
+principle in a sector with vertex $1$ whose opening is slightly less than
+a half-plane.
 Put
 \[
  \Lambda=\log(ed),\qquad\eta=\frac1{4\Lambda},\qquad s=\frac1{64d},\qquad
@@ -422,6 +508,18 @@ polynomials of degree less than $d$. Put
  \kappa=\sqrt{2p\log(d+1)},\qquad X=2\sqrt\sigma\,(\sqrt d+\kappa),\qquad
  \tau=\frac Xp .
 \]
+
+The idea is this. For an exponential $F_0=e^{\tau x}$, normalized in
+$L^p(\gamma)$, the measure $F_0^p\,d\gamma$ is a Gaussian of variance one
+centred at $X=p\tau$, and $\int F_0^{p-1}NF_0\,d\gamma=(p-1)X^2/p^2$. An
+exponential is not a Gaussian $d$-tail, but it is close to one when $X$ is
+large enough. After the change of weight $U$ below, the tail condition
+becomes orthogonality to the Hermite functions $\psi_j$, $j<d$, which are
+concentrated on $|x|\le2\sqrt{\sigma d}$, while $UF_0$ is a Gaussian bump
+centred at $X$. Taking $X$ slightly larger than $2\sqrt{\sigma d}$ gives
+$(p-1)X^2/p^2\approx4\sigma(p-1)d/p^2=2d/p$. The shift $\kappa$ makes the
+overlap with the $\psi_j$ so small that removing it does not change the
+ratio to leading order.
 
 \paragraph{The tilt.}
 Let $F_0(x)=\exp(\tau x-X^2/(2p))$. Then $\int F_0^p\,d\gamma=1$, and
