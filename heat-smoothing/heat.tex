@@ -1,28 +1,24 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
-\usepackage[left=1.04in,right=1.04in,top=1.06in,bottom=1.02in]{geometry}
-\usepackage{xcolor}
-\definecolor{ink}{HTML}{104C59}
-\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \hypersetup{pdftitle={Almost linear heat smoothing on the Hamming cube for exponents at least two}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \setlength{\emergencystretch}{1.2em}
-\setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt}
-\raggedbottom
 \begin{document}
-\noindent{\color{ink}\huge\bfseries Almost linear heat smoothing on the\\[2pt]Hamming cube for exponents at least two\par}
-\vspace{7pt}
-\noindent Bart Cortooms\quad{\small ORCID 0009-0008-6990-7790} \hfill 16 December 2026
-\par\medskip
-\noindent
+\title[Heat smoothing on the Hamming cube]{Almost linear heat smoothing on the Hamming cube for exponents at least two}
+\author{Bart Cortooms}
+\thanks{ORCID 0009-0008-6990-7790}
+\date{17 December 2026}
+\subjclass[2020]{Primary 42C10; Secondary 46E30, 60E15}
+\keywords{Hamming cube, heat semigroup, tail spaces, hypercontractivity}
+\begin{abstract}
 Let $f$ be a function on the discrete cube $\{-1,1\}^n$ whose Fourier
 expansion has no terms of degree less than $d$, and let $e^{-tD}$ be the
 heat semigroup. For every $2\le p<\infty$ and every $t\ge0$ we prove that
@@ -42,8 +38,10 @@ small sector with vertex at $1$. In the other direction, for each fixed $p$ no b
 rate larger than $(\frac2p+o(1))\,d$, so what remains is the factor
 $L(d)^2$ and an absolute constant. The heat and generator bounds, including
 the case of values in a Hilbert space, are verified in Lean~4.
+\end{abstract}
+\maketitle
 
-\sectiontitle{1\quad Statement}
+\section{Statement}
 Use the uniform probability measure on $\{-1,1\}^n$. For $S\subseteq[n]$
 write $\chi_S(x)=\prod_{i\in S}x_i$ and $\widehat f(S)=\E f\chi_S$. The
 number operator $D$ and the noise operators $T_z$, $z\in\mathbb C$, are
@@ -70,7 +68,7 @@ The vector in the first slot is zero where $f$ vanishes. Consequently
 \end{equation}
 \end{thm}
 
-\paragraph{Earlier work.}
+\subsection*{Earlier work}
 Mendel and Naor \cite[Remark 5.5]{mn} asked, for scalar functions, whether
 $\|e^{-tD}f\|_p\le e^{-c_pdt}\|f\|_p$ for $d$-tails, and whether
 $\|Df\|_p\ge c_pd\|f\|_p$. For $p\ge2$ they record, following Meyer, the
@@ -104,7 +102,7 @@ $d/\mathrm{polylog}(d)$ and found none. No assertion of priority is made
 beyond that comparison. Theorem and remark numbers in citations
 are those of the arXiv versions.
 
-\paragraph{The main estimate.}
+\subsection*{The main estimate}
 For real $u$ and $\beta>0$ put $M_\beta(u)=\sgn(u)|u|^\beta$, with
 $M_\beta(0)=0$. For a real $d$-tail $f$ with $\|f\|_p=1$ write
 \[
@@ -120,7 +118,7 @@ $d$-tail, against a power of the low-degree part of $H$.
 
 Throughout, $q=p/(p-1)$ and $b=2/q$, so that $1\le b<2$ and $bq=2$.
 
-\paragraph{Idea of the proof.}
+\subsection*{Idea of the proof}
 A two-point inequality, the lower bound in \eqref{twopoint} of Section~4, reduces
 \eqref{pair} to the statement \eqref{energy} in $L^2$: the function
 $H=M_{p/2}(f)$ has large Dirichlet energy. If $H$ were a $d$-tail this
@@ -197,7 +195,7 @@ factor already at $t$ of order $1/d$. The proof above works at noise $u$
 of order $L(d)/d$.
 
 
-\sectiontitle{2\quad Random erasures}
+\section{Random erasures}
 Let $f$ be real with $\|f\|_p\le1$, let $g$ be a real polynomial of degree
 at most $k$ with $\|g\|_2\le1$, and put $h=M_b(g)$. Define a signed measure
 on subsets of $[n]$ by $\mu(S)=\widehat f(S)\widehat h(S)$. For
@@ -253,7 +251,7 @@ The lemma does not use any tail property. Note that
 \end{equation}
 so that $\nu_\delta(0)=\E\,h\,T_{1-\delta}f$.
 
-\sectiontitle{3\quad Signed measures under thinning}
+\section{Signed measures under thinning}
 \begin{lem}\label{thin}
 Let $\sigma_0$ be a signed measure on $\{0,\dots,n\}$ supported on
 $\{d,\dots,n\}$. Obtain $\sigma_{j+1}$ from $\sigma_j$ by spreading the
@@ -292,7 +290,7 @@ is Lemma~\ref{erasure}. Hence, for every $J\ge0$,
  \le\exp\Bigl(2^{-J}\Bigl[2k(J+1)-\frac{d}{J+1}\Bigr]\Bigr).
 \end{equation}
 
-\sectiontitle{4\quad A function of small energy}
+\section{A function of small energy}
 Let $f$ be a real $d$-tail with $\|f\|_p=1$, and $H$, $E$ as in
 Section~1. Put $\Phi(f)=M_{p-1}(f)=M_b(H)$, so that $\E \Phi(f)f=1$ and
 $\|\Phi(f)\|_q=1$. For real $v,w$,
@@ -350,7 +348,7 @@ $4\sqrt{E/(k+1)}<4\sqrt{1/256}=\frac14$. But
 $e^{-1/2}+\frac1{128}+\frac14<1$. Hence $E>d/(1024m^2)\ge d/(1024L(d)^2)$.
 \end{proof}
 
-\sectiontitle{5\quad The generator and the semigroup}
+\section{The generator and the semigroup}
 \begin{proof}[Proof of Theorem~\ref{main}]
 Write $x^{(i)}$ for $x$ with its $i$th sign reversed. Since
 $Dv(x)=\frac12\sum_i(v(x)-v(x^{(i)}))$, for real $u,v$ we have
@@ -385,7 +383,7 @@ Integration gives the first part of \eqref{heat}. The second follows from
 $\bigl\|\,\|f\|^{p-2}f\bigr\|_q=\|f\|_p^{p-1}$.
 \end{proof}
 
-\sectiontitle{6\quad A second proof by the maximum principle}
+\section{A second proof by the maximum principle}
 The thinning lemma can be replaced by a complex-analytic argument. It
 gives \eqref{energy} in the form $E\ge c\,d/\log^2(ed)$ with a much smaller
 absolute constant $c$, and we include it because it uses the bounds of
@@ -479,7 +477,7 @@ $u=s$ gives $F(1-s)\ge1-2sE-\Delta/4\ge1-\Delta/2$ because
 $2sE\le a\eta^2/(32A)\le\Delta/4$. This contradiction shows
 $E>\frac{a}{16A}\,d/\log^2(ed)$.
 
-\sectiontitle{7\quad An upper bound for the rate}
+\section{An upper bound for the rate}
 For $2\le p<\infty$ let
 \[
  A_p(d)=\inf\ \frac{\E\,|f|^{p-2}f\,Df}{d\,\E|f|^p},
@@ -521,7 +519,7 @@ $(p-1)X^2/p^2\approx4\sigma(p-1)d/p^2=2d/p$. The shift $\kappa$ makes the
 overlap with the $\psi_j$ so small that removing it does not change the
 ratio to leading order.
 
-\paragraph{The tilt.}
+\subsection*{The tilt}
 Let $F_0(x)=\exp(\tau x-X^2/(2p))$. Then $\int F_0^p\,d\gamma=1$, and
 $F_0^p\,d\gamma$ is the normal law with mean $X$ and variance one. Since
 $NF_0=(\tau x-\tau^2)F_0$,
@@ -530,7 +528,7 @@ $NF_0=(\tau x-\tau^2)F_0$,
  =\frac2p\,(\sqrt d+\kappa)^2,\qquad\|NF_0\|_{L^p(\gamma)}=O_p(d).
 \end{equation}
 
-\paragraph{The correction.}
+\subsection*{The correction}
 Let $UF=e^{-x^2/(2p)}F$, so that
 $\|UF\|_{L^p(dx)}=(2\pi)^{1/(2p)}\|F\|_{L^p(\gamma)}$. Let $H_j$ be the
 Hermite polynomials with $e^{tx-t^2/2}=\sum_jH_j(x)t^j/j!$, and
@@ -631,11 +629,11 @@ first three derivatives converges locally uniformly to $F$, with a
 common bound of that form. A Taylor expansion of
 $F_n(s-2x_i/\sqrt n)$, summed over $i$ with $\sum_ix_i=\sqrt n\,s$ and
 $\sum_ix_i^2=n$, gives at $s=S_n$
-\[
+\begin{gather*}
  Df_n=\tfrac12\sum_i\bigl(F_n(s)-F_n(s-2x_i/\sqrt n)\bigr)
- =sF_n'(s)-F_n''(s)+R_n,\qquad
+ =sF_n'(s)-F_n''(s)+R_n,\\
  |R_n|\le\frac{4}{3\sqrt n}\sup_{|y-s|\le2/\sqrt n}|F_n'''(y)| ,
-\]
+\end{gather*}
 and the supremum is again bounded by a fixed polynomial times a fixed
 exponential. Therefore
 \[
@@ -651,15 +649,15 @@ With $\kappa=0$ the same functions give smaller ratios numerically, for
 example $0.538$ at $p=4$, $d=256$, where the bound with the shift is
 about $1.00$; but the proof of Lemma~\ref{corr} uses the shift.
 
-\sectiontitle{8\quad Remarks}
-\paragraph{Where $p\ge2$ is used.}
+\section{Remarks}
+\subsection*{Where $p\ge2$ is used}
 Mainly in $\|f_x\|_2\le\|f_x\|_p$ and in $2b\le4$, both in
 Lemma~\ref{erasure}; also in $b\ge1$ (Section~4), in differentiating
 $\|f_t\|_p^p$ (Section~5), in $\|f\|_2\le\|f\|_p$ (Section~6) and in
 $\beta>0$ (Section~7). The argument says nothing for $p<2$, where the statement is false
 \cite{hi}.
 
-\paragraph{What Lean checks.}
+\subsection*{What Lean checks}
 Theorem~\ref{main} and the estimate \eqref{energy} (with $\ge$) are
 verified in Lean 4.37.0 against mathlib v4.37.0. The statement files
 import only mathlib. In them a point of the cube is a function from
@@ -709,7 +707,7 @@ in place of $(1+2\delta)^{k/q}$.
 Not verified in Lean: the second proof of Section~6 and
 Theorem~\ref{upper}.
 
-\paragraph{Other checks.}
+\subsection*{Other checks}
 Each of the two proofs was read line by line by AI systems independent of
 the one that produced it, and the intermediate inequalities
 (Lemmas~\ref{erasure} and~\ref{thin}, the comparison \eqref{twopoint} and
@@ -720,7 +718,7 @@ were checked numerically to be exact $d$-tails on finite cubes, their
 ratios to converge to the Gaussian ratio, and the value $0.538$ was
 recomputed. The paper has not been read by a specialist.
 
-\paragraph{Use of AI.}
+\subsection*{Use of AI}
 The proofs, the formalization and the text of this paper were produced
 primarily by AI systems under the author's direction.
 
